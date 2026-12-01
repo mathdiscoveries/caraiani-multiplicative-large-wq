@@ -1,0 +1,42 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CaraianiSemigroupChallenge.lemma0_numerator_coprime",
+    "CaraianiSemigroupChallenge.lemmaB_steps_full",
+    "CaraianiSemigroupChallenge.lemmaC_induction",
+    "CaraianiSemigroupChallenge.lemma1_fejer_all",
+    "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
+    "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+    "CaraianiSemigroupChallenge.lemmaS_order_unit_state",
+    "CaraianiSemigroupChallenge.theorem1_step_sharp",
+    "CaraianiSemigroupChallenge.theorem2_finite_reduction_sharp",
+    "CaraianiSemigroupChallenge.theorem3_caraiani_large_Wq_sharp",
+    "CaraianiSemigroupChallenge.theorem3_caraiani_adjoin_q_sharp",
+    "CaraianiSemigroupChallenge.theorem4_pure_kernel_primes",
+    "CaraianiSemigroupChallenge.theorem5_further_primes_of_witnesses",
+    "CaraianiSemigroupChallenge.baseCert_q3",
+    "CaraianiSemigroupChallenge.baseCert_q5",
+    "CaraianiSemigroupChallenge.baseCert_q7",
+    "CaraianiSemigroupChallenge.baseCert_q11",
+    "CaraianiSemigroupChallenge.baseCert_q13",
+    "CaraianiSemigroupChallenge.baseCert_q17",
+    "CaraianiSemigroupChallenge.baseCert_q19",
+    "CaraianiSemigroupChallenge.baseCert_q23",
+    "CaraianiSemigroupChallenge.baseCert_q29",
+    "CaraianiSemigroupChallenge.baseCert_q31",
+    "CaraianiSemigroupChallenge.witnessRange_q3_sharp",
+    "CaraianiSemigroupChallenge.witnessRange_q5_sharp",
+    "CaraianiSemigroupChallenge.witnessRange_q7_sharp",
+    "CaraianiSemigroupChallenge.witnessRange_q11_sharp",
+    "CaraianiSemigroupChallenge.witnessRange_q13_sharp",
+    "CaraianiSemigroupChallenge.proposition9_group_generated",
+    "CaraianiSemigroupChallenge.theorem10_duality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

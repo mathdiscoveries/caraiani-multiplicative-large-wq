@@ -1,0 +1,8 @@
+{
+  "executed": false,
+  "mode": "dry_run",
+  "repo_url": "https://github.com/mathdiscoveries/caraiani-multiplicative-large-wq",
+  "save_api_url": "https://archive.softwareheritage.org/api/1/origin/save/git/url/https%3A%2F%2Fgithub.com%2Fmathdiscoveries%2Fcaraiani-multiplicative-large-wq/",
+  "browse_url": "https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https%3A%2F%2Fgithub.com%2Fmathdiscoveries%2Fcaraiani-multiplicative-large-wq",
+  "note": "Pre-publication dry run; live Software Heritage archival awaits public repository creation and owner authorization."
+}

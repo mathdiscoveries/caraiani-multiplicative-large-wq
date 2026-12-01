@@ -1,0 +1,188 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Largeness and finite reduction for Caraiani's multiplicative semigroups"
+  description: "Assuming Weil's bound, Caraiani's multiplicative semigroup W_q is large for every odd prime q. For B >= P^*(q) - 1, W_q[B] contains exactly the positive rationals whose reduced numerator is prime to q. By Fourier inversion modulo q and q^2, we prove that p and 1/p admit witnesses with smaller factors for every prime p >= P^*(q) = 32q^4 + O(q^{7/2}). Caraiani's Conjectures 2.1 and 2.2 reduce to membership of 1, r, 1/r in W_q for primes r < P^*(q) other than q. Under Weil's bound, pure-kernel Lean 4 proofs settle q = 3, 5, 7, 11, 13 with 240,339 witness primes. Lean base certificates and an exhaustive C witness search settle q = 17, 19, 23, 29, 31 under the same bound. Assuming also the theorem of Elliott and Kish, failure for q is equivalent to the existence of a nonzero completely additive state on the integers prime to q. Whether the conjectures hold for every odd prime q remains open. Companion page and archive: https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B83", "11L05", "20M05", "11Y16"]
+
+sources:
+  - title: "Largeness and finite reduction for Caraiani's multiplicative semigroups"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq"
+    type: paper
+    location: "https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research preprint (version 4). It states and proves in writing the compared statements of this package (Lemma 15 in the case G = G'_q), and the Lean 4 library formalizes them (Main results: 5 of 6 compared in Lean, 83% [Theorems 1-4 and Theorem 6], plus partial kernel base-certificate discharge for Theorem 5; 13 of 15 non-open numbered statements compared in Lean, 87%, with Theorem 5 witness ranges for q = 17..31 checked by external C replay). No human mathematician has yet refereed the proof."
+  - title: "Multiplicative semigroups related to the 3x+1 problem"
+    authors:
+      - "Ana Caraiani"
+    id: "doi:10.1016/j.aam.2010.01.009"
+    type: paper
+    location: "Adv. in Appl. Math. 45 (2010), no. 3, 373-389"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Defines W_q and W_q[B], poses Conjectures 2.1, 2.2, and the Section 1 largeness conjecture, and proves the q = 5 case (Theorem 3.1), which theorem4_pure_kernel_primes independently proves (modulo Weil's bound) via the sharpened Step Theorem and kernel certificates; Lemmas 9-10 refine her reduction and multiplier method (Definitions 2.4 and 2.6; proof of Theorem 2.7)."
+  - title: "The 3x+1 semigroup"
+    authors:
+      - "David Applegate"
+      - "Jeffrey C. Lagarias"
+    id: "doi:10.1016/j.jnt.2005.06.010"
+    type: paper
+    location: "J. Number Theory 117 (2006), 146-159"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Establishes the q = 3 case (Theorem 1.1) of the weak 3x+1 multiplicative semigroup conjecture, which theorem4_pure_kernel_primes independently proves (modulo Weil's bound) via the sharpened Step Theorem and kernel certificates."
+  - title: "Wild and Wooley numbers"
+    authors:
+      - "Jeffrey C. Lagarias"
+    id: "doi:10.1080/00029890.2006.11920285"
+    type: paper
+    location: "Amer. Math. Monthly 113 (2006), no. 2, 97-108 (arXiv:math/0411141)"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Introduces the wild semigroup (Caraiani's W_3) and certifies by explicit generator identities (Example 2.2 and Table 1, computed by Allan Wilks) that every prime 5 <= p <= 47 lies in it; baseCert_q3 independently proves these memberships for p <= 31 in Lean's kernel, and theorem4_pure_kernel_primes (modulo Weil's bound) proves W_3 = T_3, the conclusion of his conditional Theorem 3.5 at q = 3 (his unconditional Theorem 3.1, that there are infinitely many wild numbers, follows from it by an argument not formalized here)."
+  - title: "Rank functions and K_0 of regular rings"
+    authors:
+      - "K. R. Goodearl"
+      - "D. Handelman"
+    id: "doi:10.1016/0022-4049(76)90032-3"
+    type: paper
+    location: "J. Pure Appl. Algebra 7 (1976), no. 2, 195-216"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Their extension theorem for normalized functionals on directed abelian groups with a strong unit (Theorem 3.2 and Corollary 3.3, p. 202) yields, after passing to the quotient by the units of M, the exact state-existence conclusion that lemmaS_order_unit_state (Lemma 15) independently proves; full text read (publisher's free copy, J. Pure Appl. Algebra 7 (1976), 195-216); the overlap is in Section 3 (Lemma 3.1, Theorem 3.2 and Corollary 3.3, pp. 201-202)."
+  - title: "On some exponential sums"
+    authors:
+      - "Andre Weil"
+    id: "doi:10.1073/pnas.34.5.204"
+    type: paper
+    location: "Proceedings of the National Academy of Sciences 34 (1948), no. 5, 204-207"
+    relationship: background
+    author_endorsement: n/a
+    note: "Source of the classical Kloosterman sum bound |K(u,v;p)| <= 2 sqrt(p), taken as the explicit Prop parameter WeilKloostermanBound rather than proved in Mathlib; bibliographic record verified, PMC full text behind an automated download challenge."
+  - title: "Harmonic analysis on the positive rationals. Determination of the group generated by the ratios (an+b)/(An+B)"
+    authors:
+      - "P. D. T. A. Elliott"
+      - "Jonathan Kish"
+    id: "doi:10.1112/S0025579317000304"
+    type: paper
+    location: "Mathematika 63 (2017), no. 3, 919-943"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Source of the classical character-sum theorem parameterized explicitly as ElliottKishThm2 in CaraianiSemigroup/Duality.lean (arXiv:1602.03263v1 read in full; typeset Mathematika edition unexamined, published modulus taken from the 2023 restatement)."
+  - title: "Harmonic analysis on the positive rationals: computation of character sums"
+    authors:
+      - "P. D. T. A. Elliott"
+      - "Jonathan Kish"
+    id: "doi:10.1007/s11139-021-00488-7"
+    type: paper
+    location: "Ramanujan J. 61 (2023), 237-250"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Quotes the explicit modulus 6(a,A)(aA)^2 Delta^3 used in the prime-3 duality repair in CaraianiSemigroup/Duality.lean."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (55 submodules in CaraianiSemigroup, 262 of 262 public declarations verified in CaraianiSemigroup/Verify.lean; zero sorry, zero native_decide, standard axioms only). Unified companion paper coverage: Main results: 5 of 6 compared in Lean (83%, Theorems 1-4 and Theorem 6) plus partial kernel base-certificate discharge for Theorem 5 (theorem5_further_primes_of_witnesses); 13 of 15 non-open numbered statements compared in Lean (87%, including Proposition 14 and all seven lemmas). Theorems 1-5 take Weil's 1948 Kloosterman bound as the explicit Prop hypothesis WeilKloostermanBound; Proposition 14 takes ElliottKishThm2 and Theorem 6 takes both WeilKloostermanBound and ElliottKishThm2 as explicit Prop hypotheses. All ten base certificates for q in {3, 5, 7, 11, 13, 17, 19, 23, 29, 31} and all 240,339 sharpened witness-interval primes for q in {3, 5, 7, 11, 13} are proved inside Lean 4's kernel; Theorem 5 witness ranges for q in {17, 19, 23, 29, 31} are checked by external C replay."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for discovery, falsification, fidelity auditing, and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery, cross-model falsification and fidelity auditing, multi-draft proof sharpening, and Lean 4 + Mathlib formalization."
+  spend_usd: "not tracked"
+  notes: "AI-assisted formalization: AI systems generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "The two published analytic-number-theory results used by the paper — Weil's bound for Kloosterman sums (Weil 1948) and Elliott-Kish (2017) Theorem 2 — are not in Mathlib and are passed explicitly as Prop hypotheses (WeilKloostermanBound and ElliottKishThm2) rather than declared as axioms. The 30 compared theorems in Challenge.lean cover all seven lemmas (Lemmas 8-13 and 15), Proposition 14 (proposition9_group_generated), the five Lean-proved main theorems (Theorems 1-4 and Theorem 6 / theorem10_duality), the kernel base-certificate discharge for Theorem 5 (q in {17, 19, 23, 29, 31}), all ten pure-kernel base certificates (q = 3..31), and all five pure-kernel sharpened witness-range certificates (q = 3..13). Caraiani's Section 1 largeness conjecture asks for all of Q^* after adjoining finitely many generators (the sign needs -1), whereas theorem3_caraiani_adjoin_q_sharp establishes generation of Q_{>0} (adjoining -1 yields Q^* immediately). In Challenge.lean, Proposition 14 and Theorem 6 state the exact subgroup equalities and additive state criterion directly over GPrimeSet q without embedding tactic proof terms in a Subgroup carrier, and Solution.lean bridges them to CaraianiSemigroup.proposition9_group_generated and CaraianiSemigroup.theorem10_duality. In addition, lemmaS_order_unit_state is formalized for an arbitrary torsion-free commutative group G and submonoid M, strictly generalizing the paper's Lemma 15 (its specialization to G = G'_q and M the monoid of Lemma 15)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via CaraianiSemigroup/Verify.lean (262 of 262 public declarations, zero sorry, zero native_decide, standard axioms only), 30-theorem Comparator kernel-Expr check, and cross-family statement-fidelity auditing. Independent mechanical Lean checking and automated editorial review will be recorded in Palomar's submission pipeline upon submission. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "CaraianiSemigroupChallenge"
+  theorems:
+    - name: "lemma0_numerator_coprime"
+      informal: "Lemma 8: every x in W_q is positive and satisfies q does not divide x.num."
+    - name: "lemmaB_steps_full"
+      informal: "Lemma 9: P-step and I-step algebraic identities and membership implications under the unrestricted hypotheses."
+    - name: "lemmaC_induction"
+      informal: "Lemma 10: strong induction on primes characterizing W_q = WqTargetSet q and Conjectures 2.1 and 2.2 from a finite base threshold y."
+    - name: "lemma1_fejer_all"
+      informal: "Lemma 11: bundled Fejer weight count and sum, Fourier expansion, Parseval identity, and congruence-class and L2 character-sum bounds for every modulus q >= 2."
+    - name: "lemma2_twisted_hyperbola"
+      informal: "Lemma 12: Fejer-weighted twisted hyperbola count bound modulo an odd prime p, assuming WeilKloostermanBound."
+    - name: "lemma_composite_kloosterman_l1"
+      informal: "Lemma 13: elementary composite-modulus Kloosterman identities and L1 bounds modulo q and q^2 with no external hypothesis."
+    - name: "lemmaS_order_unit_state"
+      informal: "Lemma 15: abstract order-unit state extension lemma on a torsion-free abelian group."
+    - name: "theorem1_step_sharp"
+      informal: "Theorem 1: for every odd prime q and every prime p >= P^*(q) = max((64q+1)^2, (R_I^*(q))^2), p admits both a P-witness and an I-witness, assuming WeilKloostermanBound."
+    - name: "theorem2_finite_reduction_sharp"
+      informal: "Theorem 2: for every odd prime q, Conjectures 2.1 and 2.2, W_q = WqTargetSet q, and membership of 1, r, and 1/r for all primes r < P^*(q) with r != q are pairwise equivalent, assuming WeilKloostermanBound."
+    - name: "theorem3_caraiani_large_Wq_sharp"
+      informal: "Theorem 3: for every odd prime q and every B >= P^*(q) - 1, Caraiani's augmented semigroup W_q[B] equals WqTargetSet q, assuming WeilKloostermanBound."
+    - name: "theorem3_caraiani_adjoin_q_sharp"
+      informal: "Theorem 3 companion: for every odd prime q and every B >= P^*(q) - 1, adjoining q to W_q[B] generates all positive rationals, assuming WeilKloostermanBound."
+    - name: "theorem4_pure_kernel_primes"
+      informal: "Theorem 4: W_q = WqTargetSet q and Conjectures 2.1 and 2.2 hold for all five odd primes q in {3, 5, 7, 11, 13}, with pure-kernel base and sharpened witness-range certificates covering 240,339 primes, assuming WeilKloostermanBound."
+    - name: "theorem5_further_primes_of_witnesses"
+      informal: "Theorem 5 (kernel base-certificate discharge): for q in {17, 19, 23, 29, 31}, W_q = WqTargetSet q and Conjectures 2.1 and 2.2 follow from WeilKloostermanBound and the five sharpened witness-range hypotheses below P^*(q)."
+    - name: "baseCert_q3"
+      informal: "Pure-kernel base certificate for q = 3: 1 in W_3 and r, 1/r in W_3 for every prime r <= 31 with r != 3."
+    - name: "baseCert_q5"
+      informal: "Pure-kernel base certificate for q = 5: 1 in W_5 and r, 1/r in W_5 for every prime r <= 29 with r != 5."
+    - name: "baseCert_q7"
+      informal: "Pure-kernel base certificate for q = 7: 1 in W_7 and r, 1/r in W_7 for every prime r <= 61 with r != 7."
+    - name: "baseCert_q11"
+      informal: "Pure-kernel base certificate for q = 11: 1 in W_11 and r, 1/r in W_11 for every prime r <= 43 with r != 11."
+    - name: "baseCert_q13"
+      informal: "Pure-kernel base certificate for q = 13: 1 in W_13 and r, 1/r in W_13 for every prime r <= 71 with r != 13."
+    - name: "baseCert_q17"
+      informal: "Pure-kernel base certificate for q = 17: 1 in W_17 and r, 1/r in W_17 for every prime r <= 89 with r != 17."
+    - name: "baseCert_q19"
+      informal: "Pure-kernel base certificate for q = 19: 1 in W_19 and r, 1/r in W_19 for every prime r <= 79 with r != 19."
+    - name: "baseCert_q23"
+      informal: "Pure-kernel base certificate for q = 23: 1 in W_23 and r, 1/r in W_23 for every prime r <= 229 with r != 23."
+    - name: "baseCert_q29"
+      informal: "Pure-kernel base certificate for q = 29: 1 in W_29 and r, 1/r in W_29 for every prime r <= 503 with r != 29."
+    - name: "baseCert_q31"
+      informal: "Pure-kernel base certificate for q = 31: 1 in W_31 and r, 1/r in W_31 for every prime r <= 599 with r != 31."
+    - name: "witnessRange_q3_sharp"
+      informal: "Pure-kernel witness-range certificate for q = 3 covering all 3,934 primes in (31, 37,249)."
+    - name: "witnessRange_q5_sharp"
+      informal: "Pure-kernel witness-range certificate for q = 5 covering all 9,845 primes in (29, 103,041)."
+    - name: "witnessRange_q7_sharp"
+      informal: "Pure-kernel witness-range certificate for q = 7 covering all 18,090 primes in (61, 201,601)."
+    - name: "witnessRange_q11_sharp"
+      informal: "Pure-kernel witness-range certificate for q = 11 covering all 75,222 primes in (43, 954,529)."
+    - name: "witnessRange_q13_sharp"
+      informal: "Pure-kernel witness-range certificate for q = 13 covering all 133,248 primes in (71, 1,774,224)."
+    - name: "proposition9_group_generated"
+      informal: "Proposition 14: for every odd prime q, assuming ElliottKishThm2, the generators of W_q prime to q generate G'_q, and all generators of W_q generate all positive rationals."
+    - name: "theorem10_duality"
+      informal: "Theorem 6: for every odd prime q, assuming WeilKloostermanBound and ElliottKishThm2, Conjectures 2.1 and 2.2 hold for q if and only if every state on G'_q vanishes identically."

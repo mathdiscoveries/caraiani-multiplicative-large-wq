@@ -1,0 +1,66 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Largeness and finite reduction for Caraiani's multiplicative semigroups",
+  "description": "Assuming Weil's bound, Caraiani's multiplicative semigroup W_q is large for every odd prime q. For B >= P^*(q) - 1, W_q[B] contains exactly the positive rationals whose reduced numerator is prime to q. By Fourier inversion modulo q and q^2, we prove that p and 1/p admit witnesses with smaller factors for every prime p >= P^*(q) = 32q^4 + O(q^{7/2}). Caraiani's Conjectures 2.1 and 2.2 reduce to membership of 1, r, 1/r in W_q for primes r < P^*(q) other than q. Under Weil's bound, pure-kernel Lean 4 proofs settle q = 3, 5, 7, 11, 13 with 240,339 witness primes. Lean base certificates and an exhaustive C witness search settle q = 17, 19, 23, 29, 31 under the same bound. Assuming also the theorem of Elliott and Kish, failure for q is equivalent to the existence of a nonzero completely additive state on the integers prime to q. Whether the conjectures hold for every odd prime q remains open. Companion page and archive: https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "number theory",
+    "multiplicative semigroups",
+    "Kloosterman sums",
+    "Collatz problem"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.aam.2010.01.009",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jnt.2005.06.010",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/00029890.2006.11920285",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0022-4049(76)90032-3",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1073/pnas.34.5.204",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/S0025579317000304",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s11139-021-00488-7",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "AI-assisted formalization: AI systems generated and checked this work. No human mathematician has yet refereed the proof."
+}

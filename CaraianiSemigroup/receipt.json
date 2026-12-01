@@ -1,0 +1,3179 @@
+{
+  "status": "PASS",
+  "mode": "comment_only_certified",
+  "verify_file": "CaraianiSemigroup/Verify.lean",
+  "print_axioms_statements": 262,
+  "kernel_bound": false,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 417,
+      "kind": "nat_truncating_sub",
+      "declaration": "CaraianiSemigroupChallenge.ElliottKishThm2",
+      "snippet": "let Δ : ℤ := (a : ℤ) * B - (A : ℤ) * b",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 90,
+      "kind": "division_operator",
+      "declaration": "CaraianiSemigroupChallenge.IsIWitness",
+      "snippet": "¬ q ∣ ((2 * D * m - 1) / (p * q))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 89,
+      "kind": "nat_truncating_sub",
+      "declaration": "CaraianiSemigroupChallenge.IsIWitness",
+      "snippet": "(p * q) ∣ (2 * D * m - 1) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 80,
+      "kind": "division_operator",
+      "declaration": "CaraianiSemigroupChallenge.IsPWitness",
+      "snippet": "(q * s1 * s2 + 1) / (2 * p) < p",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 127,
+      "kind": "junk_value_api",
+      "declaration": "CaraianiSemigroupChallenge.R_I_sharp",
+      "api": "Nat.sqrt",
+      "snippet": "Nat.sqrt (32 * q ^ 4) + Nat.sqrt (64 * q ^ 3) + 2",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 123,
+      "kind": "junk_value_api",
+      "declaration": "CaraianiSemigroupChallenge.WeilKloostermanBound",
+      "api": "Real.sqrt",
+      "snippet": "‖kloostermanSum p u v‖ ≤ 2 * Real.sqrt (p : ℝ)",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 102,
+      "kind": "nat_truncating_sub",
+      "declaration": "CaraianiSemigroupChallenge.fejerWeight",
+      "snippet": "if t.natAbs < L then L - t.natAbs else 0",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 44,
+      "kind": "division_operator",
+      "declaration": "CaraianiSemigroupChallenge.gGen",
+      "snippet": "def gGen (q m : ℕ) : ℚ := ((q : ℚ) * (m : ℚ) + 1) / (2 * (m : ℚ))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 41,
+      "kind": "division_operator",
+      "declaration": "CaraianiSemigroupChallenge.hGen",
+      "snippet": "def hGen : ℚ := 1 / 2",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 116,
+      "kind": "division_operator",
+      "declaration": "CaraianiSemigroupChallenge.hyperbolaErr",
+      "snippet": "2 * Real.sqrt (p : ℝ) * ((p : ℝ) * (L₁ : ℝ) - f₁) * ((p : ℝ) * (L₂ : ℝ) - f₂)) /",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 116,
+      "kind": "junk_value_api",
+      "declaration": "CaraianiSemigroupChallenge.hyperbolaErr",
+      "api": "Real.sqrt",
+      "snippet": "2 * Real.sqrt (p : ℝ) * ((p : ℝ) * (L₁ : ℝ) - f₁) * ((p : ℝ) * (L₂ : ℝ) - f₂)) /",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 115,
+      "kind": "nat_truncating_sub",
+      "declaration": "CaraianiSemigroupChallenge.hyperbolaErr",
+      "snippet": "(f₁ * ((p : ℝ) * (L₂ : ℝ) - f₂) + f₂ * ((p : ℝ) * (L₁ : ℝ) - f₁) +",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 111,
+      "kind": "division_operator",
+      "declaration": "CaraianiSemigroupChallenge.kloostermanSum",
+      "snippet": "eAdd (((u * (x : ZMod p) + v * ((x⁻¹ : (ZMod p)ˣ) : ZMod p)).val : ℝ) / (p : ℝ))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 190,
+      "kind": "division_operator",
+      "declaration": "CaraianiSemigroupChallenge.lemma1_fejer_all",
+      "snippet": "∑ h ∈ Finset.range p, ‖fejerDirichlet L (α + (h : ℝ) / (p : ℝ))‖ ^ 2 = (p : ℝ) * (L : ℝ)) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 185,
+      "kind": "nat_truncating_sub",
+      "declaration": "CaraianiSemigroupChallenge.lemma1_fejer_all",
+      "snippet": "((Finset.range L ×ˢ Finset.range L).filter (fun ab => (ab.1 : ℤ) - (ab.2 : ℤ) = t)).card) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 215,
+      "kind": "division_operator",
+      "declaration": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
+      "snippet": "‖N - ((p - 1 : ℕ) : ℂ) * z₁ * z₂ / ((p : ℂ) ^ 2)‖ ≤",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 206,
+      "kind": "nat_truncating_sub",
+      "declaration": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
+      "snippet": "let S₁ := Finset.Icc (τ₁ - (L₁ : ℤ)) (τ₁ + (L₁ : ℤ))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 161,
+      "kind": "division_operator",
+      "declaration": "CaraianiSemigroupChallenge.lemmaB_steps_full",
+      "snippet": "let k := (q * s1 * s2 + 1) / (2 * p)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 165,
+      "kind": "nat_truncating_sub",
+      "declaration": "CaraianiSemigroupChallenge.lemmaB_steps_full",
+      "snippet": "(∀ D m : ℕ, 1 ≤ D → 1 ≤ m → (p * q) ∣ (2 * D * m - 1) →",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 243,
+      "kind": "division_operator",
+      "declaration": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+      "snippet": "(q : ℝ) ^ 2 * ((q : ℝ) - 1) / Real.sqrt 2)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 224,
+      "kind": "junk_value_api",
+      "declaration": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+      "api": "Real.sqrt",
+      "snippet": "((q : ℝ) - 1) * Real.sqrt (q : ℝ)) ∧",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 224,
+      "kind": "nat_truncating_sub",
+      "declaration": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+      "snippet": "((q : ℝ) - 1) * Real.sqrt (q : ℝ)) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 288,
+      "kind": "nat_truncating_sub",
+      "declaration": "CaraianiSemigroupChallenge.theorem3_caraiani_adjoin_q_sharp",
+      "snippet": "{q B : ℕ} (hq : q.Prime) (hqodd : Odd q) (hB : P_sharp q - 1 ≤ B) :",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 281,
+      "kind": "nat_truncating_sub",
+      "declaration": "CaraianiSemigroupChallenge.theorem3_caraiani_large_Wq_sharp",
+      "snippet": "{q B : ℕ} (hq : q.Prime) (hqodd : Odd q) (hB : P_sharp q - 1 ≤ B) :",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    }
+  ],
+  "fidelity": null,
+  "target": "CaraianiSemigroup",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": null,
+  "source_doc": "/Users/tyler/repos/mathdisc/.wts/paper-caraiani-sync/findings/caraiani-multiplicative-large-wq/theoretician/report.md",
+  "source_files": 56,
+  "sources_sha256": "b489cc001dbeccdc2ad53954e027bfd16066e29e33a62187e32f895ee4681ae0",
+  "per_file_sha256": {
+    "CaraianiSemigroup.lean": "d9dfcbd01e3787d06f213fac7c7dff7200c330a5dde9eebfc5a8b85e4882160f",
+    "CaraianiSemigroup/BaseCerts.lean": "bfd2512492ac824d19979ccb82436758a0406ae85a69f9c9d529aefec2ca2417",
+    "CaraianiSemigroup/BaseCertsQ11_19.lean": "fa80b919f2bce80acc6468feafc34d16b1c2676c89c0283ffed19a52f1607792",
+    "CaraianiSemigroup/BaseCertsQ23.lean": "2d2a3399943d9ac3fb8e3e9a8cb7da031f508f49a246ba0fcee5d927e5369c9e",
+    "CaraianiSemigroup/BaseCertsQ29.lean": "97fc2a2ccbaa18f576c8a60221144064a8b44489f5a58097065e432200de0ce6",
+    "CaraianiSemigroup/BaseCertsQ31.lean": "9c1bcd6089a0290567ceb6976eb3945d625d56e365805879680435bf1fd991c1",
+    "CaraianiSemigroup/BaseCertsQ3_7.lean": "6c53008eb7a63a79baba8499ea01a21fefa8057b5204a8dec36fcec935c0ed21",
+    "CaraianiSemigroup/CompositeKloosterman.lean": "86bd55274c6f17633f3ee9da88c0a0a1832727e2f38b2441326cdb39dfd6d0a7",
+    "CaraianiSemigroup/ConcreteCases.lean": "43beba061149bc2e92e9221f7fd9006d13a2a73f427ef7f7f98074b55b481d96",
+    "CaraianiSemigroup/Defs.lean": "2ed163d52969b54eac33b63039f3d23629640d6bcf575d5ccde3b00e3f08bf9a",
+    "CaraianiSemigroup/Duality.lean": "c24a850234eab674dc4ebb9e6f08efe54acf9f4b246eeddeafacbcf8619499c7",
+    "CaraianiSemigroup/FejerKloosterman.lean": "c19a02523876735804ab1adbb39cd52dc1a159813bd65bb4f471cddae55a51dd",
+    "CaraianiSemigroup/ReductionAndLargeness.lean": "5362f50017205a63443d7f3560e3aa1cc1b13a0e1c0cdc40286a3ed98eeef70c",
+    "CaraianiSemigroup/StepBounds.lean": "2f289b63dba4f19b5e893fc8ec023b85ec84755152d7d97058fb83731ad9d2fc",
+    "CaraianiSemigroup/StepTheorem.lean": "4e0465096e6ccb0ef07bb599f336a724f4e39b320287129e9063d5413130c356",
+    "CaraianiSemigroup/StepTheoremSharp.lean": "79d36033c4e7b92c5001c5959b9adcc8f66b062c201033b2ceee04eb3b1a04f1",
+    "CaraianiSemigroup/Verify.lean": "a167e00bd26d29b7f09c3034a111259a01ee238f46a6f8c546bd8672c2fe9bfb",
+    "CaraianiSemigroup/WitnessCerts.lean": "8b8fb88488a770024ec1ccf8363f0eace7f4b3248120db1433e81c73510b41a0",
+    "CaraianiSemigroup/WitnessQ11_0.lean": "09196e155766e2ec0c80d150124be4bfa8b122faaaee99f292b08bd67caddddf",
+    "CaraianiSemigroup/WitnessQ11_1.lean": "78eaf47ff9b6eda7c0ea88662dd38ce95b6d76db170b00f38e4711f87aa903d3",
+    "CaraianiSemigroup/WitnessQ11_10.lean": "80ed9fb968c4ac9f2f716eea824f4fb7aabcf04356dcda518bbe657d1f044a9d",
+    "CaraianiSemigroup/WitnessQ11_11.lean": "7f7963bba41f051763db6ddfd206333f5bba4b31213c881bb593353dac2790c2",
+    "CaraianiSemigroup/WitnessQ11_2.lean": "f386ba1fe7dd6d455beb6f1a5f4a3e58fdfae8b84f49c990177c10380c8fa118",
+    "CaraianiSemigroup/WitnessQ11_3.lean": "f8dfd840cdf88f7e574e30d6b553bc4e0ce3992dfd4b94c81fe8bfe5c754e4ac",
+    "CaraianiSemigroup/WitnessQ11_4.lean": "b74b5f233e6a96ae169cc63ffa88ff031717a37158a100bce09ea7a959096856",
+    "CaraianiSemigroup/WitnessQ11_5.lean": "9224f3d07b940a4920d0265507e78d382ac0b55e12d99d0884bf9a8a1d670f54",
+    "CaraianiSemigroup/WitnessQ11_6.lean": "2b4ada61464bf687d1fb7a3d3c535e7c8f83b55642fd65fb958b0ad5c45fc4fd",
+    "CaraianiSemigroup/WitnessQ11_7.lean": "86170dc8df2dad9464f0b72afc7760c474a1e5e858708eb6bbbedb7e116d5ddf",
+    "CaraianiSemigroup/WitnessQ11_8.lean": "620a56e40127cd42c95da9576660db78782b38f13ccbe5cf771700d57324c25a",
+    "CaraianiSemigroup/WitnessQ11_9.lean": "98e0db54f70e935022836095b0d4d7974c35bfe1dba063d7bc9e8697dac13a12",
+    "CaraianiSemigroup/WitnessQ13_0.lean": "8193a2313e802f997bd0512c58cc4119b0f9c72251eee837c3a4cbda1bdd39e2",
+    "CaraianiSemigroup/WitnessQ13_1.lean": "13495f5b90c70a0446c6fc9d6c127bf6ed2393a54e61944f0a396dcf6117624f",
+    "CaraianiSemigroup/WitnessQ13_10.lean": "b3b289aedf5db39b8afcf44ee9804639d2a0839bead923c3c4c3806323417467",
+    "CaraianiSemigroup/WitnessQ13_11.lean": "9e7252b5e7f6e9242f6d97df805e5002618ae5dc8301a7df670aa6a5e026101b",
+    "CaraianiSemigroup/WitnessQ13_12.lean": "eeb910ce2b0f7b7f51d0964e509841b4621941fff0e9a97dd68f65b8294b3276",
+    "CaraianiSemigroup/WitnessQ13_13.lean": "ea4dffaa595b9a8ddb7f926daaaeb051fb94d08e2511ba3f77448fa58296f259",
+    "CaraianiSemigroup/WitnessQ13_14.lean": "caf3b1c59f4b3e84383af3db45ff5d4221969b9e105333a3d6f5c8ee3cd48c2c",
+    "CaraianiSemigroup/WitnessQ13_15.lean": "f7b487e5406ccc6eb86fc926c7f8b8303555168001d2c33d66699d1eefdd3979",
+    "CaraianiSemigroup/WitnessQ13_16.lean": "171c7c4425ef271c737b6c3ffe7e61e839e0c32dd248728724bf7a19d5a6ad5c",
+    "CaraianiSemigroup/WitnessQ13_17.lean": "84b5f8badd8aedb4a4a32e46e72f9886921b9df171f857aa84d6e49b41a1d532",
+    "CaraianiSemigroup/WitnessQ13_18.lean": "8fdf6797ac65682fa59123f8b30d38473718c4c3cb73e4d1bbfa6fafb31bc561",
+    "CaraianiSemigroup/WitnessQ13_19.lean": "86befe622f6d91a975bd5dd2a541a32a7e7d9d0f275b870917928de5efe244a5",
+    "CaraianiSemigroup/WitnessQ13_2.lean": "737cfbd4b159d15194595f1ef22704c1c3b8391cb5e1118b2281dcac3f5406ad",
+    "CaraianiSemigroup/WitnessQ13_3.lean": "0a232a22b769077e563da3bdbde4c02ba7b904f489d0df4068c305a37f73a5ea",
+    "CaraianiSemigroup/WitnessQ13_4.lean": "abb074920a8142c744f6ae424fc0da066a7de7b3073b7ea45ba1da64a1441263",
+    "CaraianiSemigroup/WitnessQ13_5.lean": "b5fa22ede73af0feef272f11c9626f5dfa299740a518da1e117ffcfdb4b02fa5",
+    "CaraianiSemigroup/WitnessQ13_6.lean": "f07a7f03caf3baa491ed94aa73e189ed24b56f4d7e016536f080447f272ead82",
+    "CaraianiSemigroup/WitnessQ13_7.lean": "135413e20524b72e94a75db7c9cf153304f0c9a0a024985d4de1e15c2e2e6896",
+    "CaraianiSemigroup/WitnessQ13_8.lean": "aa48e6995f8b4d82ae73098610b00414e879991262b23f21d1c855c3385301ee",
+    "CaraianiSemigroup/WitnessQ13_9.lean": "1cf631a9f74a7ad0478a0f8611d1ce807788b88c929e8adfb1970bf89fdaade4",
+    "CaraianiSemigroup/WitnessQ3.lean": "bcdc8ce9dfa235afe17dcbad701a273d764e9976526a0fcf4ba888cf14166d54",
+    "CaraianiSemigroup/WitnessQ5_0.lean": "92265ca72759ff937c8f5996fca91c86b3bb5318d829db502d5880e97df87035",
+    "CaraianiSemigroup/WitnessQ5_1.lean": "961377c4306947971216a3644de927549a12f903704ba6143b671aead610dfd9",
+    "CaraianiSemigroup/WitnessQ7_0.lean": "af29cb0bf6946f484e1b8d734b1023971a12adae9ec56d9aa1f9e8570a784e87",
+    "CaraianiSemigroup/WitnessQ7_1.lean": "00f0124c6168b9aa6d135942ecd8f5ea98f28432c41cd73e3da27949dde83b82",
+    "CaraianiSemigroup/WitnessQ7_2.lean": "cd931027c2db9f345a35475396cc4cd1f6962ee9417b9096be55158d1e430d62"
+  },
+  "per_file_code_signatures": {
+    "CaraianiSemigroup.lean": {
+      "code_sha256": "adbfe783a21b1b528e0a0b616496dfff90492ae7c291e88e6e0cc51398b5f0b4",
+      "code_lines": 55,
+      "doc_slots": [
+        [
+          55,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/BaseCerts.lean": {
+      "code_sha256": "308d16374678e26c8783253f98f4ff68b254648139c52eedc5bb0ce0df18af51",
+      "code_lines": 1258,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "mod_doc"
+        ],
+        [
+          416,
+          false,
+          "decl_doc"
+        ],
+        [
+          564,
+          false,
+          "decl_doc"
+        ],
+        [
+          593,
+          false,
+          "mod_doc"
+        ],
+        [
+          593,
+          false,
+          "decl_doc"
+        ],
+        [
+          597,
+          false,
+          "decl_doc"
+        ],
+        [
+          601,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          852,
+          false,
+          "decl_doc"
+        ],
+        [
+          938,
+          false,
+          "mod_doc"
+        ],
+        [
+          938,
+          false,
+          "decl_doc"
+        ],
+        [
+          943,
+          false,
+          "decl_doc"
+        ],
+        [
+          948,
+          false,
+          "decl_doc"
+        ],
+        [
+          976,
+          false,
+          "decl_doc"
+        ],
+        [
+          988,
+          false,
+          "decl_doc"
+        ],
+        [
+          1006,
+          false,
+          "decl_doc"
+        ],
+        [
+          1010,
+          false,
+          "decl_doc"
+        ],
+        [
+          1013,
+          false,
+          "decl_doc"
+        ],
+        [
+          1164,
+          false,
+          "decl_doc"
+        ],
+        [
+          1175,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/BaseCertsQ11_19.lean": {
+      "code_sha256": "5d96f19f3005d18f5f293034d891c0b393b2220e17059fa641eae63688b5cbc6",
+      "code_lines": 159,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/BaseCertsQ23.lean": {
+      "code_sha256": "c3abadf9503ea25b4daec154d98c862ad047266ac31d60df1ed8b60e2af6b60e",
+      "code_lines": 143,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/BaseCertsQ29.lean": {
+      "code_sha256": "e5e68345c999554217b98b58c5c4172ef681d79ba3e9352ea81be2f85bf39a8e",
+      "code_lines": 493,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/BaseCertsQ31.lean": {
+      "code_sha256": "54939c0868f74b0dc677bbaa1f538922b5bae8231eeda406ba6c7d6cebf1c2f0",
+      "code_lines": 558,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/BaseCertsQ3_7.lean": {
+      "code_sha256": "32261efcac33d8a884661fc2cb648315bdfb270d8a916ecbe6f62ab144da6d80",
+      "code_lines": 83,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/CompositeKloosterman.lean": {
+      "code_sha256": "c665cbe33c7741fabf0139488ccab92e7328198bd45b68b79dbd2016d6c290bd",
+      "code_lines": 709,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "mod_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "mod_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "mod_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          316,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          363,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          442,
+          false,
+          "decl_doc"
+        ],
+        [
+          487,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
+          false,
+          "decl_doc"
+        ],
+        [
+          507,
+          false,
+          "decl_doc"
+        ],
+        [
+          534,
+          false,
+          "decl_doc"
+        ],
+        [
+          679,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/ConcreteCases.lean": {
+      "code_sha256": "0705fa05008a26d9fecae4454df94bf293719ad2e906a5509b0c6f9d2c72f8bd",
+      "code_lines": 320,
+      "doc_slots": [
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "mod_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "mod_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "mod_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/Defs.lean": {
+      "code_sha256": "71ea23c05208452ab1f106d4db2c5884aaf374a266bf86cc77894fd23743252e",
+      "code_lines": 685,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "mod_doc"
+        ],
+        [
+          109,
+          false,
+          "mod_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "mod_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          336,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ],
+        [
+          388,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "mod_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          513,
+          false,
+          "decl_doc"
+        ],
+        [
+          611,
+          false,
+          "decl_doc"
+        ],
+        [
+          620,
+          false,
+          "mod_doc"
+        ],
+        [
+          620,
+          false,
+          "decl_doc"
+        ],
+        [
+          637,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/Duality.lean": {
+      "code_sha256": "2cfe798086c957f1c9a50c24183e498b50b6d09d0afed84d1f46e7310cca015e",
+      "code_lines": 2522,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "mod_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          604,
+          false,
+          "mod_doc"
+        ],
+        [
+          604,
+          false,
+          "decl_doc"
+        ],
+        [
+          619,
+          false,
+          "decl_doc"
+        ],
+        [
+          699,
+          false,
+          "decl_doc"
+        ],
+        [
+          1008,
+          false,
+          "decl_doc"
+        ],
+        [
+          1417,
+          false,
+          "decl_doc"
+        ],
+        [
+          1754,
+          false,
+          "mod_doc"
+        ],
+        [
+          1776,
+          false,
+          "decl_doc"
+        ],
+        [
+          2104,
+          false,
+          "mod_doc"
+        ],
+        [
+          2119,
+          false,
+          "decl_doc"
+        ],
+        [
+          2155,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/FejerKloosterman.lean": {
+      "code_sha256": "6a91c3e6ba66a6b42bcef23c9a005d125fb97208f819430bb451ca0c4ae92d1d",
+      "code_lines": 1322,
+      "doc_slots": [
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "mod_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          378,
+          false,
+          "mod_doc"
+        ],
+        [
+          378,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          590,
+          false,
+          "decl_doc"
+        ],
+        [
+          726,
+          false,
+          "decl_doc"
+        ],
+        [
+          759,
+          false,
+          "mod_doc"
+        ],
+        [
+          759,
+          false,
+          "decl_doc"
+        ],
+        [
+          811,
+          false,
+          "decl_doc"
+        ],
+        [
+          815,
+          false,
+          "mod_doc"
+        ],
+        [
+          815,
+          false,
+          "decl_doc"
+        ],
+        [
+          819,
+          false,
+          "decl_doc"
+        ],
+        [
+          843,
+          false,
+          "decl_doc"
+        ],
+        [
+          1217,
+          false,
+          "mod_doc"
+        ],
+        [
+          1302,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/ReductionAndLargeness.lean": {
+      "code_sha256": "ec957eb9f13eb6c01b9187488bdd0d96c1faec8c001e88f0ac8f67d21195b98e",
+      "code_lines": 334,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "mod_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/StepBounds.lean": {
+      "code_sha256": "9253cb486c520f8545bffc539a330fbba9145e43a246afdf0f25bfb1e8eb4a32",
+      "code_lines": 854,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "mod_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          514,
+          false,
+          "decl_doc"
+        ],
+        [
+          518,
+          false,
+          "mod_doc"
+        ],
+        [
+          518,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          568,
+          false,
+          "decl_doc"
+        ],
+        [
+          579,
+          false,
+          "decl_doc"
+        ],
+        [
+          703,
+          false,
+          "decl_doc"
+        ],
+        [
+          849,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/StepTheorem.lean": {
+      "code_sha256": "cca16b67612b63430d72535c51ab5edcf74e39c7ce290b32c2721ddf994618bf",
+      "code_lines": 1402,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "mod_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          601,
+          false,
+          "decl_doc"
+        ],
+        [
+          839,
+          false,
+          "mod_doc"
+        ],
+        [
+          839,
+          false,
+          "decl_doc"
+        ],
+        [
+          1193,
+          false,
+          "decl_doc"
+        ],
+        [
+          1394,
+          false,
+          "mod_doc"
+        ],
+        [
+          1394,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/StepTheoremSharp.lean": {
+      "code_sha256": "8c81dbfd85bb217ed11a8c9a9995cdbd576ac8f3de2adff99ec67e47333e98c2",
+      "code_lines": 1690,
+      "doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "mod_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "decl_doc"
+        ],
+        [
+          607,
+          false,
+          "decl_doc"
+        ],
+        [
+          792,
+          false,
+          "decl_doc"
+        ],
+        [
+          1175,
+          false,
+          "mod_doc"
+        ],
+        [
+          1175,
+          false,
+          "decl_doc"
+        ],
+        [
+          1270,
+          false,
+          "decl_doc"
+        ],
+        [
+          1463,
+          false,
+          "decl_doc"
+        ],
+        [
+          1531,
+          false,
+          "mod_doc"
+        ],
+        [
+          1531,
+          false,
+          "decl_doc"
+        ],
+        [
+          1663,
+          false,
+          "decl_doc"
+        ],
+        [
+          1670,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/Verify.lean": {
+      "code_sha256": "f7814d92372d7f6198ba17d20bbf8da1448628403a687a2864ebc5e2b546f087",
+      "code_lines": 264,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessCerts.lean": {
+      "code_sha256": "07755a2aa5ecac46c9f599ab5b0c26477a38c944127ff1ae1674aa1e08ed19f7",
+      "code_lines": 356,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "mod_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "mod_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_0.lean": {
+      "code_sha256": "18c0023476d0284db552855870b5a4ac4bc5e548fb0c4470f85e411a21cd5983",
+      "code_lines": 24,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_1.lean": {
+      "code_sha256": "8fb461481a04149a32ca848ec9aafa26c18387f3f6bc7f4da6ba50be27dad752",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_10.lean": {
+      "code_sha256": "4f6685cf3b1966fde114b528a57b0aa5c99d837fe279aa70f628bb8a21dac16f",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_11.lean": {
+      "code_sha256": "e85b4b475902f683e8702cfcf296b4ae72f37d81a41024465e8f47f48b7d44d9",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_2.lean": {
+      "code_sha256": "1bdd5e63810570f0e3b67402fea48683553456b692f4a7c3c309962a896e3eec",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_3.lean": {
+      "code_sha256": "613cee6cffd3e2b181ff746093baf07640e4c77e27fa60c1619e5ad13924ecb5",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_4.lean": {
+      "code_sha256": "ff7497ba818e6dfb6a68d21627b29551adea800b632f4ca25e39c2dc6603796b",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_5.lean": {
+      "code_sha256": "de3ab784af30543ede90009228ed16ae52513d11246cd5be00e8893c27a4c6e5",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_6.lean": {
+      "code_sha256": "b6ebb9165b6748ee6cbed79950b0672739c2bfb93c92ec5225a46359a95710b3",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_7.lean": {
+      "code_sha256": "dade85b348e8639b4fc6dd75f17bec1a8f111bd48d0adf52bd56cf5aa5d7ff13",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_8.lean": {
+      "code_sha256": "bff7e047beaca1d02dbcc0bcdcfb8bfaaf6e14e80742e8387654b77577a0c7a0",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ11_9.lean": {
+      "code_sha256": "864416c03b5fabbe84ab554738081f495cf8df515a698d6c65e12fc63e66bf58",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_0.lean": {
+      "code_sha256": "b000656dc1699ff57933f9452df32001c37775a56cbfc72ae3d1a3e6dc0b3046",
+      "code_lines": 24,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_1.lean": {
+      "code_sha256": "278c3a8e2d6e121c6b70530add6d8e3e72335bf75576a0d02c0f81cb4db89825",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_10.lean": {
+      "code_sha256": "17a360dd1b3bc3ddf45302a022e37d1564bca75cc85a12aea46597b58678e819",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_11.lean": {
+      "code_sha256": "e9c438de8b2b315691d857780c5dba0486c925850accf7fa755a2b4215c1f88c",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_12.lean": {
+      "code_sha256": "9c24ae76288368a6819a795eaf81e0fe7d0ff7f81f0e8323a62147902cd2a570",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_13.lean": {
+      "code_sha256": "fa53a2ce6a7d30dbb31911b015fd04a389bdc1f4190fe10def4eb1ee8415e64d",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_14.lean": {
+      "code_sha256": "34c4d832569041001afb5614dbbbc964119dda5d193fdc443c9fcaaf387ce5b5",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_15.lean": {
+      "code_sha256": "7d12286d4d6697e556667c7fb8743ae62d25cde072d98541ca40faeaccf7cf8c",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_16.lean": {
+      "code_sha256": "3a6814acc1e82c70aeba5abe9c21705e9aed92df76f5e44a29bc4d050a13b6df",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_17.lean": {
+      "code_sha256": "7a21b368b127a787971df4bd41eac2cf98b83d7bc0bea506172018fac4ebe69d",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_18.lean": {
+      "code_sha256": "903b00a9e1eaa48587ab5654998bb20bc2e8559addedb912a07e4b423d7a356e",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_19.lean": {
+      "code_sha256": "07b8473049e6386043c4bc773f6126a07e40ef7ae08e8e615d4d6430b31fa03a",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_2.lean": {
+      "code_sha256": "03a081127050c0496032f47cf6da91450576206857c64e3945f79ebc94c8e2ed",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_3.lean": {
+      "code_sha256": "d8cb25362095d26e8da7429eb209b82e7cbff83c2f694d3c3e347a028b3e2c90",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_4.lean": {
+      "code_sha256": "12239d01d2d0f569264474eea0594a4e06b790591570a2731bb64a73246652ca",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_5.lean": {
+      "code_sha256": "e030d4e16365a0f528637ecce050cdf9cb109813c0be5dc18085d94d745bc7f0",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_6.lean": {
+      "code_sha256": "6c93615e0949dd0f1e1d31655f1218ef3e6d55128f8c0d5b847eee57e8953f36",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_7.lean": {
+      "code_sha256": "b14824ddc860bc2f32c933112521f575b82f5230abd5aad201c786e4341ecd53",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_8.lean": {
+      "code_sha256": "ad1fdb82f2855072ce9349cf87aebc932d69026ebffaa0bf95155a16f57c90f4",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ13_9.lean": {
+      "code_sha256": "7c44135a68334f35c8d11c6f20c21e8ae270f92297cfd4ec79270d41fb97fdd9",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ3.lean": {
+      "code_sha256": "87d6ca7d1b9655240d0d8f66927d2c94c4910e15f76bfadca06e74bee524b783",
+      "code_lines": 24,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ5_0.lean": {
+      "code_sha256": "46eab30db7c61be183433ae62a825d0b033f1918f1933c5eb945717b9e790743",
+      "code_lines": 24,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ5_1.lean": {
+      "code_sha256": "75a00df8f1a11ae53cfb1a6fc982336fcb64ab8f4696f64145080d414c011b90",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ7_0.lean": {
+      "code_sha256": "e98c027d17c197fb606e8e9bf6ce5cb2174f3dc056d056f9db4ef5fc179efb8c",
+      "code_lines": 24,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ7_1.lean": {
+      "code_sha256": "065555733590b5d402220b5e7e66f1dff58a4d6f52d2c9e03857c8bee398e2ab",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CaraianiSemigroup/WitnessQ7_2.lean": {
+      "code_sha256": "e8f046daaa8c2c24cb875ff63496686a6eddc487e227ab3a246769bab71cf128",
+      "code_lines": 14,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lakefile.toml": "bf61a3dc542c352337bdd17d6ee2f9b722eba58081c2ee671f789b8107aaa2d4"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": false,
+  "audit": null,
+  "sanity": null,
+  "blind_spec": null,
+  "declarations_verified": 262,
+  "axioms_stdout_sha256": "16e7f7b530507c509d18f1ab84c9b80c6c9c5f4094332d9d413522dd8a88dfc6",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "CaraianiSemigroup.subsemigroup_pow_mem": "∀ {T : Subsemigroup Rat} {x : Rat} {n : Nat},   SetLike.instMembership.mem T x → instLENat.le 1 n → SetLike.instMembership.mem T (instHPow.hPow x n)",
+      "CaraianiSemigroup.two_mul_Tq": "∀ {q m : Nat}, Odd q → Odd m → Eq (instHMul.hMul 2 (CaraianiSemigroup.Tq q m)) (instHAdd.hAdd (instHMul.hMul q m) 1)",
+      "CaraianiSemigroup.gGen_eq_Tq_div": "∀ {q m : Nat}, Odd q → Odd m → Eq (CaraianiSemigroup.gGen q m) (instHDiv.hDiv (CaraianiSemigroup.Tq q m).cast m.cast)",
+      "CaraianiSemigroup.gGen_two_mul_add_one": "∀ {q : Nat},   Odd q →     ∀ (k : Nat),       Eq (CaraianiSemigroup.gGen q (instHAdd.hAdd (instHMul.hMul 2 k) 1))         (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul q.cast k.cast) (instHDiv.hDiv (instHAdd.hAdd q 1) 2).cast)           (instHAdd.hAdd (instHMul.hMul 2 k.cast) 1))",
+      "CaraianiSemigroup.WqGenSet_eq_caraiani": "∀ {q : Nat},   Odd q →     Eq (CaraianiSemigroup.WqGenSet q)       (Set.instUnion.union (Set.instSingletonSet.singleton (1 / 2))         (Set.range fun k =>           instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul q.cast k.cast) (instHDiv.hDiv (instHAdd.hAdd q 1) 2).cast)             (instHAdd.hAdd (instHMul.hMul 2 k.cast) 1)))",
+      "CaraianiSemigroup.hGen_pos": "Rat.instLT.lt 0 CaraianiSemigroup.hGen",
+      "CaraianiSemigroup.gGen_pos": "∀ {q m : Nat}, instLTNat.lt 0 m → Rat.instLT.lt 0 (CaraianiSemigroup.gGen q m)",
+      "CaraianiSemigroup.hGen_mem_Wq": "∀ (q : Nat), SetLike.instMembership.mem (CaraianiSemigroup.Wq q) CaraianiSemigroup.hGen",
+      "CaraianiSemigroup.gGen_mem_Wq": "∀ {q m : Nat}, Odd m → SetLike.instMembership.mem (CaraianiSemigroup.Wq q) (CaraianiSemigroup.gGen q m)",
+      "CaraianiSemigroup.Aset_mul_mem": "∀ {q a b : Nat},   Set.instMembership.mem (CaraianiSemigroup.Aset q) a →     Set.instMembership.mem (CaraianiSemigroup.Aset q) b →       Set.instMembership.mem (CaraianiSemigroup.Aset q) (instHMul.hMul a b)",
+      "CaraianiSemigroup.Bset_mul_mem": "∀ {q a b : Nat},   Set.instMembership.mem (CaraianiSemigroup.Bset q) a →     Set.instMembership.mem (CaraianiSemigroup.Bset q) b →       Set.instMembership.mem (CaraianiSemigroup.Bset q) (instHMul.hMul a b)",
+      "CaraianiSemigroup.one_mem_Aset_iff": "∀ (q : Nat),   Iff (Set.instMembership.mem (CaraianiSemigroup.Aset q) 1) (SetLike.instMembership.mem (CaraianiSemigroup.Wq q) 1)",
+      "CaraianiSemigroup.one_mem_Bset_iff": "∀ (q : Nat),   Iff (Set.instMembership.mem (CaraianiSemigroup.Bset q) 1) (SetLike.instMembership.mem (CaraianiSemigroup.Wq q) 1)",
+      "CaraianiSemigroup.rat_num_dvd_of_eq_div": "∀ {x : Rat} {a b : Int}, Ne b 0 → Eq x (instHDiv.hDiv a.cast b.cast) → Int.instDvd.dvd x.num a",
+      "CaraianiSemigroup.hGen_num_eq_one": "Eq CaraianiSemigroup.hGen.num 1",
+      "CaraianiSemigroup.rat_mul_num_dvd": "∀ (x y : Rat), Int.instDvd.dvd (instHMul.hMul x y).num (instHMul.hMul x.num y.num)",
+      "CaraianiSemigroup.Wq_le_targetSubsemigroup": "∀ {q : Nat} (hq : Nat.Prime q),   Subsemigroup.instPartialOrder.le (CaraianiSemigroup.Wq q) (CaraianiSemigroup.WqTargetSubsemigroup hq)",
+      "CaraianiSemigroup.lemma0_numerator_coprime": "∀ {q : Nat},   Nat.Prime q →     ∀ {x : Rat},       SetLike.instMembership.mem (CaraianiSemigroup.Wq q) x →         And (Rat.instLT.lt 0 x) (Not (Int.instDvd.dvd q.cast x.num))",
+      "CaraianiSemigroup.lemma0_Aset_not_dvd": "∀ {q n : Nat}, Nat.Prime q → Set.instMembership.mem (CaraianiSemigroup.Aset q) n → Not (Nat.instDvd.dvd q n)",
+      "CaraianiSemigroup.Wq_eq_target_implies_conj21_22": "∀ {q : Nat},   Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq q)) (CaraianiSemigroup.WqTargetSet q) →     And (CaraianiSemigroup.WeakQxPlusOneConj21 q) (CaraianiSemigroup.WeakQxPlusOneConj22 q)",
+      "CaraianiSemigroup.P_witness_k_bounds": "∀ {q p s1 s2 : Nat},   Nat.Prime q →     CaraianiSemigroup.IsPWitness q p s1 s2 →       have k := instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul (instHMul.hMul q s1) s2) 1) (instHMul.hMul 2 p);       And (Eq (instHMul.hMul (instHMul.hMul 2 p) k) (instHAdd.hAdd (instHMul.hMul (instHMul.hMul q s1) s2) 1))         (And (instLTNat.lt 0 k)           (And (instLTNat.lt k p)             (And (Not (Nat.instDvd.dvd q k))               (And (Odd (instHMul.hMul s1 s2)) (Not (Nat.instDvd.dvd q (instHMul.hMul s1 s2)))))))",
+      "CaraianiSemigroup.I_witness_k_bounds": "∀ {q p D m : Nat},   Nat.Prime q →     Odd q →       Nat.Prime p →         Ne p q →           CaraianiSemigroup.IsIWitness q p D m →             have k := instHDiv.hDiv (instHSub.hSub (instHMul.hMul (instHMul.hMul 2 D) m) 1) (instHMul.hMul p q);             And (Eq (instHMul.hMul (instHMul.hMul p q) k) (instHSub.hSub (instHMul.hMul (instHMul.hMul 2 D) m) 1))               (And (instLTNat.lt 0 k)                 (And (instLTNat.lt k p)                   (And (Not (Nat.instDvd.dvd q k))                     (And (Not (Nat.instDvd.dvd q D))                       (And (Not (Nat.instDvd.dvd q m))                         (And (Odd (instHMul.hMul k p)) (Not (Nat.instDvd.dvd q (instHMul.hMul k p)))))))))",
+      "CaraianiSemigroup.lemmaB_P_identity": "∀ {q p s1 s2 : Nat},   Nat.Prime q →     CaraianiSemigroup.IsPWitness q p s1 s2 →       have k := instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul (instHMul.hMul q s1) s2) 1) (instHMul.hMul 2 p);       Eq p.cast         (instHMul.hMul (instHMul.hMul (instHMul.hMul (CaraianiSemigroup.gGen q (instHMul.hMul s1 s2)) s1.cast) s2.cast)           (Rat.instInv.inv k.cast))",
+      "CaraianiSemigroup.lemmaB_I_identity": "∀ {q p D m : Nat},   Nat.Prime q →     Odd q →       Nat.Prime p →         Ne p q →           CaraianiSemigroup.IsIWitness q p D m →             have k := instHDiv.hDiv (instHSub.hSub (instHMul.hMul (instHMul.hMul 2 D) m) 1) (instHMul.hMul p q);             Eq (Rat.instInv.inv p.cast)               (instHMul.hMul                 (instHMul.hMul (instHMul.hMul (CaraianiSemigroup.gGen q (instHMul.hMul k p)) k.cast)                   (Rat.instInv.inv D.cast))                 (Rat.instInv.inv m.cast))",
+      "CaraianiSemigroup.lemmaB_P_step_of_le": "∀ {q p s1 s2 : Nat} {S : Subsemigroup Rat},   Subsemigroup.instPartialOrder.le (CaraianiSemigroup.Wq q) S →     Nat.Prime q →       CaraianiSemigroup.IsPWitness q p s1 s2 →         SetLike.instMembership.mem S s1.cast →           SetLike.instMembership.mem S s2.cast →             SetLike.instMembership.mem S                 (Rat.instInv.inv                   (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul (instHMul.hMul q s1) s2) 1) (instHMul.hMul 2 p)).cast) →               SetLike.instMembership.mem S p.cast",
+      "CaraianiSemigroup.lemmaB_P_step": "∀ {q p s1 s2 : Nat},   Nat.Prime q →     instLTNat.lt 0 p →       CaraianiSemigroup.IsPWitness q p s1 s2 →         Set.instMembership.mem (CaraianiSemigroup.Aset q) s1 →           Set.instMembership.mem (CaraianiSemigroup.Aset q) s2 →             Set.instMembership.mem (CaraianiSemigroup.Bset q)                 (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul (instHMul.hMul q s1) s2) 1) (instHMul.hMul 2 p)) →               Set.instMembership.mem (CaraianiSemigroup.Aset q) p",
+      "CaraianiSemigroup.lemmaB_I_step_of_le": "∀ {q p D m : Nat} {S : Subsemigroup Rat},   Subsemigroup.instPartialOrder.le (CaraianiSemigroup.Wq q) S →     Nat.Prime q →       Odd q →         Nat.Prime p →           Ne p q →             CaraianiSemigroup.IsIWitness q p D m →               SetLike.instMembership.mem S                   (instHDiv.hDiv (instHSub.hSub (instHMul.hMul (instHMul.hMul 2 D) m) 1) (instHMul.hMul p q)).cast →                 SetLike.instMembership.mem S (Rat.instInv.inv D.cast) →                   SetLike.instMembership.mem S (Rat.instInv.inv m.cast) →                     SetLike.instMembership.mem S (Rat.instInv.inv p.cast)",
+      "CaraianiSemigroup.lemmaB_I_step": "∀ {q p D m : Nat},   Nat.Prime q →     Odd q →       Nat.Prime p →         Ne p q →           CaraianiSemigroup.IsIWitness q p D m →             Set.instMembership.mem (CaraianiSemigroup.Aset q)                 (instHDiv.hDiv (instHSub.hSub (instHMul.hMul (instHMul.hMul 2 D) m) 1) (instHMul.hMul p q)) →               Set.instMembership.mem (CaraianiSemigroup.Bset q) D →                 Set.instMembership.mem (CaraianiSemigroup.Bset q) m →                   Set.instMembership.mem (CaraianiSemigroup.Bset q) p",
+      "CaraianiSemigroup.lemmaB_steps_full": "∀ {q p : Nat},   Nat.Prime q →     Odd q →       Nat.Prime p →         Ne p q →           And             (∀ (s1 s2 : Nat),               instLENat.le 1 s1 →                 instLENat.le 1 s2 →                   Odd s1 →                     Odd s2 →                       Nat.instDvd.dvd (instHMul.hMul 2 p) (instHAdd.hAdd (instHMul.hMul (instHMul.hMul q s1) s2) 1) →                         have k :=                           instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul (instHMul.hMul q s1) s2) 1) (instHMul.hMul 2 p);                         And                           (Eq p.cast                             (instHMul.hMul                               (instHMul.hMul (instHMul.hMul (CaraianiSemigroup.gGen q (instHMul.hMul s1 s2)) s1.cast)                                 s2.cast)                               (Rat.instInv.inv k.cast)))                           (And (instLTNat.lt 0 k)                             (And (Not (Nat.instDvd.dvd q k))                               (Set.instMembership.mem (CaraianiSemigroup.Aset q) s1 →                                 Set.instMembership.mem (CaraianiSemigroup.Aset q) s2 →                                   Set.instMembership.mem (CaraianiSemigroup.Bset q) k →                                     Set.instMembership.mem (CaraianiSemigroup.Aset q) p))))             (∀ (D m : Nat),               instLENat.le 1 D →                 instLENat.le 1 m →                   Nat.instDvd.dvd (instHMul.hMul p q) (instHSub.hSub (instHMul.hMul (instHMul.hMul 2 D) m) 1) →                     have k := instHDiv.hDiv (instHSub.hSub (instHMul.hMul (instHMul.hMul 2 D) m) 1) (instHMul.hMul p q);                     And (Odd (instHMul.hMul k p))                       (And                         (Eq (Rat.instInv.inv p.cast)                           (instHMul.hMul                             (instHMul.hMul (instHMul.hMul (CaraianiSemigroup.gGen q (instHMul.hMul k p)) k.cast)                               (Rat.instInv.inv D.cast))                             (Rat.instInv.inv m.cast)))                         (And (instLTNat.lt 0 k)                           (And (Not (Nat.instDvd.dvd q D))                             (And (Not (Nat.instDvd.dvd q m))                               (And (instLTNat.lt D p → instLTNat.lt m p → instLTNat.lt k p)                                 (Set.instMembership.mem (CaraianiSemigroup.Aset q) k →                                   Set.instMembership.mem (CaraianiSemigroup.Bset q) D →                                     Set.instMembership.mem (CaraianiSemigroup.Bset q) m →                                       Set.instMembership.mem (CaraianiSemigroup.Bset q) p)))))))",
+      "CaraianiSemigroup.nat_and_inv_mem_of_lt_primes": "∀ {q N : Nat} {S : Subsemigroup Rat},   SetLike.instMembership.mem S 1 →     (∀ (r : Nat),         instLTNat.lt r N →           Nat.Prime r →             Ne r q →               And (SetLike.instMembership.mem S r.cast) (SetLike.instMembership.mem S (Rat.instInv.inv r.cast))) →       ∀ (n : Nat),         instLTNat.lt 0 n →           instLTNat.lt n N →             Not (Nat.instDvd.dvd q n) →               And (SetLike.instMembership.mem S n.cast) (SetLike.instMembership.mem S (Rat.instInv.inv n.cast))",
+      "CaraianiSemigroup.lemmaC_induction_subsemigroup": "∀ {q y : Nat} {S : Subsemigroup Rat} (hq : Nat.Prime q),   Odd q →     Subsemigroup.instPartialOrder.le (CaraianiSemigroup.Wq q) S →       Subsemigroup.instPartialOrder.le S (CaraianiSemigroup.WqTargetSubsemigroup hq) →         SetLike.instMembership.mem S 1 →           (∀ (r : Nat),               instLENat.le r y →                 Nat.Prime r →                   Ne r q →                     And (SetLike.instMembership.mem S r.cast) (SetLike.instMembership.mem S (Rat.instInv.inv r.cast))) →             (∀ (p : Nat),                 instLTNat.lt y p →                   Nat.Prime p → Ne p q → And (CaraianiSemigroup.HasPWitness q p) (CaraianiSemigroup.HasIWitness q p)) →               Eq (Subsemigroup.instSetLike.coe S) (CaraianiSemigroup.WqTargetSet q)",
+      "CaraianiSemigroup.lemmaC_induction": "∀ {q y : Nat},   Nat.Prime q →     Odd q →       SetLike.instMembership.mem (CaraianiSemigroup.Wq q) 1 →         (∀ (r : Nat),             instLENat.le r y →               Nat.Prime r →                 Ne r q →                   And (Set.instMembership.mem (CaraianiSemigroup.Aset q) r)                     (Set.instMembership.mem (CaraianiSemigroup.Bset q) r)) →           (∀ (p : Nat),               instLTNat.lt y p →                 Nat.Prime p → Ne p q → And (CaraianiSemigroup.HasPWitness q p) (CaraianiSemigroup.HasIWitness q p)) →             And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq q)) (CaraianiSemigroup.WqTargetSet q))               (And (CaraianiSemigroup.WeakQxPlusOneConj21 q) (CaraianiSemigroup.WeakQxPlusOneConj22 q))",
+      "CaraianiSemigroup.prod_pow_mem_subsemigroup": "∀ {S : Finset Rat} {T : Subsemigroup Rat} {c : Rat → Nat},   S.Nonempty →     (∀ (s : Rat), SetLike.instMembership.mem S s → SetLike.instMembership.mem T s) →       (∀ (s : Rat), SetLike.instMembership.mem S s → instLENat.le 1 (c s)) →         SetLike.instMembership.mem T (S.prod fun s => instHPow.hPow s (c s))",
+      "CaraianiSemigroup.lemmaG_positive_relation_group": "∀ {S : Finset Rat} {c : Rat → Nat},   (∀ (s : Rat), SetLike.instMembership.mem S s → Ne s 0) →     (∀ (s : Rat), SetLike.instMembership.mem S s → instLENat.le 1 (c s)) →       Eq (S.prod fun s => instHPow.hPow s (c s)) 1 →         And (S.Nonempty → SetLike.instMembership.mem (Subsemigroup.closure (Finset.instSetLike.coe S)) 1)           (∀ (x : Rat),             SetLike.instMembership.mem (Subsemigroup.closure (Finset.instSetLike.coe S)) x →               SetLike.instMembership.mem (Subsemigroup.closure (Finset.instSetLike.coe S)) (Rat.instInv.inv x))",
+      "CaraianiSemigroup.eAdd_zero": "Eq (CaraianiSemigroup.eAdd 0) 1",
+      "CaraianiSemigroup.eAdd_add": "∀ (x y : Real),   Eq (CaraianiSemigroup.eAdd (instHAdd.hAdd x y)) (instHMul.hMul (CaraianiSemigroup.eAdd x) (CaraianiSemigroup.eAdd y))",
+      "CaraianiSemigroup.eAdd_sub": "∀ (x y : Real),   Eq (CaraianiSemigroup.eAdd (instHSub.hSub x y))     (instHMul.hMul (CaraianiSemigroup.eAdd x) (CaraianiSemigroup.eAdd (Real.instNeg.neg y)))",
+      "CaraianiSemigroup.eAdd_neg": "∀ (x : Real), Eq (CaraianiSemigroup.eAdd (Real.instNeg.neg x)) (Complex.instInv.inv (CaraianiSemigroup.eAdd x))",
+      "CaraianiSemigroup.eAdd_int": "∀ (n : Int), Eq (CaraianiSemigroup.eAdd n.cast) 1",
+      "CaraianiSemigroup.eAdd_add_int": "∀ (x : Real) (n : Int), Eq (CaraianiSemigroup.eAdd (instHAdd.hAdd x n.cast)) (CaraianiSemigroup.eAdd x)",
+      "CaraianiSemigroup.norm_eAdd": "∀ (x : Real), Eq (Complex.instNorm.norm (CaraianiSemigroup.eAdd x)) 1",
+      "CaraianiSemigroup.star_eAdd": "∀ (x : Real),   Eq (RingHom.instFunLike.coe (starRingEnd Complex) (CaraianiSemigroup.eAdd x))     (CaraianiSemigroup.eAdd (Real.instNeg.neg x))",
+      "CaraianiSemigroup.eAdd_int_div_eq_stdAddChar": "∀ {N : Nat} [inst : NeZero N] (j : Int),   Eq (CaraianiSemigroup.eAdd (instHDiv.hDiv j.cast N.cast)) (AddChar.instFunLike.coe ZMod.stdAddChar j.cast)",
+      "CaraianiSemigroup.eAdd_zmod_val_div_eq_stdAddChar": "∀ {N : Nat} [inst : NeZero N] (j : ZMod N),   Eq (CaraianiSemigroup.eAdd (instHDiv.hDiv j.val.cast N.cast)) (AddChar.instFunLike.coe ZMod.stdAddChar j)",
+      "CaraianiSemigroup.norm_stdAddChar": "∀ {N : Nat} [inst : NeZero N] (j : ZMod N), Eq (Complex.instNorm.norm (AddChar.instFunLike.coe ZMod.stdAddChar j)) 1",
+      "CaraianiSemigroup.sum_zmod_eq_sum_range": "∀ {α : Type u_1} [inst : AddCommMonoid α] {N : Nat} [inst_1 : NeZero N] (f : Nat → α),   Eq (Finset.univ.sum fun h => f h.val) ((Finset.range N).sum fun k => f k)",
+      "CaraianiSemigroup.sum_stdAddChar_mul": "∀ {N : Nat} [inst : NeZero N] (x : ZMod N),   Eq (Finset.univ.sum fun h => AddChar.instFunLike.coe ZMod.stdAddChar (instHMul.hMul h x)) (ite (Eq x 0) N.cast 0)",
+      "CaraianiSemigroup.sum_eAdd_range_div": "∀ {N : Nat} [NeZero N] (d : Int),   Eq ((Finset.range N).sum fun h => CaraianiSemigroup.eAdd (instHDiv.hDiv (instHMul.hMul h.cast d.cast) N.cast))     (ite (Int.instDvd.dvd N.cast d) N.cast 0)",
+      "CaraianiSemigroup.fejerDirichlet_zero": "∀ (L : Nat), Eq (CaraianiSemigroup.fejerDirichlet L 0) L.cast",
+      "CaraianiSemigroup.fejerDirichlet_add_int": "∀ (L : Nat) (θ : Real) (k : Int),   Eq (CaraianiSemigroup.fejerDirichlet L (instHAdd.hAdd θ k.cast)) (CaraianiSemigroup.fejerDirichlet L θ)",
+      "CaraianiSemigroup.fejerDirichlet_zmod_eq": "∀ {N : Nat} [NeZero N] (L : Nat) (α : Real) (x : Int),   Eq (CaraianiSemigroup.fejerDirichlet L (instHAdd.hAdd α (instHDiv.hDiv x.cast N.cast)))     (CaraianiSemigroup.fejerDirichlet L (instHAdd.hAdd α (instHDiv.hDiv x.cast.val.cast N.cast)))",
+      "CaraianiSemigroup.fejerWeight_eq_zero_of_ge": "∀ {L : Nat} {t : Int}, instLENat.le L t.natAbs → Eq (CaraianiSemigroup.fejerWeight L t) 0",
+      "CaraianiSemigroup.fejerWeight_pos_iff": "∀ {L : Nat} {t : Int}, Iff (instLTNat.lt 0 (CaraianiSemigroup.fejerWeight L t)) (instLTNat.lt t.natAbs L)",
+      "CaraianiSemigroup.lemma1_i_count": "∀ (L : Nat) (t : Int),   Eq (CaraianiSemigroup.fejerWeight L t)     (Finset.filter (fun ab => Eq (instHSub.hSub ab.fst.cast ab.snd.cast) t)         (Finset.instSProd.sprod (Finset.range L) (Finset.range L))).card",
+      "CaraianiSemigroup.lemma1_i_sum": "∀ (L : Nat),   Eq ((Finset.Icc (Int.instNegInt.neg L.cast) L.cast).sum fun t => CaraianiSemigroup.fejerWeight L t)     (instHPow.hPow L 2)",
+      "CaraianiSemigroup.lemma1_ii_fourier": "∀ (L : Nat) (θ : Real),   Eq     ((Finset.Icc (Int.instNegInt.neg L.cast) L.cast).sum fun t =>       instHMul.hMul (CaraianiSemigroup.fejerWeight L t).cast (CaraianiSemigroup.eAdd (instHMul.hMul t.cast θ)))     (Complex.ofReal (instHPow.hPow (Complex.instNorm.norm (CaraianiSemigroup.fejerDirichlet L θ)) 2))",
+      "CaraianiSemigroup.lemma1_iii_parseval": "∀ {L p : Nat},   instLTNat.lt 0 p →     instLENat.le L p →       ∀ (α : Real),         Eq           ((Finset.range p).sum fun h =>             instHPow.hPow               (Complex.instNorm.norm                 (CaraianiSemigroup.fejerDirichlet L (instHAdd.hAdd α (instHDiv.hDiv h.cast p.cast))))               2)           (instHMul.hMul p.cast L.cast)",
+      "CaraianiSemigroup.lemma1_iii_parseval_zmod": "∀ {L p : Nat} [inst : NeZero p],   instLENat.le L p →     ∀ (α : Real) {a : Int},       IsUnit a.cast →         Eq           (Finset.univ.sum fun h =>             instHPow.hPow               (Complex.instNorm.norm                 (CaraianiSemigroup.fejerDirichlet L                   (instHAdd.hAdd α (instHDiv.hDiv (instHMul.hMul a h.val.cast).cast p.cast))))               2)           (instHMul.hMul p.cast L.cast)",
+      "CaraianiSemigroup.resCount_eq": "∀ {q L : Nat} [NeZero q] (k : ZMod q),   Eq (CaraianiSemigroup.resCount q L k)     (ite (instLTNat.lt k.val (instHMod.hMod L q)) (instHAdd.hAdd (instHDiv.hDiv L q) 1) (instHDiv.hDiv L q))",
+      "CaraianiSemigroup.sum_resCount_sq": "∀ {q L : Nat} [inst : NeZero q],   Eq (instHMul.hMul q.cast (Finset.univ.sum fun k => instHPow.hPow (CaraianiSemigroup.resCount q L k).cast 2))     (instHAdd.hAdd (instHPow.hPow L.cast 2)       (instHMul.hMul (instHMod.hMod L q).cast (instHSub.hSub q.cast (instHMod.hMod L q).cast)))",
+      "CaraianiSemigroup.sum_resCount_sq_le": "∀ {q L : Nat} [inst : NeZero q],   Real.instLE.le (Finset.univ.sum fun k => instHPow.hPow (CaraianiSemigroup.resCount q L k).cast 2)     (instHAdd.hAdd (instHDiv.hDiv (instHPow.hPow L.cast 2) q.cast) (instHDiv.hDiv q.cast 4))",
+      "CaraianiSemigroup.lemma1_iv_congruence": "∀ {q L : Nat},   instLENat.le 2 q →     ∀ (r : ZMod q),       Real.instLE.le         ((Finset.filter (fun t => Eq t.cast r) (Finset.Icc (Int.instNegInt.neg L.cast) L.cast)).sum fun t =>           (CaraianiSemigroup.fejerWeight L t).cast)         (instHAdd.hAdd (instHDiv.hDiv (instHPow.hPow L.cast 2) q.cast) (instHDiv.hDiv q.cast 4))",
+      "CaraianiSemigroup.lemma1_iv_gauss_sum": "∀ {q L : Nat} [inst : NeZero q] {c : Int},   IsUnit c.cast →     Real.instLE.le       ((Finset.univ.erase 0).sum fun j =>         instHPow.hPow           (Complex.instNorm.norm             (CaraianiSemigroup.fejerDirichlet L (instHDiv.hDiv (instHMul.hMul c j.val.cast).cast q.cast)))           2)       (instHDiv.hDiv (instHPow.hPow q.cast 2) 4)",
+      "CaraianiSemigroup.lemma1_iv_gauss_sum_Ico": "∀ {q L : Nat},   instLENat.le 2 q →     ∀ {c : Int},       IsUnit c.cast →         Real.instLE.le           ((Finset.Ico 1 q).sum fun j =>             instHPow.hPow               (Complex.instNorm.norm                 (CaraianiSemigroup.fejerDirichlet L (instHDiv.hDiv (instHMul.hMul c j.cast).cast q.cast)))               2)           (instHDiv.hDiv (instHPow.hPow q.cast 2) 4)",
+      "CaraianiSemigroup.kloostermanSum_eq_stdAddChar": "∀ {p : Nat} [inst : NeZero p] (u v : ZMod p),   Eq (CaraianiSemigroup.kloostermanSum p u v)     (Finset.univ.sum fun x =>       AddChar.instFunLike.coe ZMod.stdAddChar         (instHAdd.hAdd (instHMul.hMul u x.val) (instHMul.hMul v (Units.instInv.inv x).val)))",
+      "CaraianiSemigroup.kloostermanSum_zero_zero": "∀ {p : Nat} [inst : NeZero p], Nat.Prime p → Eq (CaraianiSemigroup.kloostermanSum p 0 0) (instHSub.hSub p 1).cast",
+      "CaraianiSemigroup.kloostermanSum_zero_right": "∀ {p : Nat} [inst : NeZero p], Nat.Prime p → ∀ {u : ZMod p}, Ne u 0 → Eq (CaraianiSemigroup.kloostermanSum p u 0) (-1)",
+      "CaraianiSemigroup.kloostermanSum_zero_left": "∀ {p : Nat} [inst : NeZero p], Nat.Prime p → ∀ {v : ZMod p}, Ne v 0 → Eq (CaraianiSemigroup.kloostermanSum p 0 v) (-1)",
+      "CaraianiSemigroup.zmod_fourier_inversion": "∀ {p : Nat} [inst : NeZero p] (W : ZMod p → Complex) (x : ZMod p),   Eq (W x)     (instHMul.hMul (Complex.instInv.inv p.cast)       (Finset.univ.sum fun h =>         instHMul.hMul           (Finset.univ.sum fun y => instHMul.hMul (W y) (AddChar.instFunLike.coe ZMod.stdAddChar (instHMul.hMul h y)))           (AddChar.instFunLike.coe ZMod.stdAddChar             (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg (instHMul.hMul h x)))))",
+      "CaraianiSemigroup.lemma2_twisted_hyperbola": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {p L₁ L₂ : Nat},     Nat.Prime p →       Ne p 2 →         instLENat.le L₁ p →           instLENat.le L₂ p →             ∀ {c : ZMod p},               Ne c 0 →                 ∀ {a₁ a₂ b₁ b₂ τ₁ τ₂ : Int},                   Ne a₁.cast 0 →                     Ne a₂.cast 0 →                       ∀ (α₁ α₂ : Real),                         have S₁ := Finset.Icc (instHSub.hSub τ₁ L₁.cast) (instHAdd.hAdd τ₁ L₁.cast);                         have S₂ := Finset.Icc (instHSub.hSub τ₂ L₂.cast) (instHAdd.hAdd τ₂ L₂.cast);                         have w₁ := fun t =>                           instHMul.hMul (CaraianiSemigroup.fejerWeight L₁ (instHSub.hSub t τ₁)).cast                             (CaraianiSemigroup.eAdd (instHMul.hMul α₁ t.cast));                         have w₂ := fun t =>                           instHMul.hMul (CaraianiSemigroup.fejerWeight L₂ (instHSub.hSub t τ₂)).cast                             (CaraianiSemigroup.eAdd (instHMul.hMul α₂ t.cast));                         have z₁ := S₁.sum fun t => w₁ t;                         have z₂ := S₂.sum fun t => w₂ t;                         have N :=                           S₁.sum fun t₁ =>                             S₂.sum fun t₂ =>                               ite                                 (Eq                                   (instHMul.hMul (instHAdd.hAdd (instHMul.hMul a₁ t₁) b₁).cast                                     (instHAdd.hAdd (instHMul.hMul a₂ t₂) b₂).cast)                                   c)                                 (instHMul.hMul (w₁ t₁) (w₂ t₂)) 0;                         Real.instLE.le                           (Complex.instNorm.norm                             (instHSub.hSub N                               (instHDiv.hDiv (instHMul.hMul (instHMul.hMul (instHSub.hSub p 1).cast z₁) z₂)                                 (instHPow.hPow p.cast 2))))                           (CaraianiSemigroup.hyperbolaErr p L₁ L₂ (Complex.instNorm.norm z₁) (Complex.instNorm.norm z₂))",
+      "CaraianiSemigroup.hyperbolaErr_LL_eq": "∀ {p L : Nat},   instLTNat.lt 0 p →     Eq (CaraianiSemigroup.hyperbolaErr p L L (instHPow.hPow L.cast 2) (instHPow.hPow L.cast 2))       (instHAdd.hAdd         (instHDiv.hDiv           (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow L.cast 3)) (instHSub.hSub 1 (instHDiv.hDiv L.cast p.cast)))           p.cast)         (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 p.cast.sqrt) (instHPow.hPow L.cast 2))           (instHPow.hPow (instHSub.hSub 1 (instHDiv.hDiv L.cast p.cast)) 2)))",
+      "CaraianiSemigroup.hyperbolaErr_fL_le": "∀ {p L : Nat},   instLTNat.lt 0 p →     instLENat.le L p →       ∀ {f : Real},         Real.instLE.le 0 f →           Real.instLE.le (CaraianiSemigroup.hyperbolaErr p L L f (instHPow.hPow L.cast 2))             (instHAdd.hAdd               (instHAdd.hAdd (instHDiv.hDiv (instHPow.hPow L.cast 3) p.cast)                 (instHDiv.hDiv (instHMul.hMul f L.cast) p.cast))               (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 p.cast.sqrt) (instHPow.hPow L.cast 2))                 (instHSub.hSub 1 (instHDiv.hDiv L.cast p.cast))))",
+      "CaraianiSemigroup.hyperbolaErr_Lf_le": "∀ {p L : Nat},   instLTNat.lt 0 p →     instLENat.le L p →       ∀ {f : Real},         Real.instLE.le 0 f →           Real.instLE.le (CaraianiSemigroup.hyperbolaErr p L L (instHPow.hPow L.cast 2) f)             (instHAdd.hAdd               (instHAdd.hAdd (instHDiv.hDiv (instHPow.hPow L.cast 3) p.cast)                 (instHDiv.hDiv (instHMul.hMul f L.cast) p.cast))               (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 p.cast.sqrt) (instHPow.hPow L.cast 2))                 (instHSub.hSub 1 (instHDiv.hDiv L.cast p.cast))))",
+      "CaraianiSemigroup.hyperbolaErr_ff_le": "∀ {p L : Nat},   instLTNat.lt 0 p →     ∀ {f₁ f₂ : Real},       Real.instLE.le 0 f₁ →         Real.instLE.le 0 f₂ →           Real.instLE.le f₁ (instHMul.hMul p.cast L.cast) →             Real.instLE.le f₂ (instHMul.hMul p.cast L.cast) →               Real.instLE.le (CaraianiSemigroup.hyperbolaErr p L L f₁ f₂)                 (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd f₁ f₂) L.cast) p.cast)                   (instHMul.hMul (instHMul.hMul 2 p.cast.sqrt) (instHPow.hPow L.cast 2)))",
+      "CaraianiSemigroup.lemma1_fejer_all": "∀ (L : Nat),   And     (∀ (t : Int),       Eq (CaraianiSemigroup.fejerWeight L t)         (Finset.filter (fun ab => Eq (instHSub.hSub ab.fst.cast ab.snd.cast) t)             (Finset.instSProd.sprod (Finset.range L) (Finset.range L))).card)     (And       (Eq ((Finset.Icc (Int.instNegInt.neg L.cast) L.cast).sum fun t => CaraianiSemigroup.fejerWeight L t)         (instHPow.hPow L 2))       (And         (∀ (θ : Real),           Eq             ((Finset.Icc (Int.instNegInt.neg L.cast) L.cast).sum fun t =>               instHMul.hMul (CaraianiSemigroup.fejerWeight L t).cast (CaraianiSemigroup.eAdd (instHMul.hMul t.cast θ)))             (Complex.ofReal (instHPow.hPow (Complex.instNorm.norm (CaraianiSemigroup.fejerDirichlet L θ)) 2)))         (And           (∀ (p : Nat),             instLTNat.lt 0 p →               instLENat.le L p →                 ∀ (α : Real),                   Eq                     ((Finset.range p).sum fun h =>                       instHPow.hPow                         (Complex.instNorm.norm                           (CaraianiSemigroup.fejerDirichlet L (instHAdd.hAdd α (instHDiv.hDiv h.cast p.cast))))                         2)                     (instHMul.hMul p.cast L.cast))           (∀ (q : Nat),             instLENat.le 2 q →               And                 (∀ (r : ZMod q),                   Real.instLE.le                     ((Finset.filter (fun t => Eq t.cast r) (Finset.Icc (Int.instNegInt.neg L.cast) L.cast)).sum fun t =>                       (CaraianiSemigroup.fejerWeight L t).cast)                     (instHAdd.hAdd (instHDiv.hDiv (instHPow.hPow L.cast 2) q.cast) (instHDiv.hDiv q.cast 4)))                 (∀ (c : Int),                   IsUnit c.cast →                     Real.instLE.le                       ((Finset.Ico 1 q).sum fun j =>                         instHPow.hPow                           (Complex.instNorm.norm                             (CaraianiSemigroup.fejerDirichlet L (instHDiv.hDiv (instHMul.hMul c j.cast).cast q.cast)))                           2)                       (instHDiv.hDiv (instHPow.hPow q.cast 2) 4))))))",
+      "CaraianiSemigroup.R_I_sharp_gt_real": "∀ {q : Nat},   instLENat.le 3 q →     Real.instLT.lt       (instHAdd.hAdd (instHMul.hMul (instHMul.hMul 4 (Real.sqrt 2)) (instHPow.hPow q.cast 2))         (instHMul.hMul (instHMul.hMul 8 q.cast) q.cast.sqrt))       (CaraianiSemigroup.R_I_sharp q).cast",
+      "CaraianiSemigroup.P_sharp_eq_3": "Eq (CaraianiSemigroup.P_sharp 3) 37249",
+      "CaraianiSemigroup.P_sharp_eq_5": "Eq (CaraianiSemigroup.P_sharp 5) 103041",
+      "CaraianiSemigroup.P_sharp_eq_7": "Eq (CaraianiSemigroup.P_sharp 7) 201601",
+      "CaraianiSemigroup.P_sharp_eq_11": "Eq (CaraianiSemigroup.P_sharp 11) 954529",
+      "CaraianiSemigroup.P_sharp_eq_13": "Eq (CaraianiSemigroup.P_sharp 13) 1774224",
+      "CaraianiSemigroup.P_sharp_eq_17": "Eq (CaraianiSemigroup.P_sharp 17) 4822416",
+      "CaraianiSemigroup.P_sharp_eq_19": "Eq (CaraianiSemigroup.P_sharp 19) 7322436",
+      "CaraianiSemigroup.P_sharp_eq_23": "Eq (CaraianiSemigroup.P_sharp 23) 15023376",
+      "CaraianiSemigroup.P_sharp_eq_29": "Eq (CaraianiSemigroup.P_sharp 29) 36096064",
+      "CaraianiSemigroup.P_sharp_eq_31": "Eq (CaraianiSemigroup.P_sharp 31) 46485124",
+      "CaraianiSemigroup.kloostermanSum_indicator_mod": "∀ {M : Nat} [inst : NeZero M] (hModd : Odd M) (u v : Int),   have h2u := ⋯;   have inv2 := (Units.instInv.inv h2u.unit).val;   Eq     (instHMul.hMul (Complex.instInv.inv (instHPow.hPow M.cast 2))       (Finset.univ.sum fun a =>         Finset.univ.sum fun b =>           instHMul.hMul             (CaraianiSemigroup.kloostermanSum M (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg a)               (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg (instHMul.hMul b inv2)))             (CaraianiSemigroup.eAdd               (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul a.val.cast u) (instHMul.hMul b.val.cast v)).cast M.cast))))     (ite (Eq (instHMul.hMul (instHMul.hMul 2 u.cast) v.cast) 1) 1 0)",
+      "CaraianiSemigroup.kloostermanSum_l2_sum_right": "∀ {M : Nat} [inst : NeZero M] (a : ZMod M),   Eq (Finset.univ.sum fun b => instHPow.hPow (Complex.instNorm.norm (CaraianiSemigroup.kloostermanSum M a b)) 2)     (instHMul.hMul M.cast M.totient.cast)",
+      "CaraianiSemigroup.kloostermanSum_comm": "∀ {M : Nat} [inst : NeZero M] (a b : ZMod M),   Eq (CaraianiSemigroup.kloostermanSum M a b) (CaraianiSemigroup.kloostermanSum M b a)",
+      "CaraianiSemigroup.kloostermanSum_prime_l1_bound": "∀ {q : Nat} [inst : NeZero q],   Nat.Prime q →     ∀ (a : ZMod q),       Real.instLE.le ((Finset.univ.erase 0).sum fun b => Complex.instNorm.norm (CaraianiSemigroup.kloostermanSum q a b))         (instHMul.hMul (instHSub.hSub q.cast 1) q.cast.sqrt)",
+      "CaraianiSemigroup.kloostermanSum_sq_mul_q": "∀ {q : Nat} [inst : NeZero q] [inst_1 : NeZero (instHPow.hPow q 2)],   Nat.Prime q →     ∀ (a' b' : ZMod q),       Eq         (CaraianiSemigroup.kloostermanSum (instHPow.hPow q 2) (instHMul.hMul q.cast a'.val.cast)           (instHMul.hMul q.cast b'.val.cast))         (instHMul.hMul q.cast (CaraianiSemigroup.kloostermanSum q a' b'))",
+      "CaraianiSemigroup.kloostermanSum_sq_eq_zero_of_dvd_left": "∀ {q : Nat} [NeZero q] [inst : NeZero (instHPow.hPow q 2)],   Nat.Prime q →     ∀ {a b : ZMod (instHPow.hPow q 2)},       Eq (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) a) 0 →         Ne (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) b) 0 →           Eq (CaraianiSemigroup.kloostermanSum (instHPow.hPow q 2) a b) 0",
+      "CaraianiSemigroup.kloostermanSum_sq_eq_zero_of_dvd_right": "∀ {q : Nat} [NeZero q] [inst : NeZero (instHPow.hPow q 2)],   Nat.Prime q →     ∀ {a b : ZMod (instHPow.hPow q 2)},       Ne (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) a) 0 →         Eq (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) b) 0 →           Eq (CaraianiSemigroup.kloostermanSum (instHPow.hPow q 2) a b) 0",
+      "CaraianiSemigroup.kloostermanSum_sq_eq_zero_of_not_square": "∀ {q : Nat} [NeZero q] [inst : NeZero (instHPow.hPow q 2)],   Nat.Prime q →     ∀ {a b : ZMod (instHPow.hPow q 2)},       Ne (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) a) 0 →         Not             (Exists fun w =>               Eq (instHPow.hPow w.val 2)                 (instHMul.hMul (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) a)                   (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) b))) →           Eq (CaraianiSemigroup.kloostermanSum (instHPow.hPow q 2) a b) 0",
+      "CaraianiSemigroup.kloostermanSum_sq_l1_bound": "∀ {q : Nat} [NeZero q] [inst : NeZero (instHPow.hPow q 2)],   Nat.Prime q →     Odd q →       ∀ {a : ZMod (instHPow.hPow q 2)},         Ne (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) a) 0 →           Real.instLE.le             ((Finset.filter (fun b => Ne (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) b) 0) Finset.univ).sum               fun b => Complex.instNorm.norm (CaraianiSemigroup.kloostermanSum (instHPow.hPow q 2) a b))             (instHDiv.hDiv (instHMul.hMul (instHPow.hPow q.cast 2) (instHSub.hSub q.cast 1)) (Real.sqrt 2))",
+      "CaraianiSemigroup.lemma_composite_kloosterman_l1": "∀ {q : Nat} [inst : NeZero q] [inst_1 : NeZero (instHPow.hPow q 2)],   Nat.Prime q →     Odd q →       And         (∀ (a : ZMod q),           Real.instLE.le             ((Finset.univ.erase 0).sum fun b => Complex.instNorm.norm (CaraianiSemigroup.kloostermanSum q a b))             (instHMul.hMul (instHSub.hSub q.cast 1) q.cast.sqrt))         (And           (∀ (a' b' : ZMod q),             Eq               (CaraianiSemigroup.kloostermanSum (instHPow.hPow q 2) (instHMul.hMul q.cast a'.val.cast)                 (instHMul.hMul q.cast b'.val.cast))               (instHMul.hMul q.cast (CaraianiSemigroup.kloostermanSum q a' b')))           (And             (∀ (a b : ZMod (instHPow.hPow q 2)),               Eq (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) a) 0 →                 Ne (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) b) 0 →                   Eq (CaraianiSemigroup.kloostermanSum (instHPow.hPow q 2) a b) 0)             (And               (∀ (a b : ZMod (instHPow.hPow q 2)),                 Ne (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) a) 0 →                   Eq (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) b) 0 →                     Eq (CaraianiSemigroup.kloostermanSum (instHPow.hPow q 2) a b) 0)               (∀ (a : ZMod (instHPow.hPow q 2)),                 Ne (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) a) 0 →                   Real.instLE.le                     ((Finset.filter (fun b => Ne (RingHom.instFunLike.coe (ZMod.castHom ⋯ (ZMod q)) b) 0)                           Finset.univ).sum                       fun b => Complex.instNorm.norm (CaraianiSemigroup.kloostermanSum (instHPow.hPow q 2) a b))                     (instHDiv.hDiv (instHMul.hMul (instHPow.hPow q.cast 2) (instHSub.hSub q.cast 1)) (Real.sqrt 2))))))",
+      "CaraianiSemigroup.P_bound_eq_P_three": "Eq (CaraianiSemigroup.P_bound 3) 37249",
+      "CaraianiSemigroup.P_bound_eq_P_five": "Eq (CaraianiSemigroup.P_bound 5) 160801",
+      "CaraianiSemigroup.P_bound_eq_P_seven": "Eq (CaraianiSemigroup.P_bound 7) 616225",
+      "CaraianiSemigroup.P_bound_eq_I_of_ge_five": "∀ {q : Nat},   instLENat.le 5 q →     Eq (CaraianiSemigroup.P_bound q) (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 16 (instHPow.hPow q 2)) 1) 2)",
+      "CaraianiSemigroup.inv_one_sub_sq_le": "∀ {x : Real},   Real.instLE.le 0 x →     Real.instLE.le x (1 / 5) →       Real.instLE.le (Real.instInv.inv (instHPow.hPow (instHSub.hSub 1 x) 2)) (instHAdd.hAdd 1 (instHMul.hMul 3 x))",
+      "CaraianiSemigroup.kappa_le": "∀ {q : Nat}, instLENat.le 3 q → Real.instLE.le (CaraianiSemigroup.kappa q) (instHDiv.hDiv (instHMul.hMul 3 q.cast) 8)",
+      "CaraianiSemigroup.kappa_pos": "∀ {q : Nat}, instLENat.le 3 q → Real.instLT.lt 0 (CaraianiSemigroup.kappa q)",
+      "CaraianiSemigroup.sqrt_two_ge": "Real.instLE.le (141 / 100) (Real.sqrt 2)",
+      "CaraianiSemigroup.sqrt_two_le": "Real.instLE.le (Real.sqrt 2) (142 / 100)",
+      "CaraianiSemigroup.sqrt_three_ge": "Real.instLE.le (173 / 100) (Real.sqrt 3)",
+      "CaraianiSemigroup.cube_div_quad_sq_anti": "∀ {a b x₀ x : Real},   Real.instLT.lt 0 a →     Real.instLE.le 0 b →       Real.instLT.lt 0 x₀ →         Real.instLE.le x₀ x →           Real.instLT.lt 0 (instHSub.hSub (instHMul.hMul a (instHPow.hPow x₀ 2)) b) →             Real.instLE.le               (instHDiv.hDiv (instHPow.hPow x 3)                 (instHPow.hPow (instHSub.hSub (instHMul.hMul a (instHPow.hPow x 2)) b) 2))               (instHDiv.hDiv (instHPow.hPow x₀ 3)                 (instHPow.hPow (instHSub.hSub (instHMul.hMul a (instHPow.hPow x₀ 2)) b) 2))",
+      "CaraianiSemigroup.phiP_eq_mul_psiP": "∀ {q : Nat} {p L : Real},   Real.instLT.lt 0 p →     Real.instLT.lt 0 L →       Eq (CaraianiSemigroup.phiP q p L)         (instHMul.hMul (instHDiv.hDiv (instHPow.hPow L 4) p) (CaraianiSemigroup.psiP q p L))",
+      "CaraianiSemigroup.psiP_mono_L": "∀ {q : Nat},   instLENat.le 3 q →     ∀ {p L₁ L₂ : Real},       Real.instLE.le 1 p →         Real.instLT.lt (CaraianiSemigroup.kappa q) (instHPow.hPow L₁ 2) →           Real.instLT.lt 0 L₁ →             Real.instLE.le L₁ L₂ →               Real.instLE.le L₂ (instHMul.hMul 2 p) →                 Real.instLE.le (CaraianiSemigroup.psiP q p L₁) (CaraianiSemigroup.psiP q p L₂)",
+      "CaraianiSemigroup.Lm0_ge_bound": "∀ {q : Nat},   instLENat.le 3 q →     have a := (instHDiv.hDiv 2 q.cast).sqrt;     have p₀ := instHPow.hPow (instHAdd.hAdd (instHMul.hMul 64 q) 1).cast 2;     Real.instLE.le (instHMul.hMul (instHMul.hMul 1400 q.cast) q.cast.sqrt)       (instHDiv.hDiv (instHSub.hSub (instHMul.hMul a (instHSub.hSub p₀ 1)) 1) 4)",
+      "CaraianiSemigroup.psiP_lower_mono": "∀ {q : Nat},   instLENat.le 3 q →     ∀ {p : Real},       Real.instLE.le (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 64 q) 1).cast 2) p →         have a := (instHDiv.hDiv 2 q.cast).sqrt;         have p₀ := instHPow.hPow (instHAdd.hAdd (instHMul.hMul 64 q) 1).cast 2;         Real.instLE.le           (CaraianiSemigroup.psiP q p₀ (instHDiv.hDiv (instHSub.hSub (instHMul.hMul a (instHSub.hSub p₀ 1)) 1) 4))           (CaraianiSemigroup.psiP q p (instHDiv.hDiv (instHSub.hSub (instHMul.hMul a (instHSub.hSub p 1)) 1) 4))",
+      "CaraianiSemigroup.psiP_at_p0_pos": "∀ {q : Nat},   instLENat.le 3 q →     have a := (instHDiv.hDiv 2 q.cast).sqrt;     have p₀ := instHPow.hPow (instHAdd.hAdd (instHMul.hMul 64 q) 1).cast 2;     Real.instLT.lt 0       (CaraianiSemigroup.psiP q p₀ (instHDiv.hDiv (instHSub.hSub (instHMul.hMul a (instHSub.hSub p₀ 1)) 1) 4))",
+      "CaraianiSemigroup.psiP_lower_pos": "∀ {q : Nat},   instLENat.le 3 q →     ∀ {p : Real},       Real.instLE.le (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 64 q) 1).cast 2) p →         have a := (instHDiv.hDiv 2 q.cast).sqrt;         Real.instLT.lt 0           (CaraianiSemigroup.psiP q p (instHDiv.hDiv (instHSub.hSub (instHMul.hMul a (instHSub.hSub p 1)) 1) 4))",
+      "CaraianiSemigroup.phiI_eq_mul_psiI": "∀ {q : Nat} {p l : Real},   Real.instLT.lt 0 p →     Real.instLT.lt 0 l →       Eq (CaraianiSemigroup.phiI q p l)         (instHMul.hMul (instHDiv.hDiv (instHPow.hPow l 4) p) (CaraianiSemigroup.psiI q p l))",
+      "CaraianiSemigroup.psiI_mono_l": "∀ {q : Nat},   instLENat.le 3 q →     ∀ {p l₁ l₂ : Real},       Real.instLE.le 1 p →         Real.instLT.lt 0 l₁ →           Real.instLE.le l₁ l₂ →             Real.instLE.le l₂ p → Real.instLE.le (CaraianiSemigroup.psiI q p l₁) (CaraianiSemigroup.psiI q p l₂)",
+      "CaraianiSemigroup.q_pow_bounds": "∀ {q : Nat},   instLENat.le 3 q →     And (Real.instLE.le q.cast (instHPow.hPow q.cast 2))       (And (Real.instLE.le (instHPow.hPow q.cast 2) (instHPow.hPow q.cast 3))         (Real.instLE.le (instHPow.hPow q.cast 3) (instHPow.hPow q.cast 4)))",
+      "CaraianiSemigroup.psiI_lower_mono": "∀ {q : Nat},   instLENat.le 3 q →     ∀ {p : Real},       Real.instLE.le (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 16 (instHPow.hPow q 2)) 1).cast 2) p →         have c₀ := instHDiv.hDiv (instHAdd.hAdd q.cast 3) 2;         have p₀ := instHPow.hPow (instHAdd.hAdd (instHMul.hMul 16 (instHPow.hPow q 2)) 1).cast 2;         Real.instLE.le (CaraianiSemigroup.psiI q p₀ (instHDiv.hDiv (instHSub.hSub p₀ c₀) (instHMul.hMul 2 q.cast)))           (CaraianiSemigroup.psiI q p (instHDiv.hDiv (instHSub.hSub p c₀) (instHMul.hMul 2 q.cast)))",
+      "CaraianiSemigroup.psiI_at_p0_pos": "∀ {q : Nat},   instLENat.le 3 q →     have c₀ := instHDiv.hDiv (instHAdd.hAdd q.cast 3) 2;     have p₀ := instHPow.hPow (instHAdd.hAdd (instHMul.hMul 16 (instHPow.hPow q 2)) 1).cast 2;     Real.instLT.lt 0 (CaraianiSemigroup.psiI q p₀ (instHDiv.hDiv (instHSub.hSub p₀ c₀) (instHMul.hMul 2 q.cast)))",
+      "CaraianiSemigroup.psiI_lower_pos": "∀ {q : Nat},   instLENat.le 3 q →     ∀ {p : Real},       Real.instLE.le (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 16 (instHPow.hPow q 2)) 1).cast 2) p →         have c₀ := instHDiv.hDiv (instHAdd.hAdd q.cast 3) 2;         Real.instLT.lt 0 (CaraianiSemigroup.psiI q p (instHDiv.hDiv (instHSub.hSub p c₀) (instHMul.hMul 2 q.cast)))",
+      "CaraianiSemigroup.betaChar_zero": "∀ {q : Nat}, Eq (CaraianiSemigroup.betaChar q 0) (instHSub.hSub 1 (instHDiv.hDiv 1 q.cast))",
+      "CaraianiSemigroup.betaChar_ne_zero": "∀ {q : Nat} {j : ZMod q}, Ne j 0 → Eq (CaraianiSemigroup.betaChar q j) (Real.instNeg.neg (instHDiv.hDiv 1 q.cast))",
+      "CaraianiSemigroup.abs_betaChar_zero": "∀ {q : Nat}, instLENat.le 2 q → Eq (abs (CaraianiSemigroup.betaChar q 0)) (instHSub.hSub 1 (instHDiv.hDiv 1 q.cast))",
+      "CaraianiSemigroup.abs_betaChar_ne_zero": "∀ {q : Nat} {j : ZMod q}, Ne j 0 → Eq (abs (CaraianiSemigroup.betaChar q j)) (instHDiv.hDiv 1 q.cast)",
+      "CaraianiSemigroup.ind_not_dvd_eq_sum_betaChar": "∀ {q : Nat} [inst : NeZero q] (n : Int),   Eq     (Finset.univ.sum fun j =>       instHMul.hMul (Complex.ofReal (CaraianiSemigroup.betaChar q j))         (CaraianiSemigroup.eAdd (instHDiv.hDiv (instHMul.hMul j.val.cast n).cast q.cast)))     (ite (Not (Int.instDvd.dvd q.cast n)) 1 0)",
+      "CaraianiSemigroup.norm_sum_fejer_shift": "∀ (L : Nat) (τ : Int) (α : Real),   Eq     (Complex.instNorm.norm       ((Finset.Icc (instHSub.hSub τ L.cast) (instHAdd.hAdd τ L.cast)).sum fun u =>         instHMul.hMul (CaraianiSemigroup.fejerWeight L (instHSub.hSub u τ)).cast           (CaraianiSemigroup.eAdd (instHMul.hMul α u.cast))))     (instHPow.hPow (Complex.instNorm.norm (CaraianiSemigroup.fejerDirichlet L α)) 2)",
+      "CaraianiSemigroup.sum_fejer_shift_real": "∀ (L : Nat) (τ : Int),   Eq     ((Finset.Icc (instHSub.hSub τ L.cast) (instHAdd.hAdd τ L.cast)).sum fun u =>       (CaraianiSemigroup.fejerWeight L (instHSub.hSub u τ)).cast)     (instHPow.hPow L.cast 2)",
+      "CaraianiSemigroup.G_P_ge_phiP": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q p L : Nat},     Nat.Prime q →       Odd q →         Nat.Prime p →           Ne p 2 →             instLENat.le L p →               Real.instLT.lt (CaraianiSemigroup.kappa q) (instHPow.hPow L.cast 2) →                 ∀ {c : ZMod p},                   Ne c 0 →                     ∀ (τ : Int),                       have S := Finset.Icc (instHSub.hSub τ L.cast) (instHAdd.hAdd τ L.cast);                       have G_P :=                         S.sum fun u₁ =>                           S.sum fun u₂ =>                             ite                               (And (Eq (instHMul.hMul u₁.cast u₂.cast) c)                                 (And (Not (Int.instDvd.dvd q.cast (instHSub.hSub p.cast (instHMul.hMul 2 u₁))))                                   (Not (Int.instDvd.dvd q.cast (instHSub.hSub p.cast (instHMul.hMul 2 u₂))))))                               (instHMul.hMul (CaraianiSemigroup.fejerWeight L (instHSub.hSub u₁ τ)).cast                                 (CaraianiSemigroup.fejerWeight L (instHSub.hSub u₂ τ)).cast)                               0;                       Real.instLE.le                         (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 (instHDiv.hDiv 1 q.cast)) 2)                           (CaraianiSemigroup.phiP q p.cast L.cast))                         G_P",
+      "CaraianiSemigroup.theorem1_P_step": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q p : Nat},     Nat.Prime q →       Odd q →         Nat.Prime p →           instLENat.le (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 64 q) 1) 2) p → CaraianiSemigroup.HasPWitness q p",
+      "CaraianiSemigroup.G_I_ge_phiI": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q p l : Nat},     Nat.Prime q →       Odd q →         Nat.Prime p →           Ne p 2 →             Ne q.cast.cast 0 →               instLENat.le l p →                 ∀ {c : ZMod p},                   Ne c 0 →                     ∀ (b₂ τ : Int),                       have S := Finset.Icc (instHSub.hSub τ l.cast) (instHAdd.hAdd τ l.cast);                       have G_I :=                         S.sum fun t =>                           S.sum fun v =>                             ite                               (And                                 (Eq                                   (instHMul.hMul (instHAdd.hAdd (instHMul.hMul q.cast t) 1).cast                                     (instHAdd.hAdd (instHMul.hMul q.cast v) b₂).cast)                                   c)                                 (Not (Int.instDvd.dvd q.cast (instHAdd.hAdd (instHAdd.hAdd 1 t) (instHMul.hMul 2 v)))))                               (instHMul.hMul (CaraianiSemigroup.fejerWeight l (instHSub.hSub t τ)).cast                                 (CaraianiSemigroup.fejerWeight l (instHSub.hSub v τ)).cast)                               0;                       Real.instLE.le                         (instHMul.hMul (instHSub.hSub 1 (instHDiv.hDiv 1 q.cast))                           (CaraianiSemigroup.phiI q p.cast l.cast))                         G_I",
+      "CaraianiSemigroup.theorem1_I_step": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q p : Nat},     Nat.Prime q →       Odd q →         Nat.Prime p →           instLENat.le (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 16 (instHPow.hPow q 2)) 1) 2) p →             CaraianiSemigroup.HasIWitness q p",
+      "CaraianiSemigroup.theorem1_step": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q p : Nat},     Nat.Prime q →       Odd q →         Nat.Prime p →           instLENat.le (CaraianiSemigroup.P_bound q) p →             And (CaraianiSemigroup.HasPWitness q p) (CaraianiSemigroup.HasIWitness q p)",
+      "CaraianiSemigroup.indicator_q_not_q2_fourier": "∀ {q : Nat} (hq : Nat.Prime q) (hqodd : Odd q) (u v : Int),   have this := ⋯;   have this_1 := ⋯;   have h2q := ⋯;   have inv2q := (Units.instInv.inv h2q.unit).val;   have h2q2 := ⋯;   have inv2q2 := (Units.instInv.inv h2q2.unit).val;   have proj := ZMod.castHom ⋯ (ZMod q);   Eq     (instHSub.hSub       (instHMul.hMul         (instHMul.hMul (instHSub.hSub 1 (Complex.instInv.inv q.cast)) (Complex.instInv.inv (instHPow.hPow q.cast 2)))         (Finset.univ.sum fun a =>           Finset.univ.sum fun b =>             instHMul.hMul               (CaraianiSemigroup.kloostermanSum q (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg a)                 (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg (instHMul.hMul b inv2q)))               (CaraianiSemigroup.eAdd                 (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul a.val.cast u) (instHMul.hMul b.val.cast v)).cast q.cast))))       (instHMul.hMul (Complex.instInv.inv (instHPow.hPow q.cast 4))         ((Finset.filter (fun a => Ne (RingHom.instFunLike.coe proj a) 0) Finset.univ).sum fun a =>           (Finset.filter (fun b => Ne (RingHom.instFunLike.coe proj b) 0) Finset.univ).sum fun b =>             instHMul.hMul               (CaraianiSemigroup.kloostermanSum (instHPow.hPow q 2)                 (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg a)                 (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg (instHMul.hMul b inv2q2)))               (CaraianiSemigroup.eAdd                 (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul a.val.cast u) (instHMul.hMul b.val.cast v)).cast                   (instHPow.hPow q 2).cast)))))     (ite       (And (Eq (instHMul.hMul (instHMul.hMul 2 u.cast) v.cast) 1)         (Ne (instHMul.hMul (instHMul.hMul 2 u.cast) v.cast) 1))       1 0)",
+      "CaraianiSemigroup.G_I_sharp_ge": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q p L : Nat},     Nat.Prime q →       Odd q →         Nat.Prime p →           Ne p 2 →             instLENat.le L p →               ∀ (τ : Int),                 have S := Finset.Icc (instHSub.hSub τ L.cast) (instHAdd.hAdd τ L.cast);                 have G_I_star :=                   S.sum fun u =>                     S.sum fun v =>                       ite                         (And (Eq (instHMul.hMul (instHMul.hMul 2 u.cast) v.cast) 1)                           (And (Eq (instHMul.hMul (instHMul.hMul 2 u.cast) v.cast) 1)                             (Ne (instHMul.hMul (instHMul.hMul 2 u.cast) v.cast) 1)))                         (instHMul.hMul (CaraianiSemigroup.fejerWeight L (instHSub.hSub u τ)).cast                           (CaraianiSemigroup.fejerWeight L (instHSub.hSub v τ)).cast)                         0;                 Real.instLE.le                   (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 (instHDiv.hDiv 1 q.cast)) 2)                     (CaraianiSemigroup.phiISharp q p.cast L.cast))                   G_I_star",
+      "CaraianiSemigroup.phiISharp_pos": "∀ {q p : Nat},   instLENat.le 3 q →     instLENat.le (instHPow.hPow (CaraianiSemigroup.R_I_sharp q) 2) p →       Real.instLT.lt 0 (CaraianiSemigroup.phiISharp q p.cast (instHDiv.hDiv (instHSub.hSub p.cast 1) 2))",
+      "CaraianiSemigroup.theorem1_I_step_sharp": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q p : Nat},     Nat.Prime q →       Odd q →         Nat.Prime p →           instLENat.le (instHPow.hPow (CaraianiSemigroup.R_I_sharp q) 2) p → CaraianiSemigroup.HasIWitness q p",
+      "CaraianiSemigroup.theorem1_step_sharp": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q p : Nat},     Nat.Prime q →       Odd q →         Nat.Prime p →           instLENat.le (CaraianiSemigroup.P_sharp q) p →             And (CaraianiSemigroup.HasPWitness q p) (CaraianiSemigroup.HasIWitness q p)",
+      "CaraianiSemigroup.P_sharp_le_P_bound": "∀ {q : Nat}, instLENat.le 3 q → instLENat.le (CaraianiSemigroup.P_sharp q) (CaraianiSemigroup.P_bound q)",
+      "CaraianiSemigroup.theorem2_finite_reduction": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q : Nat},     Nat.Prime q →       Odd q →         And           (Iff (And (CaraianiSemigroup.WeakQxPlusOneConj21 q) (CaraianiSemigroup.WeakQxPlusOneConj22 q))             (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq q)) (CaraianiSemigroup.WqTargetSet q)))           (Iff (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq q)) (CaraianiSemigroup.WqTargetSet q))             (And (SetLike.instMembership.mem (CaraianiSemigroup.Wq q) 1)               (∀ (r : Nat),                 instLTNat.lt r (CaraianiSemigroup.P_bound q) →                   Nat.Prime r →                     Ne r q →                       And (Set.instMembership.mem (CaraianiSemigroup.Aset q) r)                         (Set.instMembership.mem (CaraianiSemigroup.Bset q) r))))",
+      "CaraianiSemigroup.theorem2_y_reduction": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q y : Nat},     Nat.Prime q →       Odd q →         SetLike.instMembership.mem (CaraianiSemigroup.Wq q) 1 →           (∀ (r : Nat),               instLENat.le r y →                 Nat.Prime r →                   Ne r q →                     And (Set.instMembership.mem (CaraianiSemigroup.Aset q) r)                       (Set.instMembership.mem (CaraianiSemigroup.Bset q) r)) →             (∀ (p : Nat),                 instLTNat.lt y p →                   instLTNat.lt p (CaraianiSemigroup.P_bound q) →                     Nat.Prime p →                       Ne p q → And (CaraianiSemigroup.HasPWitness q p) (CaraianiSemigroup.HasIWitness q p)) →               And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq q)) (CaraianiSemigroup.WqTargetSet q))                 (And (CaraianiSemigroup.WeakQxPlusOneConj21 q) (CaraianiSemigroup.WeakQxPlusOneConj22 q))",
+      "CaraianiSemigroup.Wq_le_WqAug": "∀ (q B : Nat), Subsemigroup.instPartialOrder.le (CaraianiSemigroup.Wq q) (CaraianiSemigroup.WqAug q B)",
+      "CaraianiSemigroup.WqAug_le_WqAugFull": "∀ (q B : Nat), Subsemigroup.instPartialOrder.le (CaraianiSemigroup.WqAug q B) (CaraianiSemigroup.WqAugFull q B)",
+      "CaraianiSemigroup.WqAug_le_targetSubsemigroup": "∀ {q : Nat} (hq : Nat.Prime q) (B : Nat),   Subsemigroup.instPartialOrder.le (CaraianiSemigroup.WqAug q B) (CaraianiSemigroup.WqTargetSubsemigroup hq)",
+      "CaraianiSemigroup.theorem3_caraiani_large_Wq": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q B : Nat},     Nat.Prime q →       Odd q →         instLENat.le (instHSub.hSub (CaraianiSemigroup.P_bound q) 1) B →           Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.WqAug q B)) (CaraianiSemigroup.WqTargetSet q)",
+      "CaraianiSemigroup.theorem3_caraiani_adjoin_q": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q B : Nat},     Nat.Prime q →       Odd q →         instLENat.le (instHSub.hSub (CaraianiSemigroup.P_bound q) 1) B →           Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.WqAugFull q B)) (Set.ofPred fun x => Rat.instLT.lt 0 x)",
+      "CaraianiSemigroup.theorem2_finite_reduction_sharp": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q : Nat},     Nat.Prime q →       Odd q →         And           (Iff (And (CaraianiSemigroup.WeakQxPlusOneConj21 q) (CaraianiSemigroup.WeakQxPlusOneConj22 q))             (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq q)) (CaraianiSemigroup.WqTargetSet q)))           (Iff (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq q)) (CaraianiSemigroup.WqTargetSet q))             (And (SetLike.instMembership.mem (CaraianiSemigroup.Wq q) 1)               (∀ (r : Nat),                 instLTNat.lt r (CaraianiSemigroup.P_sharp q) →                   Nat.Prime r →                     Ne r q →                       And (Set.instMembership.mem (CaraianiSemigroup.Aset q) r)                         (Set.instMembership.mem (CaraianiSemigroup.Bset q) r))))",
+      "CaraianiSemigroup.theorem2_y_reduction_sharp": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q y : Nat},     Nat.Prime q →       Odd q →         SetLike.instMembership.mem (CaraianiSemigroup.Wq q) 1 →           (∀ (r : Nat),               instLENat.le r y →                 Nat.Prime r →                   Ne r q →                     And (Set.instMembership.mem (CaraianiSemigroup.Aset q) r)                       (Set.instMembership.mem (CaraianiSemigroup.Bset q) r)) →             (∀ (p : Nat),                 instLTNat.lt y p →                   instLTNat.lt p (CaraianiSemigroup.P_sharp q) →                     Nat.Prime p →                       Ne p q → And (CaraianiSemigroup.HasPWitness q p) (CaraianiSemigroup.HasIWitness q p)) →               And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq q)) (CaraianiSemigroup.WqTargetSet q))                 (And (CaraianiSemigroup.WeakQxPlusOneConj21 q) (CaraianiSemigroup.WeakQxPlusOneConj22 q))",
+      "CaraianiSemigroup.theorem3_caraiani_large_Wq_sharp": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q B : Nat},     Nat.Prime q →       Odd q →         instLENat.le (instHSub.hSub (CaraianiSemigroup.P_sharp q) 1) B →           Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.WqAug q B)) (CaraianiSemigroup.WqTargetSet q)",
+      "CaraianiSemigroup.theorem3_caraiani_adjoin_q_sharp": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q B : Nat},     Nat.Prime q →       Odd q →         instLENat.le (instHSub.hSub (CaraianiSemigroup.P_sharp q) 1) B →           Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.WqAugFull q B)) (Set.ofPred fun x => Rat.instLT.lt 0 x)",
+      "CaraianiSemigroup.odd_prime_ge_three": "∀ {q : Nat}, Nat.Prime q → Odd q → instLENat.le 3 q",
+      "CaraianiSemigroup.odd_pos": "∀ {m : Nat}, Odd m → instLTNat.lt 0 m",
+      "CaraianiSemigroup.mem_QPos_iff": "∀ (u : Units Rat), Iff (SetLike.instMembership.mem CaraianiSemigroup.QPos u) (Rat.instLT.lt 0 u.val)",
+      "CaraianiSemigroup.qPosUnit_val": "∀ {x : Rat} (hx : Rat.instLT.lt 0 x), Eq (CaraianiSemigroup.qPosUnit hx).val x",
+      "CaraianiSemigroup.qPosUnit_mem_QPos": "∀ {x : Rat} (hx : Rat.instLT.lt 0 x), SetLike.instMembership.mem CaraianiSemigroup.QPos (CaraianiSemigroup.qPosUnit hx)",
+      "CaraianiSemigroup.rat_mul_den_dvd": "∀ {x y : Rat}, Nat.instDvd.dvd (instHMul.hMul x y).den (instHMul.hMul x.den y.den)",
+      "CaraianiSemigroup.rat_inv_num_den_dvd": "∀ {x : Rat},   Ne x 0 →     And (Nat.instDvd.dvd (Rat.instInv.inv x).num.natAbs x.den) (Nat.instDvd.dvd (Rat.instInv.inv x).den x.num.natAbs)",
+      "CaraianiSemigroup.GPrime_le_QPos": "∀ {q : Nat} (hq : Nat.Prime q), Subgroup.instPartialOrder.le (CaraianiSemigroup.GPrime q hq) CaraianiSemigroup.QPos",
+      "CaraianiSemigroup.nat_mem_GPrime": "∀ {q n : Nat} (hq : Nat.Prime q) (hn : instLTNat.lt 0 n),   Not (Nat.instDvd.dvd q n) → SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) (CaraianiSemigroup.qPosUnit ⋯)",
+      "CaraianiSemigroup.hGen_mem_GPrime": "∀ {q : Nat} (hq : Nat.Prime q),   Odd q →     SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) (CaraianiSemigroup.qPosUnit CaraianiSemigroup.hGen_pos)",
+      "CaraianiSemigroup.gGen_mem_GPrime": "∀ {q m : Nat} (hq : Nat.Prime q),   Odd q →     ∀ (hm : Odd m),       Not (Nat.instDvd.dvd q m) →         SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) (CaraianiSemigroup.qPosUnit ⋯)",
+      "CaraianiSemigroup.GammaPrime_le_GPrime": "∀ {q : Nat} (hq : Nat.Prime q),   Odd q → Subgroup.instPartialOrder.le (CaraianiSemigroup.GammaPrime q) (CaraianiSemigroup.GPrime q hq)",
+      "CaraianiSemigroup.GammaPrime_le_GammaFull": "∀ (q : Nat), Subgroup.instPartialOrder.le (CaraianiSemigroup.GammaPrime q) (CaraianiSemigroup.GammaFull q)",
+      "CaraianiSemigroup.GammaFull_le_QPos": "∀ {q : Nat}, Subgroup.instPartialOrder.le (CaraianiSemigroup.GammaFull q) CaraianiSemigroup.QPos",
+      "CaraianiSemigroup.MMonoid_eq_one_or_mem_Wq": "∀ {q : Nat} (hq : Nat.Prime q) {x : Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x},   SetLike.instMembership.mem (CaraianiSemigroup.MMonoid q hq) x →     Or (Eq x 1) (SetLike.instMembership.mem (CaraianiSemigroup.Wq q) x.val.val)",
+      "CaraianiSemigroup.isState_iff_nonneg_on_MMonoid": "∀ {q : Nat} (hq : Nat.Prime q) (hqodd : Odd q)   (f : MonoidHom (Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x) (Multiplicative Real)),   Iff (CaraianiSemigroup.IsState q hq hqodd f)     (∀ (x : Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x),       SetLike.instMembership.mem (CaraianiSemigroup.MMonoid q hq) x →         Real.instLE.le 0 (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f x)))",
+      "CaraianiSemigroup.isState_iff_ineq": "∀ {q : Nat} (hq : Nat.Prime q) (hqodd : Odd q)   (f : MonoidHom (Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x) (Multiplicative Real)),   Iff (CaraianiSemigroup.IsState q hq hqodd f)     (And       (Real.instLE.le         (EquivLike.toFunLike.coe Multiplicative.toAdd           (MonoidHom.instFunLike.coe f ⟨CaraianiSemigroup.qPosUnit CaraianiSemigroup.isState_iff_ineq._proof_1, ⋯⟩))         0)       (∀ (m : Nat) (hm : Odd m) (hmq : Not (Nat.instDvd.dvd q m)),         Real.instLE.le           (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f ⟨CaraianiSemigroup.qPosUnit ⋯, ⋯⟩))           (EquivLike.toFunLike.coe Multiplicative.toAdd             (MonoidHom.instFunLike.coe f ⟨CaraianiSemigroup.qPosUnit ⋯, ⋯⟩))))",
+      "CaraianiSemigroup.exists_circle_hom_ne_one": "∀ {G : Type u_1} [inst : CommGroup G] (H : Subgroup G) {x : G},   Not (SetLike.instMembership.mem H x) →     Exists fun χ =>       And (∀ (h : G), SetLike.instMembership.mem H h → Eq (MonoidHom.instFunLike.coe χ h) 1)         (Ne (MonoidHom.instFunLike.coe χ x) 1)",
+      "CaraianiSemigroup.dirichlet_factor": "∀ {m n : Nat},   m.Coprime n →     ∀ (ψ : DirichletCharacter Complex (instHMul.hMul m n)),       Exists fun ψ₁ =>         Exists fun ψ₂ =>           ∀ (k : Nat),             k.Coprime (instHMul.hMul m n) →               Eq ((MulChar.instFunLike (ZMod (instHMul.hMul m n)) Complex).coe ψ k.cast)                 (instHMul.hMul ((MulChar.instFunLike (ZMod m) Complex).coe ψ₁ k.cast)                   ((MulChar.instFunLike (ZMod n) Complex).coe ψ₂ k.cast))",
+      "CaraianiSemigroup.proposition9_group_generated": "CaraianiSemigroup.ElliottKishThm2 →   ∀ {q : Nat} (hq : Nat.Prime q),     Odd q →       And (Eq (CaraianiSemigroup.GammaPrime q) (CaraianiSemigroup.GPrime q hq))         (Eq (CaraianiSemigroup.GammaFull q) CaraianiSemigroup.QPos)",
+      "CaraianiSemigroup.lemmaS_order_unit_state": "∀ {G : Type u_1} [inst : CommGroup G],   (∀ (g : G) (n : Nat), instLTNat.lt 0 n → Eq (instHPow.hPow g n) 1 → Eq g 1) →     ∀ (M : Submonoid G) {u : G},       SetLike.instMembership.mem M u →         (∀ (x : G),             Exists fun N =>               And (SetLike.instMembership.mem M (instHMul.hMul (instHPow.hPow u N) x))                 (SetLike.instMembership.mem M                   (instHMul.hMul (instHPow.hPow u N) (DivisionMonoid.toDivInvOneMonoid.toInvOneClass.inv x)))) →           (∀ (j : Nat),               instLTNat.lt 0 j →                 Not                   (SetLike.instMembership.mem M                     (instHPow.hPow (DivisionMonoid.toDivInvOneMonoid.toInvOneClass.inv u) j))) →             Exists fun f =>               And                 (∀ (m : G),                   SetLike.instMembership.mem M m →                     Real.instLE.le 0 (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f m)))                 (Eq (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f u)) 1)",
+      "CaraianiSemigroup.GPrime_torsion_free": "∀ {q : Nat} (hq : Nat.Prime q) (g : Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x)   (n : Nat), instLTNat.lt 0 n → Eq (instHPow.hPow g n) 1 → Eq g 1",
+      "CaraianiSemigroup.GammaPrime_eq_quotient_MMonoid": "∀ {q : Nat} (hq : Nat.Prime q),   Odd q →     ∀ {x : Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x},       SetLike.instMembership.mem (CaraianiSemigroup.GammaPrime q) x.val →         Exists fun a =>           Exists fun b =>             And (SetLike.instMembership.mem (CaraianiSemigroup.MMonoid q hq) a)               (And (SetLike.instMembership.mem (CaraianiSemigroup.MMonoid q hq) b)                 (Eq x (instHMul.hMul a ((CaraianiSemigroup.GPrime q hq).inv.inv b))))",
+      "CaraianiSemigroup.theorem10_duality": "CaraianiSemigroup.WeilKloostermanBound →   CaraianiSemigroup.ElliottKishThm2 →     ∀ {q : Nat} (hq : Nat.Prime q) (hqodd : Odd q),       Iff (And (CaraianiSemigroup.WeakQxPlusOneConj21 q) (CaraianiSemigroup.WeakQxPlusOneConj22 q))         (∀           (f :             MonoidHom (Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x)               (Multiplicative Real)),           CaraianiSemigroup.IsState q hq hqodd f →             ∀ (x : Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x),               Eq (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f x)) 0)",
+      "CaraianiSemigroup.baseCert_sound": "∀ {q y : Nat},   instLTNat.lt 0 q →     ∀ {ps : List Nat} {gens : List CaraianiSemigroup.GenFactor} {relWord : List Nat} {pwords : List (List Nat)},       Eq (CaraianiSemigroup.checkBaseCert q y ps gens relWord pwords) Bool.true →         And (SetLike.instMembership.mem (CaraianiSemigroup.Wq q) 1)           (∀ (r : Nat),             instLENat.le r y →               Nat.Prime r →                 Ne r q →                   And (Set.instMembership.mem (CaraianiSemigroup.Aset q) r)                     (Set.instMembership.mem (CaraianiSemigroup.Bset q) r))",
+      "CaraianiSemigroup.baseCertChunks_sound": "∀ {q y : Nat},   instLTNat.lt 0 q →     ∀ {ps : List Nat} {gss : List (List CaraianiSemigroup.GenFactor)} {relChunks : List (List Nat)}       {pwordChunks : List (List (List Nat))},       Eq (CaraianiSemigroup.checkBaseCertChunks q y ps gss relChunks pwordChunks) Bool.true →         And (SetLike.instMembership.mem (CaraianiSemigroup.Wq q) 1)           (∀ (r : Nat),             instLENat.le r y →               Nat.Prime r →                 Ne r q →                   And (Set.instMembership.mem (CaraianiSemigroup.Aset q) r)                     (Set.instMembership.mem (CaraianiSemigroup.Bset q) r))",
+      "CaraianiSemigroup.baseCertSigned_sound": "∀ {q y : Nat},   instLTNat.lt 0 q →     ∀ {ps : List Nat} {gt : CaraianiSemigroup.GenTree} {rt : CaraianiSemigroup.RelTree}       {swt : CaraianiSemigroup.SignedWordTree},       Eq (CaraianiSemigroup.checkBaseCertSigned q y ps gt rt swt) Bool.true →         And (SetLike.instMembership.mem (CaraianiSemigroup.Wq q) 1)           (∀ (r : Nat),             instLENat.le r y →               Nat.Prime r →                 Ne r q →                   And (Set.instMembership.mem (CaraianiSemigroup.Aset q) r)                     (Set.instMembership.mem (CaraianiSemigroup.Bset q) r))",
+      "CaraianiSemigroup.checkWordBatch_sound": "∀ {n : Nat} {gt : CaraianiSemigroup.GenTree} (j0 : Nat) (sws : List CaraianiSemigroup.SignedWordTreePair),   Eq (CaraianiSemigroup.checkWordBatch n gt j0 sws) Bool.true →     ∀ (idx : Nat),       instLENat.le j0 idx →         instLTNat.lt idx (instHAdd.hAdd j0 sws.length) →           Exists fun sw => Eq (CaraianiSemigroup.checkSignedWord n gt sw idx) Bool.true",
+      "CaraianiSemigroup.baseCertSigned_of_words": "∀ {q y : Nat},   instLTNat.lt 0 q →     ∀ {ps : List Nat} {gt : CaraianiSemigroup.GenTree} {rt : CaraianiSemigroup.RelTree},       Eq (CaraianiSemigroup.checkBaseSetupCore q ps gt rt) Bool.true →         Eq (CaraianiSemigroup.checkRelInterval gt rt ps.length 0 ps.length) Bool.true →           Eq (CaraianiSemigroup.checkPrimesCovered q y ps) Bool.true →             (∀ (idx : Nat),                 instLTNat.lt idx ps.length →                   Exists fun sw => Eq (CaraianiSemigroup.checkSignedWord ps.length gt sw idx) Bool.true) →               And (SetLike.instMembership.mem (CaraianiSemigroup.Wq q) 1)                 (∀ (r : Nat),                   instLENat.le r y →                     Nat.Prime r →                       Ne r q →                         And (Set.instMembership.mem (CaraianiSemigroup.Aset q) r)                           (Set.instMembership.mem (CaraianiSemigroup.Bset q) r))",
+      "CaraianiSemigroup.baseCert_q3": "And (SetLike.instMembership.mem (CaraianiSemigroup.Wq 3) 1)   (∀ (r : Nat),     instLENat.le r 31 →       Nat.Prime r →         Ne r 3 →           And (Set.instMembership.mem (CaraianiSemigroup.Aset 3) r)             (Set.instMembership.mem (CaraianiSemigroup.Bset 3) r))",
+      "CaraianiSemigroup.baseCert_q5": "And (SetLike.instMembership.mem (CaraianiSemigroup.Wq 5) 1)   (∀ (r : Nat),     instLENat.le r 29 →       Nat.Prime r →         Ne r 5 →           And (Set.instMembership.mem (CaraianiSemigroup.Aset 5) r)             (Set.instMembership.mem (CaraianiSemigroup.Bset 5) r))",
+      "CaraianiSemigroup.baseCert_q7": "And (SetLike.instMembership.mem (CaraianiSemigroup.Wq 7) 1)   (∀ (r : Nat),     instLENat.le r 61 →       Nat.Prime r →         Ne r 7 →           And (Set.instMembership.mem (CaraianiSemigroup.Aset 7) r)             (Set.instMembership.mem (CaraianiSemigroup.Bset 7) r))",
+      "CaraianiSemigroup.baseCert_q11": "And (SetLike.instMembership.mem (CaraianiSemigroup.Wq 11) 1)   (∀ (r : Nat),     instLENat.le r 43 →       Nat.Prime r →         Ne r 11 →           And (Set.instMembership.mem (CaraianiSemigroup.Aset 11) r)             (Set.instMembership.mem (CaraianiSemigroup.Bset 11) r))",
+      "CaraianiSemigroup.baseCert_q13": "And (SetLike.instMembership.mem (CaraianiSemigroup.Wq 13) 1)   (∀ (r : Nat),     instLENat.le r 71 →       Nat.Prime r →         Ne r 13 →           And (Set.instMembership.mem (CaraianiSemigroup.Aset 13) r)             (Set.instMembership.mem (CaraianiSemigroup.Bset 13) r))",
+      "CaraianiSemigroup.baseCert_q17": "And (SetLike.instMembership.mem (CaraianiSemigroup.Wq 17) 1)   (∀ (r : Nat),     instLENat.le r 89 →       Nat.Prime r →         Ne r 17 →           And (Set.instMembership.mem (CaraianiSemigroup.Aset 17) r)             (Set.instMembership.mem (CaraianiSemigroup.Bset 17) r))",
+      "CaraianiSemigroup.baseCert_q19": "And (SetLike.instMembership.mem (CaraianiSemigroup.Wq 19) 1)   (∀ (r : Nat),     instLENat.le r 79 →       Nat.Prime r →         Ne r 19 →           And (Set.instMembership.mem (CaraianiSemigroup.Aset 19) r)             (Set.instMembership.mem (CaraianiSemigroup.Bset 19) r))",
+      "CaraianiSemigroup.baseCert_q23": "And (SetLike.instMembership.mem (CaraianiSemigroup.Wq 23) 1)   (∀ (r : Nat),     instLENat.le r 229 →       Nat.Prime r →         Ne r 23 →           And (Set.instMembership.mem (CaraianiSemigroup.Aset 23) r)             (Set.instMembership.mem (CaraianiSemigroup.Bset 23) r))",
+      "CaraianiSemigroup.baseCert_q29": "And (SetLike.instMembership.mem (CaraianiSemigroup.Wq 29) 1)   (∀ (r : Nat),     instLENat.le r 503 →       Nat.Prime r →         Ne r 29 →           And (Set.instMembership.mem (CaraianiSemigroup.Aset 29) r)             (Set.instMembership.mem (CaraianiSemigroup.Bset 29) r))",
+      "CaraianiSemigroup.baseCert_q31": "And (SetLike.instMembership.mem (CaraianiSemigroup.Wq 31) 1)   (∀ (r : Nat),     instLENat.le r 599 →       Nat.Prime r →         Ne r 31 →           And (Set.instMembership.mem (CaraianiSemigroup.Aset 31) r)             (Set.instMembership.mem (CaraianiSemigroup.Bset 31) r))",
+      "CaraianiSemigroup.not_prime_of_gcd_ne_one": "∀ {B : Nat} {smalls : List Nat} {M n : Nat},   Eq (CaraianiSemigroup.checkPrimorial B smalls M) Bool.true → instLTNat.lt B n → Ne (n.gcd M) 1 → Not (Nat.Prime n)",
+      "CaraianiSemigroup.checkWitness_sound": "∀ {q p s1 kP D kI : Nat},   instLTNat.lt 0 q →     instLTNat.lt 0 p →       Eq (CaraianiSemigroup.checkWitness q p s1 kP D kI) Bool.true →         And (CaraianiSemigroup.HasPWitness q p) (CaraianiSemigroup.HasIWitness q p)",
+      "CaraianiSemigroup.checkRange_sound": "∀ {q B : Nat} {smalls : List Nat} {M lo hi : Nat} {blocks : List (Prod Nat Nat)},   Eq (CaraianiSemigroup.checkRange q B smalls M lo hi blocks) Bool.true →     ∀ (p : Nat),       instLENat.le lo p →         instLTNat.lt p hi → Nat.Prime p → And (CaraianiSemigroup.HasPWitness q p) (CaraianiSemigroup.HasIWitness q p)",
+      "CaraianiSemigroup.checkTreeRange_sound": "∀ {q B : Nat} {smalls : List Nat} {M lo hi : Nat} {tree : CaraianiSemigroup.WitnessTree},   Eq (CaraianiSemigroup.checkTreeRange q B smalls M lo hi tree) Bool.true →     ∀ (p : Nat),       instLENat.le lo p →         instLTNat.lt p hi → Nat.Prime p → And (CaraianiSemigroup.HasPWitness q p) (CaraianiSemigroup.HasIWitness q p)",
+      "CaraianiSemigroup.checkTreeRangeFast_sound": "∀ {q B : Nat} {smalls : CaraianiSemigroup.NatTree} {M lo hi : Nat} {tree : CaraianiSemigroup.WitnessTree},   Eq (CaraianiSemigroup.checkTreeRangeFast q B smalls M lo hi tree) Bool.true →     ∀ (p : Nat),       instLENat.le lo p →         instLTNat.lt p hi → Nat.Prime p → And (CaraianiSemigroup.HasPWitness q p) (CaraianiSemigroup.HasIWitness q p)",
+      "CaraianiSemigroup.witnessCert_q11_part0": "∀ (p : Nat),   instLENat.le 45 p →     instLTNat.lt p 62591 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q11_part1": "∀ (p : Nat),   instLENat.le 62591 p →     instLTNat.lt p 134681 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q11_part10": "∀ (p : Nat),   instLENat.le 783143 p →     instLTNat.lt p 868331 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q11_part11": "∀ (p : Nat),   instLENat.le 868331 p →     instLTNat.lt p 954529 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q11_part2": "∀ (p : Nat),   instLENat.le 134681 p →     instLTNat.lt p 210139 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q11_part3": "∀ (p : Nat),   instLENat.le 210139 p →     instLTNat.lt p 288361 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q11_part4": "∀ (p : Nat),   instLENat.le 288361 p →     instLTNat.lt p 367663 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q11_part5": "∀ (p : Nat),   instLENat.le 367663 p →     instLTNat.lt p 448999 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q11_part6": "∀ (p : Nat),   instLENat.le 448999 p →     instLTNat.lt p 530843 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q11_part7": "∀ (p : Nat),   instLENat.le 530843 p →     instLTNat.lt p 614063 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q11_part8": "∀ (p : Nat),   instLENat.le 614063 p →     instLTNat.lt p 698339 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q11_part9": "∀ (p : Nat),   instLENat.le 698339 p →     instLTNat.lt p 783143 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 11 p) (CaraianiSemigroup.HasIWitness 11 p)",
+      "CaraianiSemigroup.witnessCert_q13_part0": "∀ (p : Nat),   instLENat.le 73 p →     instLTNat.lt p 67073 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part1": "∀ (p : Nat),   instLENat.le 67073 p →     instLTNat.lt p 144031 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part10": "∀ (p : Nat),   instLENat.le 836569 p →     instLTNat.lt p 927709 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part11": "∀ (p : Nat),   instLENat.le 927709 p →     instLTNat.lt p 1019927 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part12": "∀ (p : Nat),   instLENat.le 1019927 p →     instLTNat.lt p 1112381 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part13": "∀ (p : Nat),   instLENat.le 1112381 p →     instLTNat.lt p 1205287 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part14": "∀ (p : Nat),   instLENat.le 1205287 p →     instLTNat.lt p 1299097 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part15": "∀ (p : Nat),   instLENat.le 1299097 p →     instLTNat.lt p 1393387 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part16": "∀ (p : Nat),   instLENat.le 1393387 p →     instLTNat.lt p 1487557 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part17": "∀ (p : Nat),   instLENat.le 1487557 p →     instLTNat.lt p 1582729 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part18": "∀ (p : Nat),   instLENat.le 1582729 p →     instLTNat.lt p 1678067 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part19": "∀ (p : Nat),   instLENat.le 1678067 p →     instLTNat.lt p 1774224 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part2": "∀ (p : Nat),   instLENat.le 144031 p →     instLTNat.lt p 224869 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part3": "∀ (p : Nat),   instLENat.le 224869 p →     instLTNat.lt p 308323 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part4": "∀ (p : Nat),   instLENat.le 308323 p →     instLTNat.lt p 393191 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part5": "∀ (p : Nat),   instLENat.le 393191 p →     instLTNat.lt p 479861 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part6": "∀ (p : Nat),   instLENat.le 479861 p →     instLTNat.lt p 567877 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part7": "∀ (p : Nat),   instLENat.le 567877 p →     instLTNat.lt p 656687 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part8": "∀ (p : Nat),   instLENat.le 656687 p →     instLTNat.lt p 746497 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q13_part9": "∀ (p : Nat),   instLENat.le 746497 p →     instLTNat.lt p 836569 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 13 p) (CaraianiSemigroup.HasIWitness 13 p)",
+      "CaraianiSemigroup.witnessCert_q3": "∀ (p : Nat),   instLENat.le 33 p →     instLTNat.lt p 37249 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 3 p) (CaraianiSemigroup.HasIWitness 3 p)",
+      "CaraianiSemigroup.witnessCert_q5_part0": "∀ (p : Nat),   instLENat.le 31 p →     instLTNat.lt p 47857 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 5 p) (CaraianiSemigroup.HasIWitness 5 p)",
+      "CaraianiSemigroup.witnessCert_q5_part1": "∀ (p : Nat),   instLENat.le 47857 p →     instLTNat.lt p 103041 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 5 p) (CaraianiSemigroup.HasIWitness 5 p)",
+      "CaraianiSemigroup.witnessCert_q7_part0": "∀ (p : Nat),   instLENat.le 63 p →     instLTNat.lt p 59879 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 7 p) (CaraianiSemigroup.HasIWitness 7 p)",
+      "CaraianiSemigroup.witnessCert_q7_part1": "∀ (p : Nat),   instLENat.le 59879 p →     instLTNat.lt p 129023 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 7 p) (CaraianiSemigroup.HasIWitness 7 p)",
+      "CaraianiSemigroup.witnessCert_q7_part2": "∀ (p : Nat),   instLENat.le 129023 p →     instLTNat.lt p 201601 → Nat.Prime p → And (CaraianiSemigroup.HasPWitness 7 p) (CaraianiSemigroup.HasIWitness 7 p)",
+      "CaraianiSemigroup.P_bound_eq_11": "Eq (CaraianiSemigroup.P_bound 11) 3751969",
+      "CaraianiSemigroup.P_bound_eq_13": "Eq (CaraianiSemigroup.P_bound 13) 7317025",
+      "CaraianiSemigroup.P_bound_eq_17": "Eq (CaraianiSemigroup.P_bound 17) 21390625",
+      "CaraianiSemigroup.P_bound_eq_19": "Eq (CaraianiSemigroup.P_bound 19) 33373729",
+      "CaraianiSemigroup.P_bound_eq_23": "Eq (CaraianiSemigroup.P_bound 23) 71656225",
+      "CaraianiSemigroup.P_bound_eq_29": "Eq (CaraianiSemigroup.P_bound 29) 181090849",
+      "CaraianiSemigroup.P_bound_eq_31": "Eq (CaraianiSemigroup.P_bound 31) 236452129",
+      "CaraianiSemigroup.witnessRange_q3_sharp": "CaraianiSemigroup.WitnessRangeHypSharp 3 31",
+      "CaraianiSemigroup.witnessRange_q5_sharp": "CaraianiSemigroup.WitnessRangeHypSharp 5 29",
+      "CaraianiSemigroup.witnessRange_q7_sharp": "CaraianiSemigroup.WitnessRangeHypSharp 7 61",
+      "CaraianiSemigroup.witnessRange_q11_sharp": "CaraianiSemigroup.WitnessRangeHypSharp 11 43",
+      "CaraianiSemigroup.witnessRange_q13_sharp": "CaraianiSemigroup.WitnessRangeHypSharp 13 71",
+      "CaraianiSemigroup.theorem5_q3": "CaraianiSemigroup.WeilKloostermanBound →   And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq 3)) (CaraianiSemigroup.WqTargetSet 3))     (And (CaraianiSemigroup.WeakQxPlusOneConj21 3) (CaraianiSemigroup.WeakQxPlusOneConj22 3))",
+      "CaraianiSemigroup.theorem5_q5": "CaraianiSemigroup.WeilKloostermanBound →   And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq 5)) (CaraianiSemigroup.WqTargetSet 5))     (And (CaraianiSemigroup.WeakQxPlusOneConj21 5) (CaraianiSemigroup.WeakQxPlusOneConj22 5))",
+      "CaraianiSemigroup.theorem4_q7": "CaraianiSemigroup.WeilKloostermanBound →   And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq 7)) (CaraianiSemigroup.WqTargetSet 7))     (And (CaraianiSemigroup.WeakQxPlusOneConj21 7) (CaraianiSemigroup.WeakQxPlusOneConj22 7))",
+      "CaraianiSemigroup.theorem5_q11": "CaraianiSemigroup.WeilKloostermanBound →   And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq 11)) (CaraianiSemigroup.WqTargetSet 11))     (And (CaraianiSemigroup.WeakQxPlusOneConj21 11) (CaraianiSemigroup.WeakQxPlusOneConj22 11))",
+      "CaraianiSemigroup.theorem5_q13": "CaraianiSemigroup.WeilKloostermanBound →   And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq 13)) (CaraianiSemigroup.WqTargetSet 13))     (And (CaraianiSemigroup.WeakQxPlusOneConj21 13) (CaraianiSemigroup.WeakQxPlusOneConj22 13))",
+      "CaraianiSemigroup.theorem4_pure_kernel_primes": "CaraianiSemigroup.WeilKloostermanBound →   ∀ (q : Nat),     SetLike.instMembership.mem         (Finset.instInsert.insert 3           (Finset.instInsert.insert 5             (Finset.instInsert.insert 7 (Finset.instInsert.insert 11 (Finset.instSingleton.singleton 13)))))         q →       And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq q)) (CaraianiSemigroup.WqTargetSet q))         (And (CaraianiSemigroup.WeakQxPlusOneConj21 q) (CaraianiSemigroup.WeakQxPlusOneConj22 q))",
+      "CaraianiSemigroup.theorem5_q17": "CaraianiSemigroup.WeilKloostermanBound →   CaraianiSemigroup.WitnessRangeHypSharp 17 89 →     And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq 17)) (CaraianiSemigroup.WqTargetSet 17))       (And (CaraianiSemigroup.WeakQxPlusOneConj21 17) (CaraianiSemigroup.WeakQxPlusOneConj22 17))",
+      "CaraianiSemigroup.theorem5_q19": "CaraianiSemigroup.WeilKloostermanBound →   CaraianiSemigroup.WitnessRangeHypSharp 19 79 →     And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq 19)) (CaraianiSemigroup.WqTargetSet 19))       (And (CaraianiSemigroup.WeakQxPlusOneConj21 19) (CaraianiSemigroup.WeakQxPlusOneConj22 19))",
+      "CaraianiSemigroup.theorem5_q23": "CaraianiSemigroup.WeilKloostermanBound →   CaraianiSemigroup.WitnessRangeHypSharp 23 229 →     And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq 23)) (CaraianiSemigroup.WqTargetSet 23))       (And (CaraianiSemigroup.WeakQxPlusOneConj21 23) (CaraianiSemigroup.WeakQxPlusOneConj22 23))",
+      "CaraianiSemigroup.theorem5_q29": "CaraianiSemigroup.WeilKloostermanBound →   CaraianiSemigroup.WitnessRangeHypSharp 29 503 →     And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq 29)) (CaraianiSemigroup.WqTargetSet 29))       (And (CaraianiSemigroup.WeakQxPlusOneConj21 29) (CaraianiSemigroup.WeakQxPlusOneConj22 29))",
+      "CaraianiSemigroup.theorem5_q31": "CaraianiSemigroup.WeilKloostermanBound →   CaraianiSemigroup.WitnessRangeHypSharp 31 599 →     And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq 31)) (CaraianiSemigroup.WqTargetSet 31))       (And (CaraianiSemigroup.WeakQxPlusOneConj21 31) (CaraianiSemigroup.WeakQxPlusOneConj22 31))",
+      "CaraianiSemigroup.theorem5_further_primes_of_witnesses": "CaraianiSemigroup.WeilKloostermanBound →   CaraianiSemigroup.WitnessRangeHypSharp 17 89 →     CaraianiSemigroup.WitnessRangeHypSharp 19 79 →       CaraianiSemigroup.WitnessRangeHypSharp 23 229 →         CaraianiSemigroup.WitnessRangeHypSharp 29 503 →           CaraianiSemigroup.WitnessRangeHypSharp 31 599 →             ∀ (q : Nat),               SetLike.instMembership.mem                   (Finset.instInsert.insert 17                     (Finset.instInsert.insert 19                       (Finset.instInsert.insert 23 (Finset.instInsert.insert 29 (Finset.instSingleton.singleton 31)))))                   q →                 And (Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq q)) (CaraianiSemigroup.WqTargetSet q))                   (And (CaraianiSemigroup.WeakQxPlusOneConj21 q) (CaraianiSemigroup.WeakQxPlusOneConj22 q))",
+      "CaraianiSemigroup.Wq_eq_target_implies_only_zero_state": "∀ {q : Nat} (hq : Nat.Prime q) (hqodd : Odd q),   Eq (Subsemigroup.instSetLike.coe (CaraianiSemigroup.Wq q)) (CaraianiSemigroup.WqTargetSet q) →     ∀       (f :         MonoidHom (Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x)           (Multiplicative Real)),       CaraianiSemigroup.IsState q hq hqodd f →         ∀ (x : Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x),           Eq (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f x)) 0",
+      "CaraianiSemigroup.theorem10_only_zero_state_q3": "CaraianiSemigroup.WeilKloostermanBound →   ∀     (f :       MonoidHom         (Subtype fun x =>           SetLike.instMembership.mem             (CaraianiSemigroup.GPrime 3 CaraianiSemigroup.theorem10_only_zero_state_q3._proof_1) x)         (Multiplicative Real)),     CaraianiSemigroup.IsState 3 CaraianiSemigroup.theorem10_only_zero_state_q3._proof_1 ⋯ f →       ∀         (x :           Subtype fun x =>             SetLike.instMembership.mem               (CaraianiSemigroup.GPrime 3 CaraianiSemigroup.theorem10_only_zero_state_q3._proof_1) x),         Eq (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f x)) 0",
+      "CaraianiSemigroup.theorem10_only_zero_state_q5": "CaraianiSemigroup.WeilKloostermanBound →   ∀     (f :       MonoidHom         (Subtype fun x =>           SetLike.instMembership.mem             (CaraianiSemigroup.GPrime 5 CaraianiSemigroup.theorem10_only_zero_state_q5._proof_1) x)         (Multiplicative Real)),     CaraianiSemigroup.IsState 5 CaraianiSemigroup.theorem10_only_zero_state_q5._proof_1 ⋯ f →       ∀         (x :           Subtype fun x =>             SetLike.instMembership.mem               (CaraianiSemigroup.GPrime 5 CaraianiSemigroup.theorem10_only_zero_state_q5._proof_1) x),         Eq (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f x)) 0",
+      "CaraianiSemigroup.theorem10_only_zero_state_q7": "CaraianiSemigroup.WeilKloostermanBound →   ∀     (f :       MonoidHom         (Subtype fun x =>           SetLike.instMembership.mem             (CaraianiSemigroup.GPrime 7 CaraianiSemigroup.theorem10_only_zero_state_q7._proof_1) x)         (Multiplicative Real)),     CaraianiSemigroup.IsState 7 CaraianiSemigroup.theorem10_only_zero_state_q7._proof_1 ⋯ f →       ∀         (x :           Subtype fun x =>             SetLike.instMembership.mem               (CaraianiSemigroup.GPrime 7 CaraianiSemigroup.theorem10_only_zero_state_q7._proof_1) x),         Eq (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f x)) 0",
+      "CaraianiSemigroup.theorem10_only_zero_state_q11": "CaraianiSemigroup.WeilKloostermanBound →   ∀     (f :       MonoidHom         (Subtype fun x =>           SetLike.instMembership.mem             (CaraianiSemigroup.GPrime 11 CaraianiSemigroup.theorem10_only_zero_state_q11._proof_1) x)         (Multiplicative Real)),     CaraianiSemigroup.IsState 11 CaraianiSemigroup.theorem10_only_zero_state_q11._proof_1 ⋯ f →       ∀         (x :           Subtype fun x =>             SetLike.instMembership.mem               (CaraianiSemigroup.GPrime 11 CaraianiSemigroup.theorem10_only_zero_state_q11._proof_1) x),         Eq (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f x)) 0",
+      "CaraianiSemigroup.theorem10_only_zero_state_q13": "CaraianiSemigroup.WeilKloostermanBound →   ∀     (f :       MonoidHom         (Subtype fun x =>           SetLike.instMembership.mem             (CaraianiSemigroup.GPrime 13 CaraianiSemigroup.theorem10_only_zero_state_q13._proof_1) x)         (Multiplicative Real)),     CaraianiSemigroup.IsState 13 CaraianiSemigroup.theorem10_only_zero_state_q13._proof_1 ⋯ f →       ∀         (x :           Subtype fun x =>             SetLike.instMembership.mem               (CaraianiSemigroup.GPrime 13 CaraianiSemigroup.theorem10_only_zero_state_q13._proof_1) x),         Eq (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f x)) 0",
+      "CaraianiSemigroup.theorem10_only_zero_state_of_certs": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q y : Nat} (hq : Nat.Prime q) (hqodd : Odd q),     CaraianiSemigroup.BaseCertHyp q y →       CaraianiSemigroup.WitnessRangeHyp q y →         ∀           (f :             MonoidHom (Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x)               (Multiplicative Real)),           CaraianiSemigroup.IsState q hq hqodd f →             ∀ (x : Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x),               Eq (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f x)) 0",
+      "CaraianiSemigroup.theorem10_only_zero_state_of_certs_sharp": "CaraianiSemigroup.WeilKloostermanBound →   ∀ {q y : Nat} (hq : Nat.Prime q) (hqodd : Odd q),     CaraianiSemigroup.BaseCertHyp q y →       CaraianiSemigroup.WitnessRangeHypSharp q y →         ∀           (f :             MonoidHom (Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x)               (Multiplicative Real)),           CaraianiSemigroup.IsState q hq hqodd f →             ∀ (x : Subtype fun x => SetLike.instMembership.mem (CaraianiSemigroup.GPrime q hq) x),               Eq (EquivLike.toFunLike.coe Multiplicative.toAdd (MonoidHom.instFunLike.coe f x)) 0"
+    },
+    "trusted_definition_surface": [
+      "CaraianiSemigroup.Aset (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.BaseCertHyp (CaraianiSemigroup.ConcreteCases)",
+      "CaraianiSemigroup.Bset (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.ElliottKishThm2 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.GPrime (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.GPrime._proof_1 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.GPrime._proof_2 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.GPrime._proof_3 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.GammaFull (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.GammaPrime (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.GenFactor (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenFactor.denF (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenFactor.key (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenFactor.numF (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.allGen (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.allGen._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.below (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.brecOn (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.brecOn.go (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.casesOn (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.get? (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.get?._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.get?.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.leaf (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.node (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.rec (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.GenTree.toList.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.HasIWitness (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.HasPWitness (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.IsIWitness (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.IsPWitness (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.IsState (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.IsState._proof_1 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.MMonoid (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.MMonoid._proof_1 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.NatTree (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.allBounded (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.allBounded._f (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.below (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.brecOn (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.brecOn.go (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.casesOn (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.leaf (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.node (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.prod (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.prod._f (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.rec (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.NatTree.toList.match_1 (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.P_bound (CaraianiSemigroup.StepBounds)",
+      "CaraianiSemigroup.P_sharp (CaraianiSemigroup.CompositeKloosterman)",
+      "CaraianiSemigroup.QPos (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.QPos._proof_1 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.QPos._proof_2 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.QPos._proof_3 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.R_I_sharp (CaraianiSemigroup.CompositeKloosterman)",
+      "CaraianiSemigroup.RelTree (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.RelTree.casesOn (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.RelTree.ctorIdx (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.RelTree.leaf (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.RelTree.node (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.RelTree.rec (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.ResolvedTree (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.ResolvedTree.below (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.ResolvedTree.brecOn (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.ResolvedTree.brecOn.go (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.ResolvedTree.casesOn (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.ResolvedTree.empty (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.ResolvedTree.leaf (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.ResolvedTree.node (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.ResolvedTree.rec (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.ResolvedTree.toList.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWord (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWord.negW (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWord.posW (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWordTree (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWordTree.below (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWordTree.brecOn (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWordTree.brecOn.go (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWordTree.casesOn (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWordTree.leaf (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWordTree.node (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWordTree.rec (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWordTreePair (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWordTreePair.negT (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SignedWordTreePair.posT (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SparseTree (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SparseTree.below (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SparseTree.brecOn (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SparseTree.brecOn.go (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SparseTree.casesOn (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SparseTree.empty (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SparseTree.leaf (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SparseTree.node (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SparseTree.rec (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.SparseTree.toList.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.Tq (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.WeakQxPlusOneConj21 (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.WeakQxPlusOneConj22 (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.WeilKloostermanBound (CaraianiSemigroup.FejerKloosterman)",
+      "CaraianiSemigroup.WitnessRangeHyp (CaraianiSemigroup.ConcreteCases)",
+      "CaraianiSemigroup.WitnessRangeHypSharp (CaraianiSemigroup.ConcreteCases)",
+      "CaraianiSemigroup.WitnessTree (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.WitnessTree.below (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.WitnessTree.brecOn (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.WitnessTree.brecOn.go (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.WitnessTree.casesOn (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.WitnessTree.leaf (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.WitnessTree.node (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.WitnessTree.rec (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.Wq (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.WqAug (CaraianiSemigroup.ReductionAndLargeness)",
+      "CaraianiSemigroup.WqAugFull (CaraianiSemigroup.ReductionAndLargeness)",
+      "CaraianiSemigroup.WqAugGenSet (CaraianiSemigroup.ReductionAndLargeness)",
+      "CaraianiSemigroup.WqGenSet (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.WqTargetSet (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.WqTargetSubsemigroup (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.WqTargetSubsemigroup._proof_1 (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.betaChar (CaraianiSemigroup.StepTheorem)",
+      "CaraianiSemigroup.checkBaseCert (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkBaseCertChunks (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkBaseCertSigned (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkBaseCertSigned.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkBaseSetupCore (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkBlock (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkBlock._f (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkBlock.match_1 (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkBlocks (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkBlocks._f (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkBlocks.match_1 (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkBlocks.match_3 (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkChunkLens (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkChunkLens._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkChunkLens._sparseCasesOn_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkChunkLens._sparseCasesOn_2 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkChunkLens.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkGen (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkOddComposites (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkOddComposites._f (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkOddComposites.match_1 (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkPrimeWordsAux (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkPrimeWordsAux._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkPrimeWordsAux.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkPrimeWordsChunksAux (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkPrimeWordsChunksAux._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkPrimeWordsChunksAux.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkPrimesCovered (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkPrimesInterval (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkPrimesInterval._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkPrimesInterval.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkPrimorial (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkPrimorialTree (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkRange (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkRelEq (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkRelInterval (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkRelInterval._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkRelShape (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkRelShape._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkRelShape._sparseCasesOn_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkRelShape._sparseCasesOn_2 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkRelShape.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkSignedWord (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkSignedWord.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkSignedWordTree (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkSignedWordTreeAux (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkSignedWordTreeAux._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkSignedWordTreeAux.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkTree (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkTree._f (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkTree.match_1 (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkTreeRange (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkTreeRangeFast (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkWitness (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.checkWordBatch (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkWordBatch._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkWordBatch.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkWordEq (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkWordEq.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkWordEqChunks (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkWordInterval (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.checkWordInterval._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.countIdx (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.eAdd (CaraianiSemigroup.FejerKloosterman)",
+      "CaraianiSemigroup.eAdd._proof_1 (CaraianiSemigroup.FejerKloosterman)",
+      "CaraianiSemigroup.evalFactorsNat (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.fejerDirichlet (CaraianiSemigroup.FejerKloosterman)",
+      "CaraianiSemigroup.fejerWeight (CaraianiSemigroup.FejerKloosterman)",
+      "CaraianiSemigroup.gGen (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.hGen (CaraianiSemigroup.Defs)",
+      "CaraianiSemigroup.hasSmallDivisorAux (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.hasSmallDivisorAux._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.hasSmallDivisorAux.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.hyperbolaErr (CaraianiSemigroup.FejerKloosterman)",
+      "CaraianiSemigroup.indicator_q_not_q2_fourier._proof_1 (CaraianiSemigroup.StepTheoremSharp)",
+      "CaraianiSemigroup.isState_iff_ineq._proof_1 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.isState_iff_ineq._proof_10 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.isState_iff_ineq._proof_2 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.isState_iff_ineq._proof_4 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.isState_iff_ineq._proof_5 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.isState_iff_ineq._proof_6 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.isState_iff_ineq._proof_8 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.isState_iff_ineq._proof_9 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.kappa (CaraianiSemigroup.StepBounds)",
+      "CaraianiSemigroup.kappa._proof_1 (CaraianiSemigroup.StepBounds)",
+      "CaraianiSemigroup.kloostermanSum (CaraianiSemigroup.FejerKloosterman)",
+      "CaraianiSemigroup.kloostermanSum_sq_eq_zero_of_dvd_left._proof_1 (CaraianiSemigroup.CompositeKloosterman)",
+      "CaraianiSemigroup.nat_mem_GPrime._proof_1 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.packBase (CaraianiSemigroup.WitnessCerts)",
+      "CaraianiSemigroup.phiI (CaraianiSemigroup.StepBounds)",
+      "CaraianiSemigroup.phiISharp (CaraianiSemigroup.StepTheoremSharp)",
+      "CaraianiSemigroup.phiISharp._proof_1 (CaraianiSemigroup.StepTheoremSharp)",
+      "CaraianiSemigroup.phiISharp._proof_2 (CaraianiSemigroup.StepTheoremSharp)",
+      "CaraianiSemigroup.phiISharp._proof_3 (CaraianiSemigroup.StepTheoremSharp)",
+      "CaraianiSemigroup.phiP (CaraianiSemigroup.StepBounds)",
+      "CaraianiSemigroup.psiI (CaraianiSemigroup.StepBounds)",
+      "CaraianiSemigroup.psiP (CaraianiSemigroup.StepBounds)",
+      "CaraianiSemigroup.psiP._proof_1 (CaraianiSemigroup.StepBounds)",
+      "CaraianiSemigroup.qPosUnit (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.qPosUnit._proof_1 (CaraianiSemigroup.Duality)",
+      "CaraianiSemigroup.resCount (CaraianiSemigroup.FejerKloosterman)",
+      "CaraianiSemigroup.resolveList (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.resolveList._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.resolveList._sparseCasesOn_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.resolveList.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.resolveList.match_4 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.resolveSparseTree (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.resolveSparseTree._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.resolveSparseTree.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.resolveSparseTree.match_3 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumExpAt (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumExpAt._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumExpAt.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumExpChunks (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumExpChunks._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumExpChunks.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumRelAt (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumRelAt._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumResolved (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumResolved._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumResolved.match_1 (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumResolvedTree (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.sumResolvedTree._f (CaraianiSemigroup.BaseCerts)",
+      "CaraianiSemigroup.theorem10_only_zero_state_q11._proof_1 (CaraianiSemigroup.ConcreteCases)",
+      "CaraianiSemigroup.theorem10_only_zero_state_q13._proof_1 (CaraianiSemigroup.ConcreteCases)",
+      "CaraianiSemigroup.theorem10_only_zero_state_q3._proof_1 (CaraianiSemigroup.ConcreteCases)",
+      "CaraianiSemigroup.theorem10_only_zero_state_q5._proof_1 (CaraianiSemigroup.ConcreteCases)",
+      "CaraianiSemigroup.theorem10_only_zero_state_q7._proof_1 (CaraianiSemigroup.ConcreteCases)"
+    ],
+    "custom_definition_count": 247,
+    "spec_comparator_checked": null,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "fidelity_evidence_sha256": "c0644ee8d2144552a0d2521201ad26a232c4b9b88a3ba839d20b23a401421fb4",
+  "inputs_sha256": {
+    "CaraianiSemigroup.lean": "d9dfcbd01e3787d06f213fac7c7dff7200c330a5dde9eebfc5a8b85e4882160f",
+    "CaraianiSemigroup/BaseCerts.lean": "bfd2512492ac824d19979ccb82436758a0406ae85a69f9c9d529aefec2ca2417",
+    "CaraianiSemigroup/BaseCertsQ11_19.lean": "fa80b919f2bce80acc6468feafc34d16b1c2676c89c0283ffed19a52f1607792",
+    "CaraianiSemigroup/BaseCertsQ23.lean": "2d2a3399943d9ac3fb8e3e9a8cb7da031f508f49a246ba0fcee5d927e5369c9e",
+    "CaraianiSemigroup/BaseCertsQ29.lean": "97fc2a2ccbaa18f576c8a60221144064a8b44489f5a58097065e432200de0ce6",
+    "CaraianiSemigroup/BaseCertsQ31.lean": "9c1bcd6089a0290567ceb6976eb3945d625d56e365805879680435bf1fd991c1",
+    "CaraianiSemigroup/BaseCertsQ3_7.lean": "6c53008eb7a63a79baba8499ea01a21fefa8057b5204a8dec36fcec935c0ed21",
+    "CaraianiSemigroup/CompositeKloosterman.lean": "86bd55274c6f17633f3ee9da88c0a0a1832727e2f38b2441326cdb39dfd6d0a7",
+    "CaraianiSemigroup/ConcreteCases.lean": "43beba061149bc2e92e9221f7fd9006d13a2a73f427ef7f7f98074b55b481d96",
+    "CaraianiSemigroup/Defs.lean": "2ed163d52969b54eac33b63039f3d23629640d6bcf575d5ccde3b00e3f08bf9a",
+    "CaraianiSemigroup/Duality.lean": "c24a850234eab674dc4ebb9e6f08efe54acf9f4b246eeddeafacbcf8619499c7",
+    "CaraianiSemigroup/FejerKloosterman.lean": "c19a02523876735804ab1adbb39cd52dc1a159813bd65bb4f471cddae55a51dd",
+    "CaraianiSemigroup/ReductionAndLargeness.lean": "5362f50017205a63443d7f3560e3aa1cc1b13a0e1c0cdc40286a3ed98eeef70c",
+    "CaraianiSemigroup/StepBounds.lean": "2f289b63dba4f19b5e893fc8ec023b85ec84755152d7d97058fb83731ad9d2fc",
+    "CaraianiSemigroup/StepTheorem.lean": "4e0465096e6ccb0ef07bb599f336a724f4e39b320287129e9063d5413130c356",
+    "CaraianiSemigroup/StepTheoremSharp.lean": "79d36033c4e7b92c5001c5959b9adcc8f66b062c201033b2ceee04eb3b1a04f1",
+    "CaraianiSemigroup/Verify.lean": "a167e00bd26d29b7f09c3034a111259a01ee238f46a6f8c546bd8672c2fe9bfb",
+    "CaraianiSemigroup/WitnessCerts.lean": "8b8fb88488a770024ec1ccf8363f0eace7f4b3248120db1433e81c73510b41a0",
+    "CaraianiSemigroup/WitnessQ11_0.lean": "09196e155766e2ec0c80d150124be4bfa8b122faaaee99f292b08bd67caddddf",
+    "CaraianiSemigroup/WitnessQ11_1.lean": "78eaf47ff9b6eda7c0ea88662dd38ce95b6d76db170b00f38e4711f87aa903d3",
+    "CaraianiSemigroup/WitnessQ11_10.lean": "80ed9fb968c4ac9f2f716eea824f4fb7aabcf04356dcda518bbe657d1f044a9d",
+    "CaraianiSemigroup/WitnessQ11_11.lean": "7f7963bba41f051763db6ddfd206333f5bba4b31213c881bb593353dac2790c2",
+    "CaraianiSemigroup/WitnessQ11_2.lean": "f386ba1fe7dd6d455beb6f1a5f4a3e58fdfae8b84f49c990177c10380c8fa118",
+    "CaraianiSemigroup/WitnessQ11_3.lean": "f8dfd840cdf88f7e574e30d6b553bc4e0ce3992dfd4b94c81fe8bfe5c754e4ac",
+    "CaraianiSemigroup/WitnessQ11_4.lean": "b74b5f233e6a96ae169cc63ffa88ff031717a37158a100bce09ea7a959096856",
+    "CaraianiSemigroup/WitnessQ11_5.lean": "9224f3d07b940a4920d0265507e78d382ac0b55e12d99d0884bf9a8a1d670f54",
+    "CaraianiSemigroup/WitnessQ11_6.lean": "2b4ada61464bf687d1fb7a3d3c535e7c8f83b55642fd65fb958b0ad5c45fc4fd",
+    "CaraianiSemigroup/WitnessQ11_7.lean": "86170dc8df2dad9464f0b72afc7760c474a1e5e858708eb6bbbedb7e116d5ddf",
+    "CaraianiSemigroup/WitnessQ11_8.lean": "620a56e40127cd42c95da9576660db78782b38f13ccbe5cf771700d57324c25a",
+    "CaraianiSemigroup/WitnessQ11_9.lean": "98e0db54f70e935022836095b0d4d7974c35bfe1dba063d7bc9e8697dac13a12",
+    "CaraianiSemigroup/WitnessQ13_0.lean": "8193a2313e802f997bd0512c58cc4119b0f9c72251eee837c3a4cbda1bdd39e2",
+    "CaraianiSemigroup/WitnessQ13_1.lean": "13495f5b90c70a0446c6fc9d6c127bf6ed2393a54e61944f0a396dcf6117624f",
+    "CaraianiSemigroup/WitnessQ13_10.lean": "b3b289aedf5db39b8afcf44ee9804639d2a0839bead923c3c4c3806323417467",
+    "CaraianiSemigroup/WitnessQ13_11.lean": "9e7252b5e7f6e9242f6d97df805e5002618ae5dc8301a7df670aa6a5e026101b",
+    "CaraianiSemigroup/WitnessQ13_12.lean": "eeb910ce2b0f7b7f51d0964e509841b4621941fff0e9a97dd68f65b8294b3276",
+    "CaraianiSemigroup/WitnessQ13_13.lean": "ea4dffaa595b9a8ddb7f926daaaeb051fb94d08e2511ba3f77448fa58296f259",
+    "CaraianiSemigroup/WitnessQ13_14.lean": "caf3b1c59f4b3e84383af3db45ff5d4221969b9e105333a3d6f5c8ee3cd48c2c",
+    "CaraianiSemigroup/WitnessQ13_15.lean": "f7b487e5406ccc6eb86fc926c7f8b8303555168001d2c33d66699d1eefdd3979",
+    "CaraianiSemigroup/WitnessQ13_16.lean": "171c7c4425ef271c737b6c3ffe7e61e839e0c32dd248728724bf7a19d5a6ad5c",
+    "CaraianiSemigroup/WitnessQ13_17.lean": "84b5f8badd8aedb4a4a32e46e72f9886921b9df171f857aa84d6e49b41a1d532",
+    "CaraianiSemigroup/WitnessQ13_18.lean": "8fdf6797ac65682fa59123f8b30d38473718c4c3cb73e4d1bbfa6fafb31bc561",
+    "CaraianiSemigroup/WitnessQ13_19.lean": "86befe622f6d91a975bd5dd2a541a32a7e7d9d0f275b870917928de5efe244a5",
+    "CaraianiSemigroup/WitnessQ13_2.lean": "737cfbd4b159d15194595f1ef22704c1c3b8391cb5e1118b2281dcac3f5406ad",
+    "CaraianiSemigroup/WitnessQ13_3.lean": "0a232a22b769077e563da3bdbde4c02ba7b904f489d0df4068c305a37f73a5ea",
+    "CaraianiSemigroup/WitnessQ13_4.lean": "abb074920a8142c744f6ae424fc0da066a7de7b3073b7ea45ba1da64a1441263",
+    "CaraianiSemigroup/WitnessQ13_5.lean": "b5fa22ede73af0feef272f11c9626f5dfa299740a518da1e117ffcfdb4b02fa5",
+    "CaraianiSemigroup/WitnessQ13_6.lean": "f07a7f03caf3baa491ed94aa73e189ed24b56f4d7e016536f080447f272ead82",
+    "CaraianiSemigroup/WitnessQ13_7.lean": "135413e20524b72e94a75db7c9cf153304f0c9a0a024985d4de1e15c2e2e6896",
+    "CaraianiSemigroup/WitnessQ13_8.lean": "aa48e6995f8b4d82ae73098610b00414e879991262b23f21d1c855c3385301ee",
+    "CaraianiSemigroup/WitnessQ13_9.lean": "1cf631a9f74a7ad0478a0f8611d1ce807788b88c929e8adfb1970bf89fdaade4",
+    "CaraianiSemigroup/WitnessQ3.lean": "bcdc8ce9dfa235afe17dcbad701a273d764e9976526a0fcf4ba888cf14166d54",
+    "CaraianiSemigroup/WitnessQ5_0.lean": "92265ca72759ff937c8f5996fca91c86b3bb5318d829db502d5880e97df87035",
+    "CaraianiSemigroup/WitnessQ5_1.lean": "961377c4306947971216a3644de927549a12f903704ba6143b671aead610dfd9",
+    "CaraianiSemigroup/WitnessQ7_0.lean": "af29cb0bf6946f484e1b8d734b1023971a12adae9ec56d9aa1f9e8570a784e87",
+    "CaraianiSemigroup/WitnessQ7_1.lean": "00f0124c6168b9aa6d135942ecd8f5ea98f28432c41cd73e3da27949dde83b82",
+    "CaraianiSemigroup/WitnessQ7_2.lean": "cd931027c2db9f345a35475396cc4cd1f6962ee9417b9096be55158d1e430d62",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "comment_only_certified_from": {
+    "base_mode": "full_kernel_build",
+    "base_sources_sha256": "69440757d1632fa29bc55a84b4c0726d6aa230cf86c3e2d355aaa114e72e6cb4",
+    "prev_sources_sha256": "69440757d1632fa29bc55a84b4c0726d6aa230cf86c3e2d355aaa114e72e6cb4",
+    "base_git_ref": "b500ce08955481f56b9e77021455a312001597a1",
+    "changed_files": [
+      "CaraianiSemigroup.lean",
+      "CaraianiSemigroup/BaseCerts.lean",
+      "CaraianiSemigroup/BaseCertsQ11_19.lean",
+      "CaraianiSemigroup/BaseCertsQ23.lean",
+      "CaraianiSemigroup/BaseCertsQ29.lean",
+      "CaraianiSemigroup/BaseCertsQ31.lean",
+      "CaraianiSemigroup/BaseCertsQ3_7.lean",
+      "CaraianiSemigroup/CompositeKloosterman.lean",
+      "CaraianiSemigroup/ConcreteCases.lean",
+      "CaraianiSemigroup/Defs.lean",
+      "CaraianiSemigroup/Duality.lean",
+      "CaraianiSemigroup/FejerKloosterman.lean",
+      "CaraianiSemigroup/ReductionAndLargeness.lean",
+      "CaraianiSemigroup/StepBounds.lean",
+      "CaraianiSemigroup/StepTheorem.lean",
+      "CaraianiSemigroup/StepTheoremSharp.lean",
+      "CaraianiSemigroup/Verify.lean",
+      "CaraianiSemigroup/WitnessCerts.lean",
+      "CaraianiSemigroup/WitnessQ11_0.lean",
+      "CaraianiSemigroup/WitnessQ11_1.lean",
+      "CaraianiSemigroup/WitnessQ11_10.lean",
+      "CaraianiSemigroup/WitnessQ11_11.lean",
+      "CaraianiSemigroup/WitnessQ11_2.lean",
+      "CaraianiSemigroup/WitnessQ11_3.lean",
+      "CaraianiSemigroup/WitnessQ11_4.lean",
+      "CaraianiSemigroup/WitnessQ11_5.lean",
+      "CaraianiSemigroup/WitnessQ11_6.lean",
+      "CaraianiSemigroup/WitnessQ11_7.lean",
+      "CaraianiSemigroup/WitnessQ11_8.lean",
+      "CaraianiSemigroup/WitnessQ11_9.lean",
+      "CaraianiSemigroup/WitnessQ13_0.lean",
+      "CaraianiSemigroup/WitnessQ13_1.lean",
+      "CaraianiSemigroup/WitnessQ13_10.lean",
+      "CaraianiSemigroup/WitnessQ13_11.lean",
+      "CaraianiSemigroup/WitnessQ13_12.lean",
+      "CaraianiSemigroup/WitnessQ13_13.lean",
+      "CaraianiSemigroup/WitnessQ13_14.lean",
+      "CaraianiSemigroup/WitnessQ13_15.lean",
+      "CaraianiSemigroup/WitnessQ13_16.lean",
+      "CaraianiSemigroup/WitnessQ13_17.lean",
+      "CaraianiSemigroup/WitnessQ13_18.lean",
+      "CaraianiSemigroup/WitnessQ13_19.lean",
+      "CaraianiSemigroup/WitnessQ13_2.lean",
+      "CaraianiSemigroup/WitnessQ13_3.lean",
+      "CaraianiSemigroup/WitnessQ13_4.lean",
+      "CaraianiSemigroup/WitnessQ13_5.lean",
+      "CaraianiSemigroup/WitnessQ13_6.lean",
+      "CaraianiSemigroup/WitnessQ13_7.lean",
+      "CaraianiSemigroup/WitnessQ13_8.lean",
+      "CaraianiSemigroup/WitnessQ13_9.lean",
+      "CaraianiSemigroup/WitnessQ3.lean",
+      "CaraianiSemigroup/WitnessQ5_0.lean",
+      "CaraianiSemigroup/WitnessQ5_1.lean",
+      "CaraianiSemigroup/WitnessQ7_0.lean",
+      "CaraianiSemigroup/WitnessQ7_1.lean",
+      "CaraianiSemigroup/WitnessQ7_2.lean"
+    ]
+  }
+}
