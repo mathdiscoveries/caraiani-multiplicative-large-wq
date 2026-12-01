@@ -1,0 +1,651 @@
+{
+  "definitions": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.Aset",
+      "type": "ℕ → Set ℕ",
+      "value": "fun (q : ℕ) => {n : ℕ | 0 < n ∧ ↑n ∈ CaraianiSemigroupChallenge.Wq q}",
+      "value_typed": "fun (q : ℕ) => {n : ℕ | 0 < n ∧ (↑n : ℚ) ∈ CaraianiSemigroupChallenge.Wq q}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.Bset",
+      "type": "ℕ → Set ℕ",
+      "value": "fun (q : ℕ) => {n : ℕ | 0 < n ∧ (↑n)⁻¹ ∈ CaraianiSemigroupChallenge.Wq q}",
+      "value_typed": "fun (q : ℕ) => {n : ℕ | 0 < n ∧ (↑n : ℚ)⁻¹ ∈ CaraianiSemigroupChallenge.Wq q}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod δ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.ElliottKishThm2",
+      "type": "Prop",
+      "value": "∀ (a A : ℕ) (b B : ℤ),\n  0 < a →\n    0 < A →\n      have Δ := ↑a * B - ↑A * b;\n      Δ ≠ 0 →\n        have δ := (6 * ↑((↑a).gcd ↑A) * (↑a * ↑A) ^ 2 * Δ ^ 3).natAbs;\n        ∀ (g : ℕ → ℂ) (c : ℂ),\n          g 1 = 1 →\n            (∀ (m n : ℕ), g (m * n) = g m * g n) →\n              (∀ (n : ℕ), 1 ≤ n → ‖g n‖ = 1) →\n                c ≠ 0 →\n                  (∃ (N₀ : ℕ),\n                      ∀ (n : ℕ),\n                        N₀ ≤ n →\n                          0 < ↑a * ↑n + b ∧ 0 < ↑A * ↑n + B ∧ g (↑a * ↑n + b).toNat = c * g (↑A * ↑n + B).toNat) →\n                    ∃ (ψ : DirichletCharacter ℂ δ), ∀ (p : ℕ), Nat.Prime p → ¬p ∣ δ → g p = ψ ↑p",
+      "value_typed": "∀ (a A : ℕ) (b B : ℤ),\n  0 < a →\n    0 < A →\n      have Δ := (↑a : ℤ) * B - (↑A : ℤ) * b;\n      Δ ≠ 0 →\n        have δ := (6 * (↑((↑a : ℤ).gcd (↑A : ℤ)) : ℤ) * ((↑a : ℤ) * (↑A : ℤ)) ^ 2 * Δ ^ 3).natAbs;\n        ∀ (g : ℕ → ℂ) (c : ℂ),\n          g 1 = 1 →\n            (∀ (m n : ℕ), g (m * n) = g m * g n) →\n              (∀ (n : ℕ), 1 ≤ n → ‖g n‖ = 1) →\n                c ≠ 0 →\n                  (∃ (N₀ : ℕ),\n                      ∀ (n : ℕ),\n                        N₀ ≤ n →\n                          0 < (↑a : ℤ) * (↑n : ℤ) + b ∧\n                            0 < (↑A : ℤ) * (↑n : ℤ) + B ∧\n                              g ((↑a : ℤ) * (↑n : ℤ) + b).toNat = c * g ((↑A : ℤ) * (↑n : ℤ) + B).toNat) →\n                    ∃ (ψ : DirichletCharacter ℂ δ),\n                      ∀ (p : ℕ), Nat.Prime p → ¬p ∣ δ → g p = (ψ : ZMod δ → ℂ) (↑p : ZMod δ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.GPrimeSet",
+      "type": "ℕ → Set ℚ",
+      "value": "fun (q : ℕ) => {x : ℚ | 0 < x ∧ ¬↑q ∣ x.num ∧ ¬q ∣ x.den}",
+      "value_typed": "fun (q : ℕ) => {x : ℚ | 0 < x ∧ ¬(↑q : ℤ) ∣ x.num ∧ ¬q ∣ x.den}"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.HasIWitness",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (q p : ℕ) => ∃ (D : ℕ) (m : ℕ), CaraianiSemigroupChallenge.IsIWitness q p D m"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.HasPWitness",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (q p : ℕ) => ∃ (s1 : ℕ) (s2 : ℕ), CaraianiSemigroupChallenge.IsPWitness q p s1 s2"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.IsIWitness",
+      "type": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (q p D m : ℕ) => 1 ≤ D ∧ D < p ∧ 1 ≤ m ∧ m < p ∧ p * q ∣ 2 * D * m - 1 ∧ ¬q ∣ (2 * D * m - 1) / (p * q)"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.IsPWitness",
+      "type": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (q p s1 s2 : ℕ) =>\n  1 ≤ s1 ∧\n    s1 < p ∧\n      1 ≤ s2 ∧ s2 < p ∧ Odd s1 ∧ Odd s2 ∧ ¬q ∣ s1 ∧ ¬q ∣ s2 ∧ 2 * p ∣ q * s1 * s2 + 1 ∧ (q * s1 * s2 + 1) / (2 * p) < p"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.IsStateFn",
+      "type": "ℕ → (ℚ → ℝ) → Prop",
+      "value": "fun (q : ℕ) (f : ℚ → ℝ) =>\n  (∀ x ∈ CaraianiSemigroupChallenge.GPrimeSet q, ∀ y ∈ CaraianiSemigroupChallenge.GPrimeSet q, f (x * y) = f x + f y) ∧\n    f 2 ≤ 0 ∧ ∀ (m : ℕ), Odd m → ¬q ∣ m → f ↑(2 * m) ≤ f ↑(q * m + 1)",
+      "value_typed": "fun (q : ℕ) (f : ℚ → ℝ) =>\n  (∀ x ∈ CaraianiSemigroupChallenge.GPrimeSet q, ∀ y ∈ CaraianiSemigroupChallenge.GPrimeSet q, f (x * y) = f x + f y) ∧\n    f 2 ≤ 0 ∧ ∀ (m : ℕ), Odd m → ¬q ∣ m → f (↑(2 * m) : ℚ) ≤ f (↑(q * m + 1) : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.P_sharp",
+      "type": "ℕ → ℕ",
+      "value": "fun (q : ℕ) => max ((64 * q + 1) ^ 2) (CaraianiSemigroupChallenge.R_I_sharp q ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.R_I_sharp",
+      "type": "ℕ → ℕ",
+      "value": "fun (q : ℕ) => (32 * q ^ 4).sqrt + (64 * q ^ 3).sqrt + 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WeakQxPlusOneConj21",
+      "type": "ℕ → Prop",
+      "value": "fun (q : ℕ) => ∀ (n : ℕ), 0 < n → (↑n)⁻¹ ∈ CaraianiSemigroupChallenge.Wq q",
+      "value_typed": "fun (q : ℕ) => ∀ (n : ℕ), 0 < n → (↑n : ℚ)⁻¹ ∈ CaraianiSemigroupChallenge.Wq q"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WeakQxPlusOneConj22",
+      "type": "ℕ → Prop",
+      "value": "fun (q : ℕ) => ∀ (n : ℕ), 0 < n → (↑n ∈ CaraianiSemigroupChallenge.Wq q ↔ ¬q ∣ n)",
+      "value_typed": "fun (q : ℕ) => ∀ (n : ℕ), 0 < n → ((↑n : ℚ) ∈ CaraianiSemigroupChallenge.Wq q ↔ ¬q ∣ n)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WeilKloostermanBound",
+      "type": "Prop",
+      "value": "∀ (p : ℕ) [inst : NeZero p],\n  Nat.Prime p → p ≠ 2 → ∀ (u v : ZMod p), u ≠ 0 → v ≠ 0 → ‖CaraianiSemigroupChallenge.kloostermanSum p u v‖ ≤ 2 * √↑p",
+      "value_typed": "∀ (p : ℕ) [inst : NeZero p],\n  Nat.Prime p →\n    p ≠ 2 → ∀ (u v : ZMod p), u ≠ 0 → v ≠ 0 → ‖CaraianiSemigroupChallenge.kloostermanSum p u v‖ ≤ 2 * √(↑p : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (q y : ℕ) =>\n  ∀ (p : ℕ),\n    y < p →\n      p < CaraianiSemigroupChallenge.P_sharp q →\n        Nat.Prime p → p ≠ q → CaraianiSemigroupChallenge.HasPWitness q p ∧ CaraianiSemigroupChallenge.HasIWitness q p"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q17",
+      "type": "Prop",
+      "value": "CaraianiSemigroupChallenge.WitnessRangeHypSharp 17 89"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q19",
+      "type": "Prop",
+      "value": "CaraianiSemigroupChallenge.WitnessRangeHypSharp 19 79"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q23",
+      "type": "Prop",
+      "value": "CaraianiSemigroupChallenge.WitnessRangeHypSharp 23 229"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q29",
+      "type": "Prop",
+      "value": "CaraianiSemigroupChallenge.WitnessRangeHypSharp 29 503"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q31",
+      "type": "Prop",
+      "value": "CaraianiSemigroupChallenge.WitnessRangeHypSharp 31 599"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.Wq",
+      "type": "ℕ → Subsemigroup ℚ",
+      "value": "fun (q : ℕ) => Subsemigroup.closure (CaraianiSemigroupChallenge.WqGenSet q)"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WqAug",
+      "type": "ℕ → ℕ → Subsemigroup ℚ",
+      "value": "fun (q B : ℕ) => Subsemigroup.closure (CaraianiSemigroupChallenge.WqAugGenSet q B)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WqAugFull",
+      "type": "ℕ → ℕ → Subsemigroup ℚ",
+      "value": "fun (q B : ℕ) => Subsemigroup.closure (CaraianiSemigroupChallenge.WqAugGenSet q B ∪ {↑q})",
+      "value_typed": "fun (q B : ℕ) => Subsemigroup.closure (CaraianiSemigroupChallenge.WqAugGenSet q B ∪ {(↑q : ℚ)})"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WqAugGenSet",
+      "type": "ℕ → ℕ → Set ℚ",
+      "value": "fun (q B : ℕ) =>\n  CaraianiSemigroupChallenge.WqGenSet q ∪ {(↑q)⁻¹} ∪ {x : ℚ | ∃ r ≤ B, Nat.Prime r ∧ r ≠ q ∧ (x = ↑r ∨ x = (↑r)⁻¹)}",
+      "value_typed": "fun (q B : ℕ) =>\n  CaraianiSemigroupChallenge.WqGenSet q ∪ {(↑q : ℚ)⁻¹} ∪\n    {x : ℚ | ∃ r ≤ B, Nat.Prime r ∧ r ≠ q ∧ (x = (↑r : ℚ) ∨ x = (↑r : ℚ)⁻¹)}"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WqGenSet",
+      "type": "ℕ → Set ℚ",
+      "value": "fun (q : ℕ) => {CaraianiSemigroupChallenge.hGen} ∪ {x : ℚ | ∃ (m : ℕ), Odd m ∧ x = CaraianiSemigroupChallenge.gGen q m}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.WqTargetSet",
+      "type": "ℕ → Set ℚ",
+      "value": "fun (q : ℕ) => {x : ℚ | 0 < x ∧ ¬↑q ∣ x.num}",
+      "value_typed": "fun (q : ℕ) => {x : ℚ | 0 < x ∧ ¬(↑q : ℤ) ∣ x.num}"
+    },
+    {
+      "equations": [
+        {
+          "name": "CaraianiSemigroupChallenge.eAdd.eq_1",
+          "statement": "∀ (x : ℝ), CaraianiSemigroupChallenge.eAdd x = Complex.exp (2 * (↑Real.pi : ℂ) * Complex.I * (↑x : ℂ))"
+        }
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.eAdd",
+      "type": "ℝ → ℂ",
+      "value": "fun (x : ℝ) => Complex.exp (2 * ↑Real.pi * Complex.I * ↑x)",
+      "value_typed": "fun (x : ℝ) => Complex.exp (2 * (↑Real.pi : ℂ) * Complex.I * (↑x : ℂ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.fejerDirichlet",
+      "type": "ℕ → ℝ → ℂ",
+      "value": "fun (L : ℕ) (θ : ℝ) => ∑ a ∈ Finset.range L, CaraianiSemigroupChallenge.eAdd (↑a * θ)",
+      "value_typed": "fun (L : ℕ) (θ : ℝ) => ∑ a ∈ Finset.range L, CaraianiSemigroupChallenge.eAdd ((↑a : ℝ) * θ)"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.fejerWeight",
+      "type": "ℕ → ℤ → ℕ",
+      "value": "fun (L : ℕ) (t : ℤ) => if t.natAbs < L then L - t.natAbs else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.gGen",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (q m : ℕ) => (↑q * ↑m + 1) / (2 * ↑m)",
+      "value_typed": "fun (q m : ℕ) => ((↑q : ℚ) * (↑m : ℚ) + 1) / (2 * (↑m : ℚ))"
+    },
+    {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.hGen",
+      "type": "ℚ",
+      "value": "1 / 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.hyperbolaErr",
+      "type": "ℕ → ℕ → ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (p L₁ L₂ : ℕ) (f₁ f₂ : ℝ) =>\n  (f₁ * (↑p * ↑L₂ - f₂) + f₂ * (↑p * ↑L₁ - f₁) + 2 * √↑p * (↑p * ↑L₁ - f₁) * (↑p * ↑L₂ - f₂)) / ↑p ^ 2",
+      "value_typed": "fun (p L₁ L₂ : ℕ) (f₁ f₂ : ℝ) =>\n  (f₁ * ((↑p : ℝ) * (↑L₂ : ℝ) - f₂) + f₂ * ((↑p : ℝ) * (↑L₁ : ℝ) - f₁) +\n      2 * √(↑p : ℝ) * ((↑p : ℝ) * (↑L₁ : ℝ) - f₁) * ((↑p : ℝ) * (↑L₂ : ℝ) - f₂)) /\n    (↑p : ℝ) ^ 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.kloostermanSum",
+      "type": "(p : ℕ) → [NeZero p] → ZMod p → ZMod p → ℂ",
+      "value": "fun (p : ℕ) [NeZero p] (u v : ZMod p) =>\n  ∑ x : (ZMod p)ˣ, CaraianiSemigroupChallenge.eAdd (↑(u * ↑x + v * ↑x⁻¹).val / ↑p)",
+      "value_typed": "fun (p : ℕ) [NeZero p] (u v : ZMod p) =>\n  ∑ x : (ZMod p)ˣ, CaraianiSemigroupChallenge.eAdd ((↑(u * (↑x : ZMod p) + v * (↑x⁻¹ : ZMod p)).val : ℝ) / (↑p : ℝ))"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CaraianiSemigroupChallenge.Bset",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.ElliottKishThm2",
+      "details": [
+        "Int.toNat",
+        "Int.toNat at HAdd.hAdd"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.IsIWitness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.IsIWitness",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.IsPWitness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.R_I_sharp",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.WeakQxPlusOneConj21",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.WeilKloostermanBound",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.WqAugGenSet",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.fejerWeight",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.gGen",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.hGen",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.hyperbolaErr",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.hyperbolaErr",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.kloostermanSum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Units"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma1_fejer_all",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemmaB_steps_full",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "Inv.inv",
+        "Inv.inv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemmaB_steps_full",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemmaS_order_unit_state",
+      "details": [
+        "Inv.inv"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.theorem3_caraiani_adjoin_q_sharp",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.theorem3_caraiani_large_Wq_sharp",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "CaraianiSemigroupChallenge.baseCert_q11",
+      "statement": "1 ∈ CaraianiSemigroupChallenge.Wq 11 ∧ ∀ r ≤ 43, Nat.Prime r → r ≠ 11 → r ∈ CaraianiSemigroupChallenge.Aset 11 ∧ r ∈ CaraianiSemigroupChallenge.Bset 11",
+      "statement_sha256": "cf0f80c00a13f62d291c63e8c3ddd5023f9d89f3f8df80d72903840f231d4522"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.baseCert_q13",
+      "statement": "1 ∈ CaraianiSemigroupChallenge.Wq 13 ∧ ∀ r ≤ 71, Nat.Prime r → r ≠ 13 → r ∈ CaraianiSemigroupChallenge.Aset 13 ∧ r ∈ CaraianiSemigroupChallenge.Bset 13",
+      "statement_sha256": "70f2ee0fb7a66664197536213dd9714fc0ac44414201be90cc069f942fa07cee"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.baseCert_q17",
+      "statement": "1 ∈ CaraianiSemigroupChallenge.Wq 17 ∧ ∀ r ≤ 89, Nat.Prime r → r ≠ 17 → r ∈ CaraianiSemigroupChallenge.Aset 17 ∧ r ∈ CaraianiSemigroupChallenge.Bset 17",
+      "statement_sha256": "72b27a43ad2642402d7814fdf5ac3243c058d51863cc15a9a1bf1767dec920d6"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.baseCert_q19",
+      "statement": "1 ∈ CaraianiSemigroupChallenge.Wq 19 ∧ ∀ r ≤ 79, Nat.Prime r → r ≠ 19 → r ∈ CaraianiSemigroupChallenge.Aset 19 ∧ r ∈ CaraianiSemigroupChallenge.Bset 19",
+      "statement_sha256": "b1b4dee683e84caaa91d5d37e512c93be1eecbb613a25189a5b2c2626328d88b"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.baseCert_q23",
+      "statement": "1 ∈ CaraianiSemigroupChallenge.Wq 23 ∧ ∀ r ≤ 229, Nat.Prime r → r ≠ 23 → r ∈ CaraianiSemigroupChallenge.Aset 23 ∧ r ∈ CaraianiSemigroupChallenge.Bset 23",
+      "statement_sha256": "76161e342fed34aff6a554c8f4ae4f9d802320fe4dcbdf483d9ee48f77ddc5ed"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.baseCert_q29",
+      "statement": "1 ∈ CaraianiSemigroupChallenge.Wq 29 ∧ ∀ r ≤ 503, Nat.Prime r → r ≠ 29 → r ∈ CaraianiSemigroupChallenge.Aset 29 ∧ r ∈ CaraianiSemigroupChallenge.Bset 29",
+      "statement_sha256": "8fddd7b1f7baab874d53ae7a51d9d536766bfcc0fc4c56b1b3ee5bc0c4449969"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.baseCert_q3",
+      "statement": "1 ∈ CaraianiSemigroupChallenge.Wq 3 ∧ ∀ r ≤ 31, Nat.Prime r → r ≠ 3 → r ∈ CaraianiSemigroupChallenge.Aset 3 ∧ r ∈ CaraianiSemigroupChallenge.Bset 3",
+      "statement_sha256": "d5eb94f886a0e1b2adb0dc2b3f677a3872ebb8a44cd8b1f32331f6e4efd38774"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.baseCert_q31",
+      "statement": "1 ∈ CaraianiSemigroupChallenge.Wq 31 ∧ ∀ r ≤ 599, Nat.Prime r → r ≠ 31 → r ∈ CaraianiSemigroupChallenge.Aset 31 ∧ r ∈ CaraianiSemigroupChallenge.Bset 31",
+      "statement_sha256": "561d10b048236113e420e00a1250a86bc1e55f8e438e30376b3abc5f91cdc50c"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.baseCert_q5",
+      "statement": "1 ∈ CaraianiSemigroupChallenge.Wq 5 ∧ ∀ r ≤ 29, Nat.Prime r → r ≠ 5 → r ∈ CaraianiSemigroupChallenge.Aset 5 ∧ r ∈ CaraianiSemigroupChallenge.Bset 5",
+      "statement_sha256": "f2928a43f6e801028371319301a269054cad6b443998551da0cb263afd445eea"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.baseCert_q7",
+      "statement": "1 ∈ CaraianiSemigroupChallenge.Wq 7 ∧ ∀ r ≤ 61, Nat.Prime r → r ≠ 7 → r ∈ CaraianiSemigroupChallenge.Aset 7 ∧ r ∈ CaraianiSemigroupChallenge.Bset 7",
+      "statement_sha256": "294469719236f0de5014d1f0f44ca894e5db7dfa3ce3597f7c3cc3a6269a41de"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "CaraianiSemigroupChallenge.lemma0_numerator_coprime",
+      "statement": "∀ {q : ℕ}, Nat.Prime q → ∀ {x : ℚ}, x ∈ CaraianiSemigroupChallenge.Wq q → 0 < x ∧ ¬↑q ∣ x.num",
+      "statement_sha256": "87ef4c8a2be2bd6596915185ed64f82c370f8895161069d94fd86c3b38c6714b",
+      "statement_typed": "∀ {q : ℕ}, Nat.Prime q → ∀ {x : ℚ}, x ∈ CaraianiSemigroupChallenge.Wq q → 0 < x ∧ ¬(↑q : ℤ) ∣ x.num"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ZMod q",
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℂ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "CaraianiSemigroupChallenge.lemma1_fejer_all",
+      "statement": "∀ (L : ℕ), (∀ (t : ℤ), CaraianiSemigroupChallenge.fejerWeight L t = {ab ∈ Finset.range L ×ˢ Finset.range L | ↑ab.1 - ↑ab.2 = t}.card) ∧ ∑ t ∈ Finset.Icc (-↑L) ↑L, CaraianiSemigroupChallenge.fejerWeight L t = L ^ 2 ∧ (∀ (θ : ℝ), ∑ t ∈ Finset.Icc (-↑L) ↑L, ↑(CaraianiSemigroupChallenge.fejerWeight L t) * CaraianiSemigroupChallenge.eAdd (↑t * θ) = ↑(‖CaraianiSemigroupChallenge.fejerDirichlet L θ‖ ^ 2)) ∧ (∀ (p : ℕ), 0 < p → L ≤ p → ∀ (α : ℝ), ∑ h ∈ Finset.range p, ‖CaraianiSemigroupChallenge.fejerDirichlet L (α + ↑h / ↑p)‖ ^ 2 = ↑p * ↑L) ∧ ∀ (q : ℕ), 2 ≤ q → (∀ (r : ZMod q), ∑ t ∈ Finset.Icc (-↑L) ↑L with ↑t = r, ↑(CaraianiSemigroupChallenge.fejerWeight L t) ≤ ↑L ^ 2 / ↑q + ↑q / 4) ∧ ∀ (c : ℤ), IsUnit ↑c → ∑ j ∈ Finset.Ico 1 q, ‖CaraianiSemigroupChallenge.fejerDirichlet L (↑(c * ↑j) / ↑q)‖ ^ 2 ≤ ↑q ^ 2 / 4",
+      "statement_sha256": "ba1521b73dc0edbb3b45229e077d70e8f7cc9046838fa2566dbb6ba1703dc188",
+      "statement_typed": "∀ (L : ℕ), (∀ (t : ℤ), CaraianiSemigroupChallenge.fejerWeight L t = {ab ∈ Finset.range L ×ˢ Finset.range L | (↑ab.1 : ℤ) - (↑ab.2 : ℤ) = t}.card) ∧ ∑ t ∈ Finset.Icc (-(↑L : ℤ)) (↑L : ℤ), CaraianiSemigroupChallenge.fejerWeight L t = L ^ 2 ∧ (∀ (θ : ℝ), ∑ t ∈ Finset.Icc (-(↑L : ℤ)) (↑L : ℤ), (↑(CaraianiSemigroupChallenge.fejerWeight L t) : ℂ) * CaraianiSemigroupChallenge.eAdd ((↑t : ℝ) * θ) = (↑(‖CaraianiSemigroupChallenge.fejerDirichlet L θ‖ ^ 2) : ℂ)) ∧ (∀ (p : ℕ), 0 < p → L ≤ p → ∀ (α : ℝ), ∑ h ∈ Finset.range p, ‖CaraianiSemigroupChallenge.fejerDirichlet L (α + (↑h : ℝ) / (↑p : ℝ))‖ ^ 2 = (↑p : ℝ) * (↑L : ℝ)) ∧ ∀ (q : ℕ), 2 ≤ q → (∀ (r : ZMod q), ∑ t ∈ Finset.Icc (-(↑L : ℤ)) (↑L : ℤ) with (↑t : ZMod q) = r, (↑(CaraianiSemigroupChallenge.fejerWeight L t) : ℝ) ≤ (↑L : ℝ) ^ 2 / (↑q : ℝ) + (↑q : ℝ) / 4) ∧ ∀ (c : ℤ), IsUnit (↑c : ZMod q) → ∑ j ∈ Finset.Ico 1 q, ‖CaraianiSemigroupChallenge.fejerDirichlet L ((↑(c * (↑j : ℤ)) : ℝ) / (↑q : ℝ))‖ ^ 2 ≤ (↑q : ℝ) ^ 2 / 4"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ZMod p",
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℂ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
+      "statement": "CaraianiSemigroupChallenge.WeilKloostermanBound →\n  ∀ {p L₁ L₂ : ℕ},\n    Nat.Prime p →\n      p ≠ 2 →\n        L₁ ≤ p →\n          L₂ ≤ p →\n            ∀ {c : ZMod p},\n              c ≠ 0 →\n                ∀ {a₁ a₂ b₁ b₂ τ₁ τ₂ : ℤ},\n                  ↑a₁ ≠ 0 →\n                    ↑a₂ ≠ 0 →\n                      ∀ (α₁ α₂ : ℝ),\n                        have S₁ := Finset.Icc (τ₁ - ↑L₁) (τ₁ + ↑L₁);\n                        have S₂ := Finset.Icc (τ₂ - ↑L₂) (τ₂ + ↑L₂);\n                        have w₁ := fun (t : ℤ) => ↑(CaraianiSemigroupChallenge.fejerWeight L₁ (t - τ₁)) * CaraianiSemigroupChallenge.eAdd (α₁ * ↑t);\n                        have w₂ := fun (t : ℤ) => ↑(CaraianiSemigroupChallenge.fejerWeight L₂ (t - τ₂)) * CaraianiSemigroupChallenge.eAdd (α₂ * ↑t);\n                        have z₁ := ∑ t ∈ S₁, w₁ t;\n                        have z₂ := ∑ t ∈ S₂, w₂ t;\n                        have N := ∑ t₁ ∈ S₁, ∑ t₂ ∈ S₂, if ↑(a₁ * t₁ + b₁) * ↑(a₂ * t₂ + b₂) = c then w₁ t₁ * w₂ t₂ else 0;\n                        ‖N - ↑(p - 1) * z₁ * z₂ / ↑p ^ 2‖ ≤ CaraianiSemigroupChallenge.hyperbolaErr p L₁ L₂ ‖z₁‖ ‖z₂‖",
+      "statement_sha256": "286f9a259913caf551ddc5f8f7412f572011e97e4148444e64de524b449dd162",
+      "statement_typed": "CaraianiSemigroupChallenge.WeilKloostermanBound →\n  ∀ {p L₁ L₂ : ℕ},\n    Nat.Prime p →\n      p ≠ 2 →\n        L₁ ≤ p →\n          L₂ ≤ p →\n            ∀ {c : ZMod p},\n              c ≠ 0 →\n                ∀ {a₁ a₂ b₁ b₂ τ₁ τ₂ : ℤ},\n                  (↑a₁ : ZMod p) ≠ 0 →\n                    (↑a₂ : ZMod p) ≠ 0 →\n                      ∀ (α₁ α₂ : ℝ),\n                        have S₁ := Finset.Icc (τ₁ - (↑L₁ : ℤ)) (τ₁ + (↑L₁ : ℤ));\n                        have S₂ := Finset.Icc (τ₂ - (↑L₂ : ℤ)) (τ₂ + (↑L₂ : ℤ));\n                        have w₁ := fun (t : ℤ) => (↑(CaraianiSemigroupChallenge.fejerWeight L₁ (t - τ₁)) : ℂ) * CaraianiSemigroupChallenge.eAdd (α₁ * (↑t : ℝ));\n                        have w₂ := fun (t : ℤ) => (↑(CaraianiSemigroupChallenge.fejerWeight L₂ (t - τ₂)) : ℂ) * CaraianiSemigroupChallenge.eAdd (α₂ * (↑t : ℝ));\n                        have z₁ := ∑ t ∈ S₁, w₁ t;\n                        have z₂ := ∑ t ∈ S₂, w₂ t;\n                        have N := ∑ t₁ ∈ S₁, ∑ t₂ ∈ S₂, if (↑(a₁ * t₁ + b₁) : ZMod p) * (↑(a₂ * t₂ + b₂) : ZMod p) = c then w₁ t₁ * w₂ t₂ else 0;\n                        ‖N - (↑(p - 1) : ℂ) * z₁ * z₂ / (↑p : ℂ) ^ 2‖ ≤ CaraianiSemigroupChallenge.hyperbolaErr p L₁ L₂ ‖z₁‖ ‖z₂‖"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CaraianiSemigroupChallenge.lemmaB_steps_full",
+      "statement": "∀ {q p : ℕ},\n  Nat.Prime q →\n    Odd q →\n      Nat.Prime p →\n        p ≠ q →\n          (∀ (s1 s2 : ℕ),\n              1 ≤ s1 →\n                1 ≤ s2 →\n                  Odd s1 →\n                    Odd s2 →\n                      2 * p ∣ q * s1 * s2 + 1 →\n                        have k := (q * s1 * s2 + 1) / (2 * p);\n                        ↑p = CaraianiSemigroupChallenge.gGen q (s1 * s2) * ↑s1 * ↑s2 * (↑k)⁻¹ ∧ 0 < k ∧ ¬q ∣ k ∧ (s1 ∈ CaraianiSemigroupChallenge.Aset q → s2 ∈ CaraianiSemigroupChallenge.Aset q → k ∈ CaraianiSemigroupChallenge.Bset q → p ∈ CaraianiSemigroupChallenge.Aset q)) ∧\n            ∀ (D m : ℕ),\n              1 ≤ D →\n                1 ≤ m →\n                  p * q ∣ 2 * D * m - 1 →\n                    have k := (2 * D * m - 1) / (p * q);\n                    Odd (k * p) ∧ (↑p)⁻¹ = CaraianiSemigroupChallenge.gGen q (k * p) * ↑k * (↑D)⁻¹ * (↑m)⁻¹ ∧ 0 < k ∧ ¬q ∣ D ∧ ¬q ∣ m ∧ (D < p → m < p → k < p) ∧ (k ∈ CaraianiSemigroupChallenge.Aset q → D ∈ CaraianiSemigroupChallenge.Bset q → m ∈ CaraianiSemigroupChallenge.Bset q → p ∈ CaraianiSemigroupChallenge.Bset q)",
+      "statement_sha256": "bff90437475872969e51124f293d158c3e546d7fcb3c304664e9a45679f2b60a",
+      "statement_typed": "∀ {q p : ℕ},\n  Nat.Prime q →\n    Odd q →\n      Nat.Prime p →\n        p ≠ q →\n          (∀ (s1 s2 : ℕ),\n              1 ≤ s1 →\n                1 ≤ s2 →\n                  Odd s1 →\n                    Odd s2 →\n                      2 * p ∣ q * s1 * s2 + 1 →\n                        have k := (q * s1 * s2 + 1) / (2 * p);\n                        (↑p : ℚ) = CaraianiSemigroupChallenge.gGen q (s1 * s2) * (↑s1 : ℚ) * (↑s2 : ℚ) * (↑k : ℚ)⁻¹ ∧ 0 < k ∧ ¬q ∣ k ∧ (s1 ∈ CaraianiSemigroupChallenge.Aset q → s2 ∈ CaraianiSemigroupChallenge.Aset q → k ∈ CaraianiSemigroupChallenge.Bset q → p ∈ CaraianiSemigroupChallenge.Aset q)) ∧\n            ∀ (D m : ℕ),\n              1 ≤ D →\n                1 ≤ m →\n                  p * q ∣ 2 * D * m - 1 →\n                    have k := (2 * D * m - 1) / (p * q);\n                    Odd (k * p) ∧ (↑p : ℚ)⁻¹ = CaraianiSemigroupChallenge.gGen q (k * p) * (↑k : ℚ) * (↑D : ℚ)⁻¹ * (↑m : ℚ)⁻¹ ∧ 0 < k ∧ ¬q ∣ D ∧ ¬q ∣ m ∧ (D < p → m < p → k < p) ∧ (k ∈ CaraianiSemigroupChallenge.Aset q → D ∈ CaraianiSemigroupChallenge.Bset q → m ∈ CaraianiSemigroupChallenge.Bset q → p ∈ CaraianiSemigroupChallenge.Bset q)"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.lemmaS_order_unit_state",
+      "statement": "∀ {G : Type u_1} [inst : CommGroup G], (∀ (g : G) (n : ℕ), 0 < n → g ^ n = 1 → g = 1) → ∀ (M : Submonoid G) {u : G}, u ∈ M → (∀ (x : G), ∃ (N : ℕ), u ^ N * x ∈ M ∧ u ^ N * x⁻¹ ∈ M) → (∀ (j : ℕ), 0 < j → u⁻¹ ^ j ∉ M) → ∃ (f : G →* Multiplicative ℝ), (∀ m ∈ M, 0 ≤ Multiplicative.toAdd (f m)) ∧ Multiplicative.toAdd (f u) = 1",
+      "statement_sha256": "7f35776b44224e5057627b3b7de4af84694aabb9c99c7e996ab0314d78ece63f",
+      "statement_typed": "∀ {G : Type u_1} [inst : CommGroup G], (∀ (g : G) (n : ℕ), 0 < n → g ^ n = 1 → g = 1) → ∀ (M : Submonoid G) {u : G}, u ∈ M → (∀ (x : G), ∃ (N : ℕ), u ^ N * x ∈ M ∧ u ^ N * x⁻¹ ∈ M) → (∀ (j : ℕ), 0 < j → u⁻¹ ^ j ∉ M) → ∃ (f : G →* Multiplicative ℝ), (∀ m ∈ M, 0 ≤ (Multiplicative.toAdd : Multiplicative ℝ → ℝ) ((f : G → Multiplicative ℝ) m)) ∧ (Multiplicative.toAdd : Multiplicative ℝ → ℝ) ((f : G → Multiplicative ℝ) u) = 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod (q ^ 2)",
+        "Nat.cast : ℕ → ℂ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+      "statement": "∀ {q : ℕ} [inst : NeZero q] [inst_1 : NeZero (q ^ 2)], Nat.Prime q → Odd q → (∀ (a : ZMod q), ∑ b ∈ Finset.univ.erase 0, ‖CaraianiSemigroupChallenge.kloostermanSum q a b‖ ≤ (↑q - 1) * √↑q) ∧ (∀ (a' b' : ZMod q), CaraianiSemigroupChallenge.kloostermanSum (q ^ 2) (↑q * ↑a'.val) (↑q * ↑b'.val) = ↑q * CaraianiSemigroupChallenge.kloostermanSum q a' b') ∧ (∀ (a b : ZMod (q ^ 2)), (ZMod.castHom ⋯ (ZMod q)) a = 0 → (ZMod.castHom ⋯ (ZMod q)) b ≠ 0 → CaraianiSemigroupChallenge.kloostermanSum (q ^ 2) a b = 0) ∧ (∀ (a b : ZMod (q ^ 2)), (ZMod.castHom ⋯ (ZMod q)) a ≠ 0 → (ZMod.castHom ⋯ (ZMod q)) b = 0 → CaraianiSemigroupChallenge.kloostermanSum (q ^ 2) a b = 0) ∧ ∀ (a : ZMod (q ^ 2)), (ZMod.castHom ⋯ (ZMod q)) a ≠ 0 → ∑ b : ZMod (q ^ 2) with (ZMod.castHom ⋯ (ZMod q)) b ≠ 0, ‖CaraianiSemigroupChallenge.kloostermanSum (q ^ 2) a b‖ ≤ ↑q ^ 2 * (↑q - 1) / √2",
+      "statement_sha256": "e709072564d4e3157de0eb018112e0680457eebecab37af8af10c52203716984",
+      "statement_typed": "∀ {q : ℕ} [inst : NeZero q] [inst_1 : NeZero (q ^ 2)], Nat.Prime q → Odd q → (∀ (a : ZMod q), ∑ b ∈ Finset.univ.erase 0, ‖CaraianiSemigroupChallenge.kloostermanSum q a b‖ ≤ ((↑q : ℝ) - 1) * √(↑q : ℝ)) ∧ (∀ (a' b' : ZMod q), CaraianiSemigroupChallenge.kloostermanSum (q ^ 2) ((↑q : ZMod (q ^ 2)) * (↑a'.val : ZMod (q ^ 2))) ((↑q : ZMod (q ^ 2)) * (↑b'.val : ZMod (q ^ 2))) = (↑q : ℂ) * CaraianiSemigroupChallenge.kloostermanSum q a' b') ∧ (∀ (a b : ZMod (q ^ 2)), (ZMod.castHom ⋯ (ZMod q) : ZMod (q ^ 2) → ZMod q) a = 0 → (ZMod.castHom ⋯ (ZMod q) : ZMod (q ^ 2) → ZMod q) b ≠ 0 → CaraianiSemigroupChallenge.kloostermanSum (q ^ 2) a b = 0) ∧ (∀ (a b : ZMod (q ^ 2)), (ZMod.castHom ⋯ (ZMod q) : ZMod (q ^ 2) → ZMod q) a ≠ 0 → (ZMod.castHom ⋯ (ZMod q) : ZMod (q ^ 2) → ZMod q) b = 0 → CaraianiSemigroupChallenge.kloostermanSum (q ^ 2) a b = 0) ∧ ∀ (a : ZMod (q ^ 2)), (ZMod.castHom ⋯ (ZMod q) : ZMod (q ^ 2) → ZMod q) a ≠ 0 → ∑ b : ZMod (q ^ 2) with (ZMod.castHom ⋯ (ZMod q) : ZMod (q ^ 2) → ZMod q) b ≠ 0, ‖CaraianiSemigroupChallenge.kloostermanSum (q ^ 2) a b‖ ≤ (↑q : ℝ) ^ 2 * ((↑q : ℝ) - 1) / √2"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.proposition9_group_generated",
+      "statement": "CaraianiSemigroupChallenge.ElliottKishThm2 → ∀ {q : ℕ}, Nat.Prime q → Odd q → (∀ (u : ℚˣ), ↑u ∈ CaraianiSemigroupChallenge.GPrimeSet q ↔ u ∈ Subgroup.closure {v : ℚˣ | ↑v = CaraianiSemigroupChallenge.hGen ∨ ∃ (m : ℕ), Odd m ∧ ¬q ∣ m ∧ ↑v = CaraianiSemigroupChallenge.gGen q m}) ∧ ∀ (u : ℚˣ), 0 < ↑u ↔ u ∈ Subgroup.closure {v : ℚˣ | ↑v ∈ CaraianiSemigroupChallenge.WqGenSet q}",
+      "statement_sha256": "376b87baf3a59cb7986da1a4c0f94b7b061433d1212f214588a009711e2034d9",
+      "statement_typed": "CaraianiSemigroupChallenge.ElliottKishThm2 → ∀ {q : ℕ}, Nat.Prime q → Odd q → (∀ (u : ℚˣ), (↑u : ℚ) ∈ CaraianiSemigroupChallenge.GPrimeSet q ↔ u ∈ Subgroup.closure {v : ℚˣ | (↑v : ℚ) = CaraianiSemigroupChallenge.hGen ∨ ∃ (m : ℕ), Odd m ∧ ¬q ∣ m ∧ (↑v : ℚ) = CaraianiSemigroupChallenge.gGen q m}) ∧ ∀ (u : ℚˣ), 0 < (↑u : ℚ) ↔ u ∈ Subgroup.closure {v : ℚˣ | (↑v : ℚ) ∈ CaraianiSemigroupChallenge.WqGenSet q}"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.theorem10_duality",
+      "statement": "CaraianiSemigroupChallenge.WeilKloostermanBound → CaraianiSemigroupChallenge.ElliottKishThm2 → ∀ {q : ℕ}, Nat.Prime q → Odd q → (CaraianiSemigroupChallenge.WeakQxPlusOneConj21 q ∧ CaraianiSemigroupChallenge.WeakQxPlusOneConj22 q ↔ ∀ (f : ℚ → ℝ), CaraianiSemigroupChallenge.IsStateFn q f → ∀ x ∈ CaraianiSemigroupChallenge.GPrimeSet q, f x = 0)",
+      "statement_sha256": "648540b402cf56fc6343c2f419e38113fd0998161d94400175f14b08d3966bb4"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.theorem1_step_sharp",
+      "statement": "CaraianiSemigroupChallenge.WeilKloostermanBound → ∀ {q p : ℕ}, Nat.Prime q → Odd q → Nat.Prime p → CaraianiSemigroupChallenge.P_sharp q ≤ p → CaraianiSemigroupChallenge.HasPWitness q p ∧ CaraianiSemigroupChallenge.HasIWitness q p",
+      "statement_sha256": "dbcab8dbe910d690960069511218396862f608ee02ef77ce9716ecf7ade48550"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.theorem2_finite_reduction_sharp",
+      "statement": "CaraianiSemigroupChallenge.WeilKloostermanBound → ∀ {q : ℕ}, Nat.Prime q → Odd q → (CaraianiSemigroupChallenge.WeakQxPlusOneConj21 q ∧ CaraianiSemigroupChallenge.WeakQxPlusOneConj22 q ↔ ↑(CaraianiSemigroupChallenge.Wq q) = CaraianiSemigroupChallenge.WqTargetSet q) ∧ (↑(CaraianiSemigroupChallenge.Wq q) = CaraianiSemigroupChallenge.WqTargetSet q ↔ 1 ∈ CaraianiSemigroupChallenge.Wq q ∧ ∀ r < CaraianiSemigroupChallenge.P_sharp q, Nat.Prime r → r ≠ q → r ∈ CaraianiSemigroupChallenge.Aset q ∧ r ∈ CaraianiSemigroupChallenge.Bset q)",
+      "statement_sha256": "662e7e676ef84f38ffc5dcc6520eb77159045a394da30712a05c3fce9d014930",
+      "statement_typed": "CaraianiSemigroupChallenge.WeilKloostermanBound → ∀ {q : ℕ}, Nat.Prime q → Odd q → (CaraianiSemigroupChallenge.WeakQxPlusOneConj21 q ∧ CaraianiSemigroupChallenge.WeakQxPlusOneConj22 q ↔ (↑(CaraianiSemigroupChallenge.Wq q) : Set ℚ) = CaraianiSemigroupChallenge.WqTargetSet q) ∧ ((↑(CaraianiSemigroupChallenge.Wq q) : Set ℚ) = CaraianiSemigroupChallenge.WqTargetSet q ↔ 1 ∈ CaraianiSemigroupChallenge.Wq q ∧ ∀ r < CaraianiSemigroupChallenge.P_sharp q, Nat.Prime r → r ≠ q → r ∈ CaraianiSemigroupChallenge.Aset q ∧ r ∈ CaraianiSemigroupChallenge.Bset q)"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.theorem3_caraiani_adjoin_q_sharp",
+      "statement": "CaraianiSemigroupChallenge.WeilKloostermanBound → ∀ {q B : ℕ}, Nat.Prime q → Odd q → CaraianiSemigroupChallenge.P_sharp q - 1 ≤ B → ↑(CaraianiSemigroupChallenge.WqAugFull q B) = {x : ℚ | 0 < x}",
+      "statement_sha256": "cee8c27d00ced9c5d25e29060290649e3222936427a136fff5390cbda2dff9b3",
+      "statement_typed": "CaraianiSemigroupChallenge.WeilKloostermanBound → ∀ {q B : ℕ}, Nat.Prime q → Odd q → CaraianiSemigroupChallenge.P_sharp q - 1 ≤ B → (↑(CaraianiSemigroupChallenge.WqAugFull q B) : Set ℚ) = {x : ℚ | 0 < x}"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.theorem3_caraiani_large_Wq_sharp",
+      "statement": "CaraianiSemigroupChallenge.WeilKloostermanBound → ∀ {q B : ℕ}, Nat.Prime q → Odd q → CaraianiSemigroupChallenge.P_sharp q - 1 ≤ B → ↑(CaraianiSemigroupChallenge.WqAug q B) = CaraianiSemigroupChallenge.WqTargetSet q",
+      "statement_sha256": "f48f2ddc7f95a0aae0e83168860029289e2e5ca27576d4ed360dd9380d483baa",
+      "statement_typed": "CaraianiSemigroupChallenge.WeilKloostermanBound → ∀ {q B : ℕ}, Nat.Prime q → Odd q → CaraianiSemigroupChallenge.P_sharp q - 1 ≤ B → (↑(CaraianiSemigroupChallenge.WqAug q B) : Set ℚ) = CaraianiSemigroupChallenge.WqTargetSet q"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.theorem4_pure_kernel_primes",
+      "statement": "CaraianiSemigroupChallenge.WeilKloostermanBound → ∀ q ∈ {3, 5, 7, 11, 13}, ↑(CaraianiSemigroupChallenge.Wq q) = CaraianiSemigroupChallenge.WqTargetSet q ∧ CaraianiSemigroupChallenge.WeakQxPlusOneConj21 q ∧ CaraianiSemigroupChallenge.WeakQxPlusOneConj22 q",
+      "statement_sha256": "e7b724247cd56c3beb14efe19ac73f7136e5d2dffc7ecefbbff40ec83e611708",
+      "statement_typed": "CaraianiSemigroupChallenge.WeilKloostermanBound → ∀ q ∈ {3, 5, 7, 11, 13}, (↑(CaraianiSemigroupChallenge.Wq q) : Set ℚ) = CaraianiSemigroupChallenge.WqTargetSet q ∧ CaraianiSemigroupChallenge.WeakQxPlusOneConj21 q ∧ CaraianiSemigroupChallenge.WeakQxPlusOneConj22 q"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.theorem5_further_primes_of_witnesses",
+      "statement": "CaraianiSemigroupChallenge.WeilKloostermanBound → CaraianiSemigroupChallenge.WitnessRangeHypSharp_q17 → CaraianiSemigroupChallenge.WitnessRangeHypSharp_q19 → CaraianiSemigroupChallenge.WitnessRangeHypSharp_q23 → CaraianiSemigroupChallenge.WitnessRangeHypSharp_q29 → CaraianiSemigroupChallenge.WitnessRangeHypSharp_q31 → ∀ q ∈ {17, 19, 23, 29, 31}, ↑(CaraianiSemigroupChallenge.Wq q) = CaraianiSemigroupChallenge.WqTargetSet q ∧ CaraianiSemigroupChallenge.WeakQxPlusOneConj21 q ∧ CaraianiSemigroupChallenge.WeakQxPlusOneConj22 q",
+      "statement_sha256": "20c495091be377a8814aecd13d1dc365af9364d1e2d70d1eaa0d1e9710dbdcc4",
+      "statement_typed": "CaraianiSemigroupChallenge.WeilKloostermanBound → CaraianiSemigroupChallenge.WitnessRangeHypSharp_q17 → CaraianiSemigroupChallenge.WitnessRangeHypSharp_q19 → CaraianiSemigroupChallenge.WitnessRangeHypSharp_q23 → CaraianiSemigroupChallenge.WitnessRangeHypSharp_q29 → CaraianiSemigroupChallenge.WitnessRangeHypSharp_q31 → ∀ q ∈ {17, 19, 23, 29, 31}, (↑(CaraianiSemigroupChallenge.Wq q) : Set ℚ) = CaraianiSemigroupChallenge.WqTargetSet q ∧ CaraianiSemigroupChallenge.WeakQxPlusOneConj21 q ∧ CaraianiSemigroupChallenge.WeakQxPlusOneConj22 q"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.witnessRange_q11_sharp",
+      "statement": "CaraianiSemigroupChallenge.WitnessRangeHypSharp 11 43",
+      "statement_sha256": "080d471b37096ede34cb1a64effde4fa241bd54706c88840eb35b0994fc9a1f3"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.witnessRange_q13_sharp",
+      "statement": "CaraianiSemigroupChallenge.WitnessRangeHypSharp 13 71",
+      "statement_sha256": "9e75c4bd74956ea5b79ef20f57925337e92c4a8cc13fc507cab45d4d737e8924"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.witnessRange_q3_sharp",
+      "statement": "CaraianiSemigroupChallenge.WitnessRangeHypSharp 3 31",
+      "statement_sha256": "027616f35651bfb4c052c3e2a3f69970599b6201b63f3157b1c9cef34ce206b8"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.witnessRange_q5_sharp",
+      "statement": "CaraianiSemigroupChallenge.WitnessRangeHypSharp 5 29",
+      "statement_sha256": "068873b785a43c0994aab1e1613940a6082863cb250c380ac882f342c56de242"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.witnessRange_q7_sharp",
+      "statement": "CaraianiSemigroupChallenge.WitnessRangeHypSharp 7 61",
+      "statement_sha256": "85833957dba03a36c2132e71c64ae8c784581be39d20c0bd386e7c85eb2807ae"
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "2b2d477bd0e43acd26b5b65df3a46f1c88aaaf7d0bf57d758e72be45e5253317",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "definitions": [
+    {
+      "name": "CaraianiSemigroupChallenge.Aset",
+      "english": "Aset q : Set ℕ (q : ℕ unconstrained at the definition level: q = 0, 1, 2 or composite are allowed) is the set of natural numbers n such that 0 < n (strict) and the rational number (n : ℚ) (Nat.cast ℕ → ℚ) belongs to the subsemigroup Wq q. The 0 < n guard is redundant in effect, because every element of Wq q is a positive rational for every q (all generators 1/2 and (qm+1)/(2m), m odd, are positive), so 0 is never in Wq q. Footgun: 1 ∈ Aset q iff 1 ∈ Wq q, which is NOT automatic because Wq q is a Subsemigroup (no identity adjoined)."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.Bset",
+      "english": "Bset q : Set ℕ is the set of natural numbers n with 0 < n (strict) such that the reciprocal (n : ℚ)⁻¹ (Nat.cast ℕ → ℚ, then Inv.inv on ℚ) belongs to Wq q. Lean's Inv.inv on ℚ sends 0 to 0 (junk value); the explicit 0 < n guard excludes n = 0, so the inverse is always the genuine reciprocal 1/n (and 0 is not in Wq q anyway). 1 ∈ Bset q iff 1 ∈ Wq q (since 1⁻¹ = 1), again not automatic for a subsemigroup."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.ElliottKishThm2",
+      "english": "A closed proposition (no parameters) that is DEFINED, not proved, and is used only as an antecedent hypothesis. It reads: for all natural numbers a, A and integers b, B with 0 < a and 0 < A (strict, in ℕ), set Δ := a·B − A·b computed in ℤ (a and A cast ℕ → ℤ; genuine integer subtraction, no truncation). If Δ ≠ 0, set δ := |6 · gcd(a, A) · (a·A)² · Δ³| as a natural number (Int.gcd of the integer casts returns a ℕ which is recast to ℤ; the product is in ℤ; Int.natAbs takes the absolute value back to ℕ). Since a, A ≥ 1 and Δ ≠ 0, every factor is nonzero, so δ ≥ 6 is a genuine nonzero modulus. Then: for every function g : ℕ → ℂ and every complex number c such that (1) g 1 = 1, (2) g (m·n) = g m · g n for ALL m, n ∈ ℕ (complete multiplicativity, including the argument 0), (3) ‖g n‖ = 1 for every n ≥ 1 (unimodular on positive integers; g 0 is not constrained by this clause), and (4) c ≠ 0: IF there exists N₀ : ℕ such that for every n ≥ N₀ (non-strict) one has 0 < a·n + b and 0 < A·n + B (in ℤ) and g((a·n + b).toNat) = c · g((A·n + B).toNat), THEN there exists a Dirichlet character ψ of modulus δ with values in ℂ such that for every prime p with p ∤ δ, g p = ψ(p), where ψ is applied as a function ZMod δ → ℂ to the cast (p : ZMod δ). Edge cases: Int.toNat truncates negative integers to 0, but positivity of a·n + b and A·n + B is asserted in the same conjunct, so toNat is faithful wherever the functional relation is required. Complete multiplicativity at 0 forces g 0 ∈ {0, 1}, and g 0 ≠ 0 forces g ≡ 1 (from g 0 = g 0 · g n); this does not cause vacuity (g 0 = 0 is allowed) and g 0 is never evaluated in the hypothesis. Because p is prime and p ∤ δ, (p : ZMod δ) is a unit, so the junk value 0 of ψ on non-units is never hit. The have-bindings Δ and δ are plain abbreviations (beta-equivalent to substitution). ADVERSARIAL FLAG: this packages an external literature result (attributed by name to Elliott and Kish) with a SPECIFIC modulus 6·gcd(a,A)·(aA)²·Δ³, specific normalizations (complete multiplicativity, unimodularity, eventual relation from N₀ on) and a specific conclusion (agreement with a character only on primes not dividing δ). Its truth cannot be verified from the packet. If this exact formalization were false, every theorem that takes ElliottKishThm2 as an antecedent (proposition9_group_generated, theorem10_duality) would be vacuously true. A reviewer must confirm it is implied by the published theorem."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.GPrimeSet",
+      "english": "GPrimeSet q : Set ℚ is the set of rationals x with x > 0, (q : ℤ) does not divide x.num (Nat.cast ℕ → ℤ), and q does not divide x.den (divisibility in ℕ). Rat.num and Rat.den are the numerator and denominator of the normalized representation (den > 0, gcd(|num|, den) = 1), so this is a property of the rational value. For prime q it is the multiplicative group of positive rationals that are q-adic units (q divides neither the reduced numerator nor the reduced denominator); it is then closed under multiplication and inversion. Degenerate parameters: q = 0 gives num ≠ 0 and den ≠ 0, i.e. all positive rationals; q = 1 gives the empty set (1 divides everything)."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.HasIWitness",
+      "english": "HasIWitness q p : Prop (q, p : ℕ) means: there exist natural numbers D and m with IsIWitness q p D m. Although the existential ranges over all of ℕ, IsIWitness forces 1 ≤ D < p and 1 ≤ m < p, so this is a finite, decidable search."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.HasPWitness",
+      "english": "HasPWitness q p : Prop (q, p : ℕ) means: there exist natural numbers s1 and s2 with IsPWitness q p s1 s2. IsPWitness forces 1 ≤ s1 < p and 1 ≤ s2 < p, so this is a finite, decidable search."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.IsIWitness",
+      "english": "IsIWitness q p D m (all arguments in ℕ) is the conjunction: 1 ≤ D, D < p (strict), 1 ≤ m, m < p (strict), p·q divides 2·D·m − 1, and q does not divide (2·D·m − 1)/(p·q). Footguns: the subtraction is truncated ℕ subtraction, but 1 ≤ D and 1 ≤ m give 2·D·m ≥ 2, so 2·D·m − 1 is the true value (≥ 1), no truncation. The division is ℕ floor division, but the preceding divisibility conjunct makes it exact, so k := (2Dm − 1)/(pq) is the exact cofactor with k·p·q = 2Dm − 1. If p·q = 0 the divisibility would force 2Dm − 1 = 0, impossible, so the predicate is false when p = 0 or q = 0; for q = 1 the last conjunct (¬ 1 ∣ k) is false, so the predicate is false; the bounds force p ≥ 2. No primality, oddness, p ≠ q, q ∤ D or q ∤ m condition is written (q ∤ D·m follows from q ∣ 2Dm − 1 when q > 1), and NO bound k < p is included in the definition. Meaning: 2Dm ≡ 1 (mod pq) with cofactor k prime to q; equivalently 1/p = gGen q (k·p) · k · D⁻¹ · m⁻¹ (see lemmaB_steps_full)."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.IsPWitness",
+      "english": "IsPWitness q p s1 s2 (all arguments in ℕ) is the conjunction: 1 ≤ s1, s1 < p (strict), 1 ≤ s2, s2 < p (strict), s1 odd, s2 odd, q ∤ s1, q ∤ s2, 2·p divides q·s1·s2 + 1, and (q·s1·s2 + 1)/(2·p) < p (strict). The division is ℕ floor division, exact because of the preceding divisibility conjunct, so k := (q s1 s2 + 1)/(2p) satisfies 2·p·k = q·s1·s2 + 1 and k ≥ 1. No primality of p or q, and no p ≠ q, is required by the definition. For q = 1 the conjunct ¬ 1 ∣ s1 is false, so the predicate is false; for p ≤ 1 the bounds 1 ≤ s1 < p are unsatisfiable. p = 2 is allowed (it forces s1 = s2 = 1, 4 ∣ q + 1 and (q + 1)/4 < 2). Meaning: p = gGen q (s1·s2) · s1 · s2 · k⁻¹ with s1, s2 and k all strictly smaller than p (see lemmaB_steps_full)."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.IsStateFn",
+      "english": "IsStateFn q f, for q : ℕ and an arbitrary total function f : ℚ → ℝ, is the conjunction of: (1) for all x and y in GPrimeSet q, f(x·y) = f(x) + f(y) (additivity is required only on GPrimeSet q; f is unconstrained elsewhere except at the specific points in clause 3); (2) f(2) ≤ 0, where 2 is the rational literal; (3) for every odd natural number m with q ∤ m (ℕ divisibility), f((2·m : ℕ) cast to ℚ) ≤ f((q·m + 1 : ℕ) cast to ℚ); the products are computed in ℕ and then cast (no truncation issues). Interpretation for odd prime q: 2, 2m and qm + 1 all lie in GPrimeSet q, which is a group, so (1) makes f restricted to GPrimeSet q a homomorphism to (ℝ, +) (hence f(1) = 0 and f(x⁻¹) = −f(x)); then (2) says f(1/2) ≥ 0 and (3) says f(gGen q m) = f(qm + 1) − f(2m) ≥ 0, i.e. f is nonnegative on the generators 1/2 and (qm+1)/(2m) with m odd and q ∤ m. Notes: generators gGen q m with q ∣ m (present in WqGenSet but not in GPrimeSet) impose no condition; there is no normalization such as f(u) = 1, so f ≡ 0 always satisfies IsStateFn. For even q or q = 1 the clauses degenerate (e.g. GPrimeSet 1 is empty)."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.P_sharp",
+      "english": "P_sharp q : ℕ := max((64·q + 1)², (R_I_sharp q)²), computed in ℕ. It is always a perfect square ≥ 1, so P_sharp q − 1 never truncates and P_sharp q is never prime (strict versus non-strict comparisons with primes coincide). Values computed by me from the definition (Nat.sqrt = floor square root): q=3: 37249 = 193² ((64q+1)² term dominates); q=5: 103041; q=7: 201601; q=11: 954529 = 977² (the R_I_sharp² term dominates from q = 11 on); q=13: 1774224; q=17: 4822416; q=19: 7322436; q=23: 15023376; q=29: 36096064; q=31: 46485124. Grows roughly like 32·q⁴."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.R_I_sharp",
+      "english": "R_I_sharp q : ℕ := Nat.sqrt(32·q⁴) + Nat.sqrt(64·q³) + 2, all in ℕ. Nat.sqrt is the FLOOR integer square root (largest s with s² ≤ argument), not the real square root, so R_I_sharp q lies between √32·q² + 8·q^{3/2} and that quantity + 2 (the two floors each lose less than 1, the +2 compensates). Examples: R_I_sharp 3 = 50 + 41 + 2 = 93; R_I_sharp 11 = 977; R_I_sharp 31 = 6818. Nat.sqrt is total and exact on ℕ (no junk value), but any argument treating it as a real square root must account for the rounding down."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WeakQxPlusOneConj21",
+      "english": "WeakQxPlusOneConj21 q : Prop := for every natural n with 0 < n, the reciprocal (n : ℚ)⁻¹ (Nat.cast ℕ → ℚ then Rat inverse) belongs to Wq q. The 0 < n guard avoids Lean's 0⁻¹ = 0. It includes n = 1, so it implies 1 ∈ Wq q, and it includes every n divisible by q (e.g. 1/q, 1/q²). Equivalently, Bset q is the set of all positive naturals."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WeakQxPlusOneConj22",
+      "english": "WeakQxPlusOneConj22 q : Prop := for every natural n with 0 < n, (n : ℚ) ∈ Wq q if and only if q ∤ n (ℕ divisibility). Equivalently, Aset q = {n > 0 : q ∤ n}. It includes n = 1: for q ≠ 1, q ∤ 1, so it asserts 1 ∈ Wq q. Degenerate parameters: for q = 1 the right side is always false, so it asserts no positive integer lies in Wq 1; for q = 0, q ∤ n means n ≠ 0, so it asserts every positive integer lies in Wq 0."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WeilKloostermanBound",
+      "english": "A closed proposition that is DEFINED (not proved) and used as an antecedent hypothesis: for every natural p and every instance NeZero p (an instance argument, a subsingleton automatically available for primes, so no vacuity), if p is prime and p ≠ 2, then for all u, v ∈ ZMod p with u ≠ 0 and v ≠ 0, the complex norm ‖kloostermanSum p u v‖ ≤ 2·√p (non-strict), where √ is Real.sqrt of the cast (p : ℝ) (p ≥ 3, so no junk value). This is the classical Weil bound |K(u, v; p)| ≤ 2√p for Kloosterman sums of odd prime modulus with both arguments nonzero mod p. Flag: an external deep theorem taken as an assumption; as written it matches the standard Weil bound (restricted to odd p), so it does not make dependent theorems vacuous, but those theorems are conditional on it."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp",
+      "english": "WitnessRangeHypSharp q y : Prop (q, y : ℕ) := for every natural p with y < p (strict) and p < P_sharp q (strict), if p is prime and p ≠ q then both HasPWitness q p and HasIWitness q p hold. A finite, decidable condition over the primes in the open interval (y, P_sharp q). No primality or oddness of q is required by the definition; if y + 1 ≥ P_sharp q it is vacuously true."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q17",
+      "english": "WitnessRangeHypSharp_q17 : Prop := WitnessRangeHypSharp 17 89, i.e. every prime p with 89 < p < P_sharp 17 = 4822416 (p ≠ 17 holds automatically) has both a P-witness (s1, s2) and an I-witness (D, m) for q = 17. A closed finite statement that is only DEFINED in the packet and enters theorem5 as an unproved hypothesis (contrast witnessRange_q3/q5/q7/q11/q13_sharp, which are proved theorems). The lower end 89 matches the range r ≤ 89 of baseCert_q17."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q19",
+      "english": "WitnessRangeHypSharp_q19 : Prop := WitnessRangeHypSharp 19 79, i.e. every prime p with 79 < p < P_sharp 19 = 7322436 (p ≠ 19 automatic) has both a P-witness and an I-witness for q = 19. Defined only, used as an unproved hypothesis of theorem5. The lower end 79 matches baseCert_q19 (r ≤ 79)."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q23",
+      "english": "WitnessRangeHypSharp_q23 : Prop := WitnessRangeHypSharp 23 229, i.e. every prime p with 229 < p < P_sharp 23 = 15023376 (p ≠ 23 automatic) has both a P-witness and an I-witness for q = 23. Defined only, used as an unproved hypothesis of theorem5. The lower end 229 matches baseCert_q23 (r ≤ 229)."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q29",
+      "english": "WitnessRangeHypSharp_q29 : Prop := WitnessRangeHypSharp 29 503, i.e. every prime p with 503 < p < P_sharp 29 = 36096064 (p ≠ 29 automatic) has both a P-witness and an I-witness for q = 29. Defined only, used as an unproved hypothesis of theorem5. The lower end 503 matches baseCert_q29 (r ≤ 503)."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q31",
+      "english": "WitnessRangeHypSharp_q31 : Prop := WitnessRangeHypSharp 31 599, i.e. every prime p with 599 < p < P_sharp 31 = 46485124 (p ≠ 31 automatic) has both a P-witness and an I-witness for q = 31. Defined only, used as an unproved hypothesis of theorem5. The lower end 599 matches baseCert_q31 (r ≤ 599)."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.Wq",
+      "english": "Wq q : Subsemigroup ℚ := Subsemigroup.closure (WqGenSet q), the multiplicative subsemigroup of ℚ generated by WqGenSet q: the set of all finite NONEMPTY products g₁·g₂·…·g_k (k ≥ 1, repetitions allowed) of elements of WqGenSet q = {1/2} ∪ {(qm+1)/(2m) : m odd}. Footgun: it is a Subsemigroup, not a Submonoid, so 1 is not included by fiat and '1 ∈ Wq q' is a substantive condition; no inverses are adjoined. Every element is a positive rational, for every q : ℕ. In theorem statements it is coerced to Set ℚ."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WqAug",
+      "english": "WqAug q B : Subsemigroup ℚ := Subsemigroup.closure (WqAugGenSet q B), the multiplicative subsemigroup of ℚ (finite nonempty products, no identity or inverses adjoined) generated by 1/2, all (qm+1)/(2m) with m odd, 1/q, and r and 1/r for each prime r ≤ B with r ≠ q. It does NOT contain q itself as a generator."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WqAugFull",
+      "english": "WqAugFull q B : Subsemigroup ℚ := Subsemigroup.closure (WqAugGenSet q B ∪ {(q : ℚ)}), i.e. WqAug's generators plus the rational q itself (Nat.cast ℕ → ℚ). So both q and 1/q are generators, and 1 = q·q⁻¹ lies in it whenever q ≠ 0."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WqAugGenSet",
+      "english": "WqAugGenSet q B : Set ℚ := WqGenSet q ∪ {(q : ℚ)⁻¹} ∪ {x ∈ ℚ : there is a natural r with r ≤ B (non-strict), r prime, r ≠ q, and x = (r : ℚ) or x = (r : ℚ)⁻¹}. So it adds the reciprocal 1/q (not q) and, for each prime r ≤ B other than q, both r and 1/r. Footgun: (q : ℚ)⁻¹ uses Lean's Rat inverse with 0⁻¹ = 0, so for q = 0 the generator 0 would be added (irrelevant when q is prime). For prime r the inverse is genuine. If B < 2 the third set is empty."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WqGenSet",
+      "english": "WqGenSet q : Set ℚ := {hGen} ∪ {x ∈ ℚ : there is a natural m with m odd and x = gGen q m} = {1/2} ∪ {(q·m + 1)/(2·m) : m an odd natural number}. Oddness forces m ≥ 1, so the denominator 2m is never 0 (Lean's x/0 = 0 junk is not reached). m = 1 gives (q + 1)/2. Notable: m divisible by q is NOT excluded (e.g. m = q gives (q² + 1)/(2q), which has q in the reduced denominator), unlike the generator set in the first part of proposition9_group_generated, which requires q ∤ m."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.WqTargetSet",
+      "english": "WqTargetSet q : Set ℚ := {x ∈ ℚ : 0 < x and (q : ℤ) ∤ x.num}, the positive rationals whose reduced numerator (Rat.num of the normalized form, cast of q via ℕ → ℤ) is not divisible by q. Denominators are unrestricted (they may contain q). Degenerate parameters: q = 1 gives the empty set; q = 0 gives all positive rationals."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.eAdd",
+      "english": "eAdd : ℝ → ℂ, eAdd x := Complex.exp(2 · π · i · x), with π and x cast ℝ → ℂ; the standard additive character e(x) = e^{2πix}, unimodular and 1-periodic. The packet's equation lemma eAdd.eq_1 states exactly this formula for all real x."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.fejerDirichlet",
+      "english": "fejerDirichlet L θ : ℂ (L : ℕ, θ : ℝ) := the sum over a ∈ Finset.range L = {0, 1, …, L−1} of e(a·θ), with a cast ℕ → ℝ; the length-L geometric exponential (Dirichlet-type) sum at frequency θ. For L = 0 it is the empty sum, 0."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.fejerWeight",
+      "english": "fejerWeight L t : ℕ (L : ℕ, t : ℤ) := if |t| < L (t.natAbs, strict) then L − |t| else 0. The truncated ℕ subtraction L − |t| is guarded by |t| < L, so it never truncates; the value equals max(L − |t|, 0), the triangular Fejér weight, which is 0 for |t| ≥ L (including |t| = L). For L = 0 it is identically 0."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.gGen",
+      "english": "gGen q m : ℚ := ((q : ℚ)·(m : ℚ) + 1) / (2·(m : ℚ)), with q, m cast ℕ → ℚ and rational division. Footgun: Lean's ℚ division by zero returns 0, so gGen q 0 = 1/0 = 0 (junk); every use in the packet restricts to odd m, to s1·s2 with s1, s2 ≥ 1, or to k·p with k·p proved odd, so m ≥ 1 wherever it matters. For odd q and odd m, qm + 1 is even and coprime to m, so the reduced form is ((qm+1)/2)/m and the reduced numerator is ≡ 2⁻¹ (mod q), hence never divisible by q when q is an odd prime."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.hGen",
+      "english": "hGen : ℚ := 1/2, the rational one-half (no division edge case)."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.hyperbolaErr",
+      "english": "hyperbolaErr p L₁ L₂ f₁ f₂ : ℝ (p, L₁, L₂ : ℕ; f₁, f₂ : ℝ) := [f₁·(p·L₂ − f₂) + f₂·(p·L₁ − f₁) + 2·√p·(p·L₁ − f₁)·(p·L₂ − f₂)] / p², where p, L₁, L₂ are cast ℕ → ℝ (real subtraction, no truncation), √ is Real.sqrt of (p : ℝ) ≥ 0 (no junk value), and the division is real division by p². Footgun: for p = 0 the division by 0 returns 0 (junk); it is only used with p prime. The definition imposes no sign constraints on f₁, f₂; when f_i = ‖z_i‖ ≤ L_i² ≤ p·L_i (as in lemma2_twisted_hyperbola, where L_i ≤ p), each factor p·L_i − f_i is ≥ 0 and the bound is nonnegative. It is the error term (1/p²)·[main-frequency cross terms + 2√p·(L¹ masses of the nonzero Fourier coefficients)] for counting points on a modular hyperbola."
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.kloostermanSum",
+      "english": "kloostermanSum p u v : ℂ (p : ℕ with an instance NeZero p; u, v : ZMod p) := the sum over all units x ∈ (ZMod p)ˣ of e( val(u·x + v·x⁻¹) / p ), where x⁻¹ is the inverse in the unit group (Units inverse, so no 0-inversion junk) coerced to ZMod p, val : ZMod p → ℕ is the canonical representative in [0, p), which is cast to ℝ and divided by (p : ℝ) (p ≥ 1 by NeZero, so no division by 0). Since e is 1-periodic, this equals the classical Kloosterman sum K(u, v; p) = Σ over x mod p with gcd(x, p) = 1 of e((u·x + v·x̄)/p), and it is valid for composite moduli too (it is used with p = q²). NeZero p is what makes ZMod p finite (ZMod 0 = ℤ)."
+    }
+  ],
+  "renderings": [
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q11",
+      "english": "Unconditional (no hypotheses). (1) 1 ∈ Wq 11, i.e. 1 is a finite nonempty product of the generators 1/2 and (11m+1)/(2m) with m odd; and (2) for every natural r ≤ 43 (non-strict) that is prime with r ≠ 11, both r ∈ Aset 11 (the rational r lies in Wq 11) and r ∈ Bset 11 (1/r lies in Wq 11). This covers the 13 primes 2, 3, 5, 7, 13, …, 43. The bound 43 equals the lower end of witnessRange_q11_sharp (43 < p), so the two together cover every prime other than 11 below P_sharp 11 = 954529. A concrete finite certificate; non-vacuous."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q13",
+      "english": "Unconditional. 1 ∈ Wq 13, and for every prime r ≤ 71 (non-strict) with r ≠ 13: r ∈ Aset 13 (r ∈ Wq 13) and r ∈ Bset 13 (1/r ∈ Wq 13). Covers 19 primes, 2 through 71 except 13. The bound 71 equals the lower end of witnessRange_q13_sharp. A concrete finite certificate."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q17",
+      "english": "Unconditional. 1 ∈ Wq 17, and for every prime r ≤ 89 (non-strict) with r ≠ 17: r ∈ Aset 17 (r ∈ Wq 17) and r ∈ Bset 17 (1/r ∈ Wq 17). Covers 23 primes, 2 through 89 except 17. The bound 89 equals the lower end of the (unproved, hypothesis-only) WitnessRangeHypSharp_q17. A concrete finite certificate."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q19",
+      "english": "Unconditional. 1 ∈ Wq 19, and for every prime r ≤ 79 (non-strict) with r ≠ 19: r ∈ Aset 19 (r ∈ Wq 19) and r ∈ Bset 19 (1/r ∈ Wq 19). Covers 21 primes, 2 through 79 except 19. The bound 79 equals the lower end of the hypothesis-only WitnessRangeHypSharp_q19. A concrete finite certificate."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q23",
+      "english": "Unconditional. 1 ∈ Wq 23, and for every prime r ≤ 229 (non-strict) with r ≠ 23: r ∈ Aset 23 (r ∈ Wq 23) and r ∈ Bset 23 (1/r ∈ Wq 23). Covers 49 primes, 2 through 229 except 23. The bound 229 equals the lower end of the hypothesis-only WitnessRangeHypSharp_q23. A concrete finite certificate."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q29",
+      "english": "Unconditional. 1 ∈ Wq 29, and for every prime r ≤ 503 (non-strict) with r ≠ 29: r ∈ Aset 29 (r ∈ Wq 29) and r ∈ Bset 29 (1/r ∈ Wq 29). Covers 95 primes, 2 through 503 except 29. The bound 503 equals the lower end of the hypothesis-only WitnessRangeHypSharp_q29. A concrete finite certificate."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q3",
+      "english": "Unconditional. 1 ∈ Wq 3, and for every prime r ≤ 31 (non-strict) with r ≠ 3: r ∈ Aset 3 (r ∈ Wq 3) and r ∈ Bset 3 (1/r ∈ Wq 3). Covers 10 primes, 2 through 31 except 3. The bound 31 equals the lower end of witnessRange_q3_sharp (31 < p), so together they cover every prime other than 3 below P_sharp 3 = 37249. A concrete finite certificate."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q31",
+      "english": "Unconditional. 1 ∈ Wq 31, and for every prime r ≤ 599 (non-strict) with r ≠ 31: r ∈ Aset 31 (r ∈ Wq 31) and r ∈ Bset 31 (1/r ∈ Wq 31). Covers 108 primes, 2 through 599 except 31. The bound 599 equals the lower end of the hypothesis-only WitnessRangeHypSharp_q31. A concrete finite certificate."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q5",
+      "english": "Unconditional. 1 ∈ Wq 5, and for every prime r ≤ 29 (non-strict) with r ≠ 5: r ∈ Aset 5 (r ∈ Wq 5) and r ∈ Bset 5 (1/r ∈ Wq 5). Covers 9 primes, 2 through 29 except 5. The bound 29 equals the lower end of witnessRange_q5_sharp (29 < p). A concrete finite certificate."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q7",
+      "english": "Unconditional. 1 ∈ Wq 7, and for every prime r ≤ 61 (non-strict) with r ≠ 7: r ∈ Aset 7 (r ∈ Wq 7) and r ∈ Bset 7 (1/r ∈ Wq 7). Covers 17 primes, 2 through 61 except 7. The bound 61 equals the lower end of witnessRange_q7_sharp (61 < p). A concrete finite certificate."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.lemma0_numerator_coprime",
+      "english": "Unconditional. For every natural q (implicit) that is prime (oddness NOT assumed, so q = 2 is included) and every rational x (implicit) with x ∈ Wq q: x > 0 and the integer (q : ℤ) (Nat.cast ℕ → ℤ) does not divide x.num, the numerator of the reduced form. Equivalently, for prime q, Wq q ⊆ WqTargetSet q, the easy inclusion of the target equality. It is also correct at q = 2, where gGen 2 m = (2m+1)/(2m) has an odd numerator."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.lemma1_fejer_all",
+      "english": "Unconditional. For every natural L, the conjunction of: (a) for every integer t, fejerWeight L t (a ℕ) equals the cardinality of {(a, b) ∈ {0..L−1} × {0..L−1} : (a : ℤ) − (b : ℤ) = t} (integer difference, no truncation); (b) the ℕ-valued sum of fejerWeight L t over t ∈ [−L, L] ∩ ℤ (Finset.Icc, inclusive) equals L²; (c) for every real θ, Σ_{t ∈ [−L, L]} (fejerWeight L t cast ℕ → ℂ) · e(t·θ) (t cast ℤ → ℝ) equals the real number ‖fejerDirichlet L θ‖² cast to ℂ, the Fejér identity |Σ_{a<L} e(aθ)|² = Σ_t (L − |t|)₊ e(tθ); (d) for every natural p with 0 < p and L ≤ p (non-strict), and every real α, Σ_{h=0}^{p−1} ‖fejerDirichlet L (α + h/p)‖² = p·L in ℝ (real division h/p with p > 0, no junk; the condition L ≤ p is essential); (e) for every natural q with 2 ≤ q, both (e1) for every residue r ∈ ZMod q, the real sum of fejerWeight L t over those t ∈ [−L, L] with (t : ZMod q) = r (Int.cast to ZMod q) is ≤ L²/q + q/4 (real division), and (e2) for every integer c whose image in ZMod q is a unit (IsUnit of the Int.cast), Σ_{j=1}^{q−1} (Finset.Ico 1 q) ‖fejerDirichlet L ((c·j : ℤ cast to ℝ)/q)‖² ≤ q²/4. Notes: (e2) holds uniformly in L (the left side equals s(q−s) where s = L mod q); both (e1) and (e2) are under the same binder q and hypothesis 2 ≤ q. For L = 0 every clause holds trivially. I sanity-checked (e1) and (e2) numerically for L ≤ 11, 2 ≤ q ≤ 9 with no violation. Non-vacuous."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
+      "english": "Conditional on WeilKloostermanBound (antecedent). For all naturals p, L₁, L₂ (implicit) with p prime, p ≠ 2, L₁ ≤ p and L₂ ≤ p (non-strict); every c ∈ ZMod p (implicit) with c ≠ 0; all integers a₁, a₂, b₁, b₂, τ₁, τ₂ (implicit) with (a₁ : ZMod p) ≠ 0 and (a₂ : ZMod p) ≠ 0 (i.e. p ∤ a₁, p ∤ a₂); and all reals α₁, α₂: define S_i = [τ_i − L_i, τ_i + L_i] ∩ ℤ (inclusive integer interval), weights w_i(t) = fejerWeight L_i (t − τ_i) (cast ℕ → ℂ) · e(α_i·t) (t cast ℤ → ℝ), z_i = Σ_{t ∈ S_i} w_i(t), and N = Σ_{t₁ ∈ S₁} Σ_{t₂ ∈ S₂} [ (a₁t₁ + b₁)·(a₂t₂ + b₂) ≡ c (mod p) ] · w₁(t₁)·w₂(t₂) (the affine forms are computed in ℤ and cast to ZMod p before multiplying). Then ‖N − (p − 1)·z₁·z₂ / p²‖ ≤ hyperbolaErr p L₁ L₂ ‖z₁‖ ‖z₂‖ (complex norm on the left, real bound on the right). Footguns: (p − 1) is ℕ subtraction cast to ℂ, exact since p ≥ 3; division by (p : ℂ)² is by a nonzero number. The have-bindings are plain abbreviations. The main term (p−1)/p² is the density of solutions of x·y = c in (ZMod p)², and the error is the Fourier/Kloosterman expansion bound using the Weil hypothesis for the doubly-nonzero frequencies; the hypotheses L_i ≤ p make Σ_u |ẑ_i(u)| = p·L_i (lemma1 (d)). The τ_i shifts and α_i twists are arbitrary. Non-vacuous (e.g. L₁ = L₂ = 1)."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.lemmaB_steps_full",
+      "english": "Unconditional. For all naturals q, p (implicit) with q prime, q odd, p prime and p ≠ q (p = 2 is allowed), BOTH: (P-step) for all naturals s1, s2 with 1 ≤ s1, 1 ≤ s2, s1 odd, s2 odd and 2·p ∣ q·s1·s2 + 1, letting k := (q·s1·s2 + 1)/(2·p) (ℕ floor division, exact by the divisibility): (i) (p : ℚ) = gGen q (s1·s2) · s1 · s2 · k⁻¹ in ℚ (casts ℕ → ℚ, Rat inverse), (ii) 0 < k, (iii) q ∤ k, and (iv) if s1 ∈ Aset q and s2 ∈ Aset q and k ∈ Bset q then p ∈ Aset q. No bounds s1, s2 < p and no q ∤ s_i are assumed here. Since 0 < k is concluded, k⁻¹ is a genuine reciprocal (no 0⁻¹ = 0 junk). (I-step) for all naturals D, m with 1 ≤ D, 1 ≤ m and p·q ∣ 2·D·m − 1, letting k := (2·D·m − 1)/(p·q) (ℕ subtraction, which does not truncate since 2Dm ≥ 2; ℕ division, exact by the divisibility): (i) k·p is odd, (ii) (p : ℚ)⁻¹ = gGen q (k·p) · k · D⁻¹ · m⁻¹ in ℚ (D, m ≥ 1 so the inverses are genuine), (iii) 0 < k, (iv) q ∤ D, (v) q ∤ m, (vi) if D < p and m < p then k < p (the bound on k is derived, not assumed), and (vii) if k ∈ Aset q, D ∈ Bset q and m ∈ Bset q then p ∈ Bset q. For p = 2 the I-step is vacuous (2q cannot divide the odd number 2Dm − 1). These are the algebraic identities p = gGen(s1 s2)·s1·s2/k and 1/p = gGen(kp)·k/(D·m) that drive the induction on primes; gGen q (k·p) uses k·p odd, consistent with WqGenSet (which does not require q ∤ k·p)."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.lemmaS_order_unit_state",
+      "english": "Unconditional, universe-polymorphic: for every type G in an arbitrary universe u_1 (implicit) carrying a commutative group structure (written multiplicatively; Inv.inv is the group inverse, no zero involved), IF G is torsion-free (for all g ∈ G and naturals n with 0 < n, g^n = 1 implies g = 1), THEN for every submonoid M of G (contains 1, closed under products, not necessarily closed under inverses, not assumed pointed) and every u ∈ G (implicit) such that (1) u ∈ M, (2) u is an order unit: for every x ∈ G there is a natural N (N = 0 allowed, the same N for x and x⁻¹) with u^N·x ∈ M and u^N·x⁻¹ ∈ M, and (3) for every natural j > 0, (u⁻¹)^j ∉ M (parsed as the j-th power of u⁻¹), there exists a monoid (hence group) homomorphism f : G → Multiplicative ℝ, i.e. an additive real-valued homomorphism, such that Multiplicative.toAdd(f m) ≥ 0 for every m ∈ M and Multiplicative.toAdd(f u) = 1. This is the state-existence theorem (Goodearl / Effros–Handelman–Shen type) for a preordered abelian group with order unit, proved via choice. Notes: torsion-freeness is an extra hypothesis (it only weakens the statement); for the trivial group the hypotheses are contradictory (u = 1 = u⁻¹ ∈ M), so that instance is vacuous, as it must be since f(u) = 1 would be impossible. Non-vacuous in general (e.g. G = Multiplicative ℤ, M = the nonnegative part, u = ofAdd 1)."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+      "english": "Unconditional (no Weil hypothesis). For every natural q (implicit) with instance arguments NeZero q and NeZero (q²) (subsingleton instances, automatically available for prime q, so no vacuity), q prime and q odd, the conjunction of: (i) for every a ∈ ZMod q (including a = 0), Σ over b ∈ ZMod q with b ≠ 0 (Finset.univ.erase 0) of ‖kloostermanSum q a b‖ ≤ ((q : ℝ) − 1)·√q (real subtraction, no truncation; Real.sqrt of a positive number); (ii) for all a', b' ∈ ZMod q, kloostermanSum (q²) (q·a'.val) (q·b'.val) = (q : ℂ) · kloostermanSum q a' b', where a'.val, b'.val ∈ [0, q) are the canonical representatives cast ℕ → ZMod (q²) and q is cast to ZMod (q²) (this lift is needed because there is no ring map ZMod q → ZMod q²); (iii) for all a, b ∈ ZMod (q²): if the reduction of a mod q (ZMod.castHom, the canonical ring hom ZMod (q²) → ZMod q, with the divisibility proof elided as ⋯) is 0 and the reduction of b is nonzero, then kloostermanSum (q²) a b = 0; (iv) symmetrically, if a mod q ≠ 0 and b mod q = 0, then kloostermanSum (q²) a b = 0; (v) for every a ∈ ZMod (q²) with a mod q ≠ 0, Σ over b ∈ ZMod (q²) with b mod q ≠ 0 of ‖kloostermanSum (q²) a b‖ ≤ q²·(q − 1)/√2 (real arithmetic, Real.sqrt 2). Notes: bound (i) is NOT a consequence of the pointwise Weil bound (which gives 2·(q−1)·√q); it is an L¹ bound from Cauchy–Schwarz plus Parseval (Σ_{b≠0} |K|² = q² − q − 1 for a ≠ 0). Bound (v) likewise follows from Parseval (Σ_b |K(q²; a, b)|² = q³(q−1)) and the vanishing of half the terms. I sanity-checked all five clauses numerically for q = 3, 5, 7, 11 with no violation."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.proposition9_group_generated",
+      "english": "Conditional on ElliottKishThm2 (antecedent; no Weil hypothesis). For every natural q (implicit) that is prime and odd: (1) for every unit u ∈ ℚˣ (a nonzero rational), (u : ℚ) ∈ GPrimeSet q (u > 0 and q divides neither its reduced numerator nor its reduced denominator) if and only if u lies in the SUBGROUP of ℚˣ generated (Subgroup.closure, so inverses and the identity are allowed) by the units v with (v : ℚ) = hGen = 1/2 or (v : ℚ) = gGen q m for some odd natural m with q ∤ m; and (2) for every u ∈ ℚˣ, (u : ℚ) > 0 if and only if u lies in the subgroup of ℚˣ generated by the units v with (v : ℚ) ∈ WqGenSet q (here m divisible by q is allowed). Notes: m odd forces m ≥ 1, so no division by zero; every generator is a nonzero rational, hence corresponds to exactly one unit. The ⇐ directions are easy (generators are positive q-adic units, resp. positive); the content is that these generators generate the full groups. Contrast with Wq, which is only a subsemigroup closure in ℚ. Flag: conditional on ElliottKishThm2; if that formalized hypothesis were false, the theorem would be vacuous."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem10_duality",
+      "english": "Conditional on WeilKloostermanBound AND ElliottKishThm2 (both antecedents). For every natural q (implicit) that is prime and odd: (WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q), i.e. 1/n ∈ Wq q for all n > 0 and (n ∈ Wq q ⇔ q ∤ n) for all n > 0, holds if and only if every function f : ℚ → ℝ satisfying IsStateFn q (additive on GPrimeSet q, f(2) ≤ 0, f(2m) ≤ f(qm+1) for odd m with q ∤ m) vanishes at every x ∈ GPrimeSet q. Notes: the right side quantifies over all set-theoretic functions ℚ → ℝ, with values outside GPrimeSet q irrelevant to the conclusion; f ≡ 0 always qualifies, so the right side says the zero map is the only state on GPrimeSet q. The theorem asserts only the equivalence, not either side, for any particular q. Flag: vacuous if ElliottKishThm2, as formalized, is false."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem1_step_sharp",
+      "english": "Conditional on WeilKloostermanBound. For all naturals q, p (implicit) with q prime, q odd, p prime and P_sharp q ≤ p (non-strict; since P_sharp q is a perfect square it is never prime, so effectively p > P_sharp q): HasPWitness q p ∧ HasIWitness q p, i.e. there exist odd s1, s2 ∈ [1, p) with q ∤ s1, q ∤ s2, 2p ∣ q·s1·s2 + 1 and (q·s1·s2 + 1)/(2p) < p, and there exist D, m ∈ [1, p) with pq ∣ 2Dm − 1 and q ∤ (2Dm − 1)/(pq). No hypothesis p ≠ q is needed or present, because p ≥ P_sharp q ≥ (64q + 1)² > q. This is an infinite statement (all sufficiently large primes), not a finite check. Non-vacuous."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem2_finite_reduction_sharp",
+      "english": "Conditional on WeilKloostermanBound. For every natural q (implicit) that is prime and odd, both: (A) (WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q) if and only if the underlying set of Wq q equals WqTargetSet q = {x ∈ ℚ : x > 0, (q : ℤ) ∤ x.num}; and (B) (Wq q as a set) = WqTargetSet q if and only if 1 ∈ Wq q and every prime r < P_sharp q (strict) with r ≠ q satisfies r ∈ Aset q and r ∈ Bset q (i.e. r ∈ Wq q and 1/r ∈ Wq q). (B) is the finite-reduction criterion: a finite check of primes below P_sharp q (plus 1 ∈ Wq q) decides the infinite set equality. Notes: the finite criterion says nothing explicit about q or 1/q (1/q is in WqTargetSet since its numerator is 1); its membership must follow from the other conditions plus theorem1-type witnesses. Since P_sharp q is a perfect square, strict versus non-strict makes no difference for primes r. The theorem asserts the equivalences, not either side, for a given q."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem3_caraiani_adjoin_q_sharp",
+      "english": "Conditional on WeilKloostermanBound. For all naturals q, B (implicit) with q prime, q odd, and P_sharp q − 1 ≤ B (ℕ subtraction; P_sharp q ≥ 1, so it is exact; equivalently every prime r < P_sharp q satisfies r ≤ B): the underlying set of WqAugFull q B, the subsemigroup of ℚ generated by 1/2, all (qm+1)/(2m) with m odd, 1/q, q, and both r and 1/r for every prime r ≤ B with r ≠ q, equals the set of all positive rationals {x ∈ ℚ : 0 < x}. Valid for every B at or above the threshold (enlarging the generating set cannot leave the positive rationals). Non-vacuous (B = P_sharp q − 1 qualifies)."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem3_caraiani_large_Wq_sharp",
+      "english": "Conditional on WeilKloostermanBound. For all naturals q, B (implicit) with q prime, q odd and P_sharp q − 1 ≤ B (exact ℕ subtraction since P_sharp q ≥ 1): the underlying set of WqAug q B, the subsemigroup of ℚ generated by 1/2, all (qm+1)/(2m) with m odd, 1/q, and r and 1/r for every prime r ≤ B with r ≠ q (but NOT q itself), equals WqTargetSet q = {x ∈ ℚ : x > 0 and (q : ℤ) ∤ x.num}. All generators lie in the target set (the reduced numerators of 1/q, r and 1/r are 1, r and 1, none divisible by q), so the inclusion ⊆ is easy; the content is ⊇, including primes larger than B. Non-vacuous."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem4_pure_kernel_primes",
+      "english": "Conditional ONLY on WeilKloostermanBound. For every q in the explicit finite set {3, 5, 7, 11, 13} (q : ℕ): the underlying set of Wq q equals WqTargetSet q (the positive rationals whose reduced numerator is prime to q), and WeakQxPlusOneConj21 q (1/n ∈ Wq q for all n > 0) and WeakQxPlusOneConj22 q (for n > 0, n ∈ Wq q ⇔ q ∤ n) both hold. Unlike theorem5, no finite-computation hypothesis appears: the needed base certificates (baseCert_q3..q13) and witness ranges (witnessRange_q3..q13_sharp) are proved theorems in the packet. Non-vacuous given Weil (a true classical theorem)."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem5_further_primes_of_witnesses",
+      "english": "Conditional on WeilKloostermanBound AND on all five hypothesis-only finite propositions WitnessRangeHypSharp_q17, _q19, _q23, _q29, _q31 (each asserting that every prime p in (y_q, P_sharp q) has both witnesses, with ranges up to about 4.8·10⁶, 7.3·10⁶, 1.5·10⁷, 3.6·10⁷ and 4.6·10⁷ respectively). Then for every q in {17, 19, 23, 29, 31}: Wq q = WqTargetSet q as sets, and WeakQxPlusOneConj21 q and WeakQxPlusOneConj22 q hold. ADVERSARIAL FLAG: the five witness-range statements are NOT proved in the packet (unlike the q ≤ 13 analogues); they are decidable finite claims but enter as antecedents. All five are required jointly, so if ANY one of them were false the whole theorem would be vacuous for all five values of q, including those whose own hypothesis is true. The result for these q is therefore conditional on unverified computation as well as on Weil."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q11_sharp",
+      "english": "Unconditional: WitnessRangeHypSharp 11 43, i.e. every prime p with 43 < p < P_sharp 11 = 954529 (strict on both sides; p ≠ 11 holds automatically) has a P-witness (odd s1, s2 ∈ [1, p), 11 ∤ s_i, 2p ∣ 11·s1·s2 + 1, quotient < p) and an I-witness (D, m ∈ [1, p), 11p ∣ 2Dm − 1, 11 ∤ (2Dm − 1)/(11p)). A finite decidable statement over all primes in that range, proved in the packet."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q13_sharp",
+      "english": "Unconditional: WitnessRangeHypSharp 13 71, i.e. every prime p with 71 < p < P_sharp 13 = 1774224 (strict; p ≠ 13 automatic) has both a P-witness and an I-witness for q = 13. A finite decidable statement, proved in the packet."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q3_sharp",
+      "english": "Unconditional: WitnessRangeHypSharp 3 31, i.e. every prime p with 31 < p < P_sharp 3 = 37249 (strict; p ≠ 3 automatic) has both a P-witness and an I-witness for q = 3. A finite decidable statement, proved in the packet."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q5_sharp",
+      "english": "Unconditional: WitnessRangeHypSharp 5 29, i.e. every prime p with 29 < p < P_sharp 5 = 103041 (strict; p ≠ 5 automatic) has both a P-witness and an I-witness for q = 5. A finite decidable statement, proved in the packet."
+    },
+    {
+      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q7_sharp",
+      "english": "Unconditional: WitnessRangeHypSharp 7 61, i.e. every prime p with 61 < p < P_sharp 7 = 201601 (strict; p ≠ 7 automatic) has both a P-witness and an I-witness for q = 7. A finite decidable statement, proved in the packet."
+    }
+  ]
+}

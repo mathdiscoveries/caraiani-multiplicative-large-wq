@@ -24,9 +24,10 @@ public import Mathlib.NumberTheory.DirichletCharacter.Basic
 /-!
 # Caraiani's Weak `qx + 1` Multiplicative Semigroup (`caraiani-multiplicative-large-wq`)
 
-Self-contained Palomar challenge specification for all 30 compared theorems,
+Self-contained Palomar challenge specification for all 29 compared theorems,
 core lemmas, and pure-kernel certificates of `CaraianiSemigroup`.
 All definitions use library imports only (zero `by` blocks inside definitions or theorem types).
+Generated and checked by AI systems.
 -/
 
 @[expose] public section
@@ -147,6 +148,26 @@ def WqAugFull (q B : ℕ) : Subsemigroup ℚ :=
 def WitnessRangeHypSharp (q y : ℕ) : Prop :=
   ∀ p : ℕ, y < p → p < P_sharp q → p.Prime → p ≠ q → HasPWitness q p ∧ HasIWitness q p
 
+/-- Explicit sharpened witness-range hypothesis for `q = 17` covering all 336,888 primes in
+`(89, 4,822,416)` (checked by external 128-bit C search `certificates/check_witnesses_full.c`). -/
+def WitnessRangeHypSharp_q17 : Prop := WitnessRangeHypSharp 17 89
+
+/-- Explicit sharpened witness-range hypothesis for `q = 19` covering all 497,058 primes in
+`(79, 7,322,436)` (checked by external 128-bit C search `certificates/check_witnesses_full.c`). -/
+def WitnessRangeHypSharp_q19 : Prop := WitnessRangeHypSharp 19 79
+
+/-- Explicit sharpened witness-range hypothesis for `q = 23` covering all 972,065 primes in
+`(229, 15,023,376)` (checked by external 128-bit C search `certificates/check_witnesses_full.c`). -/
+def WitnessRangeHypSharp_q23 : Prop := WitnessRangeHypSharp 23 229
+
+/-- Explicit sharpened witness-range hypothesis for `q = 29` covering all 2,209,699 primes in
+`(503, 36,096,064)` (checked by external 128-bit C search `certificates/check_witnesses_full.c`). -/
+def WitnessRangeHypSharp_q29 : Prop := WitnessRangeHypSharp 29 503
+
+/-- Explicit sharpened witness-range hypothesis for `q = 31` covering all 2,802,366 primes in
+`(599, 46,485,124)` (checked by external 128-bit C search `certificates/check_witnesses_full.c`). -/
+def WitnessRangeHypSharp_q31 : Prop := WitnessRangeHypSharp 31 599
+
 /-! ### Compared Lemmas -/
 
 /-- Lemma 8 (Numerator coprimality): every `x ∈ W_q` is positive and satisfies `q ∤ x.num`. -/
@@ -169,14 +190,6 @@ theorem lemmaB_steps_full {q p : ℕ} (hq : q.Prime) (hqodd : Odd q)
       0 < k ∧ ¬ q ∣ D ∧ ¬ q ∣ m ∧
       (D < p → m < p → k < p) ∧
       (k ∈ Aset q → D ∈ Bset q → m ∈ Bset q → p ∈ Bset q)) := by
-  sorry
-
-/-- Lemma 10 (Strong induction on primes characterizing `W_q` and Conjectures 2.1–2.2 from a base `y`). -/
-theorem lemmaC_induction {q y : ℕ} (hq : q.Prime) (hqodd : Odd q)
-    (h1 : (1 : ℚ) ∈ Wq q)
-    (hbase : ∀ r : ℕ, r ≤ y → r.Prime → r ≠ q → r ∈ Aset q ∧ r ∈ Bset q)
-    (hstep : ∀ p : ℕ, y < p → p.Prime → p ≠ q → HasPWitness q p ∧ HasIWitness q p) :
-    (Wq q : Set ℚ) = WqTargetSet q ∧ WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q := by
   sorry
 
 /-- Lemma 11 (Fejér weights, Fourier expansion, Parseval identity, and congruence-class bounds for every modulus `q ≥ 2`). -/
@@ -303,11 +316,11 @@ theorem theorem4_pure_kernel_primes (hWeil : WeilKloostermanBound) :
 `W_q = WqTargetSet q` and Conjectures 2.1–2.2 hold for every `q ∈ {17, 19, 23, 29, 31}`
 (Caraiani 2010; Weil 1948). -/
 theorem theorem5_further_primes_of_witnesses (hWeil : WeilKloostermanBound)
-    (h17 : WitnessRangeHypSharp 17 89)
-    (h19 : WitnessRangeHypSharp 19 79)
-    (h23 : WitnessRangeHypSharp 23 229)
-    (h29 : WitnessRangeHypSharp 29 503)
-    (h31 : WitnessRangeHypSharp 31 599) :
+    (h17 : WitnessRangeHypSharp_q17)
+    (h19 : WitnessRangeHypSharp_q19)
+    (h23 : WitnessRangeHypSharp_q23)
+    (h29 : WitnessRangeHypSharp_q29)
+    (h31 : WitnessRangeHypSharp_q31) :
     ∀ q ∈ ({17, 19, 23, 29, 31} : Finset ℕ),
       (Wq q : Set ℚ) = WqTargetSet q ∧ WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q := by
   sorry

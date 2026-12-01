@@ -2,7 +2,7 @@ cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. No human mathematician has yet refereed the proof."
 title: "Largeness and finite reduction for Caraiani's multiplicative semigroups"
-abstract: "Lean 4 + Mathlib formalization, assuming Weil's Kloosterman bound as an explicit Prop hypothesis, of the sharpened Step Theorem, finite reduction, and Caraiani's large-W_q conjecture for every odd prime q; hypothesis-free pure-kernel base certificates for q <= 31 and sharpened witness-range certificates for q in {3, 5, 7, 11, 13}; and the state-duality criterion (Theorem 6, assuming also Elliott-Kish Theorem 2). AI-assisted formalization: AI systems generated and checked this work. No human mathematician has yet refereed the proof."
+abstract: "Lean 4 + Mathlib formalization, assuming Weil's Kloosterman bound as an explicit Prop hypothesis, of the sharpened Step Theorem, finite reduction, and Caraiani's large-W_q conjecture for every odd prime q; hypothesis-free pure-kernel base certificates for q <= 31 and sharpened witness-range certificates for q in {3, 5, 7, 11, 13}; and the state-duality criterion (Theorem 6, assuming also Elliott-Kish Theorem 2). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

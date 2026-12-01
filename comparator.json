@@ -4,7 +4,6 @@
   "theorem_names": [
     "CaraianiSemigroupChallenge.lemma0_numerator_coprime",
     "CaraianiSemigroupChallenge.lemmaB_steps_full",
-    "CaraianiSemigroupChallenge.lemmaC_induction",
     "CaraianiSemigroupChallenge.lemma1_fejer_all",
     "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
     "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",

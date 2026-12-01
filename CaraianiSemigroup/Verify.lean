@@ -11,7 +11,7 @@ public import CaraianiSemigroup
 # Axiom Verification Audit for `CaraianiSemigroup`
 
 Prints the Lean 4 kernel axioms used by every public `theorem` and `lemma` declaration
-across all modules of `CaraianiSemigroup` (100% coverage: 262 of 262 declarations). A clean
+across all modules of `CaraianiSemigroup` (100% coverage: 291 of 291 declarations). A clean
 audit must show ONLY Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
@@ -385,3 +385,34 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.theorem10_only_zero_state_q13
 #print axioms CaraianiSemigroup.theorem10_only_zero_state_of_certs
 #print axioms CaraianiSemigroup.theorem10_only_zero_state_of_certs_sharp
+
+-- ChallengeBridge.lean (29 public declarations)
+#print axioms CaraianiSemigroupChallenge.lemma0_numerator_coprime
+#print axioms CaraianiSemigroupChallenge.lemmaB_steps_full
+#print axioms CaraianiSemigroupChallenge.lemma1_fejer_all
+#print axioms CaraianiSemigroupChallenge.lemma2_twisted_hyperbola
+#print axioms CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1
+#print axioms CaraianiSemigroupChallenge.lemmaS_order_unit_state
+#print axioms CaraianiSemigroupChallenge.theorem1_step_sharp
+#print axioms CaraianiSemigroupChallenge.theorem2_finite_reduction_sharp
+#print axioms CaraianiSemigroupChallenge.theorem3_caraiani_large_Wq_sharp
+#print axioms CaraianiSemigroupChallenge.theorem3_caraiani_adjoin_q_sharp
+#print axioms CaraianiSemigroupChallenge.theorem4_pure_kernel_primes
+#print axioms CaraianiSemigroupChallenge.theorem5_further_primes_of_witnesses
+#print axioms CaraianiSemigroupChallenge.baseCert_q3
+#print axioms CaraianiSemigroupChallenge.baseCert_q5
+#print axioms CaraianiSemigroupChallenge.baseCert_q7
+#print axioms CaraianiSemigroupChallenge.baseCert_q11
+#print axioms CaraianiSemigroupChallenge.baseCert_q13
+#print axioms CaraianiSemigroupChallenge.baseCert_q17
+#print axioms CaraianiSemigroupChallenge.baseCert_q19
+#print axioms CaraianiSemigroupChallenge.baseCert_q23
+#print axioms CaraianiSemigroupChallenge.baseCert_q29
+#print axioms CaraianiSemigroupChallenge.baseCert_q31
+#print axioms CaraianiSemigroupChallenge.witnessRange_q3_sharp
+#print axioms CaraianiSemigroupChallenge.witnessRange_q5_sharp
+#print axioms CaraianiSemigroupChallenge.witnessRange_q7_sharp
+#print axioms CaraianiSemigroupChallenge.witnessRange_q11_sharp
+#print axioms CaraianiSemigroupChallenge.witnessRange_q13_sharp
+#print axioms CaraianiSemigroupChallenge.proposition9_group_generated
+#print axioms CaraianiSemigroupChallenge.theorem10_duality
