@@ -18,12 +18,12 @@ sources:
   - title: "Largeness and finite reduction for Caraiani's multiplicative semigroups"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq"
+    id: "https://doi.org/10.5281/zenodo.24734857"
     type: paper
-    location: "https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq"
+    location: "https://doi.org/10.5281/zenodo.24734857"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research preprint (version 4). It states and proves in writing the compared statements of this package (Lemma 15 in the case G = G'_q), and the Lean 4 library formalizes them (Main results: 5 of 6 compared in Lean, 83% [Theorems 1-4 and Theorem 6], plus partial kernel base-certificate discharge for Theorem 5; 12 of 15 non-open numbered statements compared in Challenge.lean [80%] and 13 of 15 proved in CaraianiSemigroup [87%], including Lemma 10 in Defs.lean, with Theorem 5 witness ranges for q = 17..31 checked by external C replay; see BARRIERS.md). No human mathematician has yet refereed the proof."
+    note: "Companion research preprint (version 4). It states and proves in writing the compared statements of this package (Lemma 15 in the case G = G'_q), and the Lean 4 library formalizes them (Main results: 5 of 6 compared in Lean, 83% [Theorems 1-4 and Theorem 6], plus partial kernel base-certificate discharge for Theorem 5; 12 of 15 non-open numbered statements compared in Challenge.lean [80%] and 13 of 15 proved in CaraianiSemigroup [87%], including Lemma 10 in Defs.lean, with Theorem 5 witness ranges for q = 17..31 checked by external C replay; see BARRIERS.md). No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq."
   - title: "Multiplicative semigroups related to the 3x+1 problem"
     authors:
       - "Ana Caraiani"
