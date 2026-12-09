@@ -184,3 +184,5 @@ alignment:
       informal: "Proposition 14: for every odd prime q, assuming ElliottKishThm2, the generators of W_q prime to q generate G'_q, and all generators of W_q generate all positive rationals."
     - name: "theorem10_duality"
       informal: "Theorem 6: for every odd prime q, assuming WeilKloostermanBound and ElliottKishThm2, Conjectures 2.1 and 2.2 hold for q if and only if every state on G'_q vanishes identically."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Ana Caraiani, David Applegate, Jeffrey C. Lagarias, and K. R. Goodearl and cited authors in sources."
