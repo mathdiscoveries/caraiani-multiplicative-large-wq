@@ -506,13 +506,16 @@ theorem lemmaB_I_step {q p D m : ℕ} (hq : q.Prime) (hqodd : Odd q)
     p ∈ Bset q :=
   ⟨hp.pos, lemmaB_I_step_of_le le_rfl hq hqodd hp hpq hw hk.2 hD.2 hm.2⟩
 
-/-- **Lemma B (unconstrained P-step and I-step identities, plus witness-factor bounds)**
-(paper Lemma 9 `lem:steps`): proves both the unconstrained P-step identity
-`p = g_q(s₁ s₂) · s₁ · s₂ · k⁻¹` for any positive odd `s₁, s₂` with `2p ∣ q s₁ s₂ + 1`
-(hence `s₁, s₂ ∈ A_q` and `k ∈ B_q` imply `p ∈ A_q`), the unconstrained I-step identity
-`p⁻¹ = g_q(k p) · k · D⁻¹ · m⁻¹` with `k p` odd for any `D, m ≥ 1` with `p q ∣ 2 D m - 1`
-(hence `k ∈ A_q` and `D, m ∈ B_q` imply `p ∈ B_q`), and the witness-factor bounds
-`0 < k < p`, `q ∤ k`, and `q ∤ D, m`. -/
+/-- **Lemma B (unconstrained P-step and I-step identities and cofactor bounds)**
+(paper Lemma 9 `lem:steps`): for an odd prime `q` and a prime `p ≠ q`, proves:
+- **P-step:** for any positive odd `s₁, s₂` with `2p ∣ q s₁ s₂ + 1` and
+  `k = (q s₁ s₂ + 1) / (2p)`, `p = g_q(s₁ s₂) · s₁ · s₂ · k⁻¹`, `0 < k`, `q ∤ k`, and
+  `(s₁ ∈ A_q → s₂ ∈ A_q → k ∈ B_q → p ∈ A_q)` (the smaller-factor bounds `s₁, s₂, k < p` and
+  `q ∤ s₁, s₂` are separate conditions in `IsPWitness`).
+- **I-step:** for any `D, m ≥ 1` with `p q ∣ 2 D m - 1` and `k = (2 D m - 1) / (p q)`,
+  `Odd (k p)`, `p⁻¹ = g_q(k p) · k · D⁻¹ · m⁻¹`, `0 < k`, `q ∤ D`, `q ∤ m`,
+  `(D < p → m < p → k < p)`, and `(k ∈ A_q → D ∈ B_q → m ∈ B_q → p ∈ B_q)` (`D, m < p` and
+  `q ∤ k` are separate conditions in `IsIWitness`). -/
 theorem lemmaB_steps_full {q p : ℕ} (hq : q.Prime) (hqodd : Odd q)
     (hp : p.Prime) (hpq : p ≠ q) :
     (∀ s1 s2 : ℕ, 1 ≤ s1 → 1 ≤ s2 → Odd s1 → Odd s2 → (2 * p) ∣ (q * s1 * s2 + 1) →
@@ -750,8 +753,9 @@ theorem lemmaC_induction_subsemigroup {q y : ℕ} {S : Subsemigroup ℚ}
     rw [hx_eq]
     exact S.mul_mem haS hbS
 
-/-- **Lemma C** (report §3.0): Strong induction characterizing `W_q` and establishing both
-Caraiani Conjectures 2.1 and 2.2 from a finite base bound `y`. -/
+/-- **Lemma C** (report §3.0): For an odd prime `q`, strong induction characterizing `W_q` and
+establishing both Caraiani Conjectures 2.1 and 2.2 from `1 ∈ W_q`, base memberships for all primes
+`r ≤ y` (`r ≠ q`), and P- and I-witnesses for every prime `p > y` (`p ≠ q`). -/
 theorem lemmaC_induction {q y : ℕ} (hq : q.Prime) (hqodd : Odd q)
     (h1 : (1 : ℚ) ∈ Wq q)
     (hbase : ∀ r : ℕ, r ≤ y → r.Prime → r ≠ q → r ∈ Aset q ∧ r ∈ Bset q)

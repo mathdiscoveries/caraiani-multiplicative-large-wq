@@ -23,11 +23,13 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Sharpened Composite-Modulus Step Theorem (`8×` Smaller Threshold)
+# Sharpened Composite-Modulus Step Theorem (`8×` Smaller Leading Coefficient)
 
-Replaces the single-residue I-step threshold `(16 q² + 1)² ≈ 256 q⁴` with the sharpened
+Replaces the single-residue I-step threshold `(16 q² + 1)² = 256 q⁴ + O(q²)` with the sharpened
 composite-modulus I-step threshold
 `P^*(q) = max((64q + 1)², (⌊√(32 q⁴)⌋ + ⌊√(64 q³)⌋ + 2)²) = 32 q⁴ + O(q^{7/2})`,
+reducing the leading `q⁴` coefficient by a factor of `8` asymptotically (at `q = 3`, both
+thresholds coincide at `(64 · 3 + 1)² = 37,249`),
 by summing simultaneously over all residue classes modulo `q` via the difference
 `G_I^* = N_{pq} - N_{pq²}` and applying `CompositeKloosterman.lean` together with
 `lemma2_twisted_hyperbola` (modulo ONLY `WeilKloostermanBound` at the prime `p`, with NO Weil
@@ -834,7 +836,8 @@ private lemma G_I_sharp_q2_err_bound {q p L : ℕ} [NeZero q] [NeZero (q ^ 2)] [
         ErrT ((a.val : ℝ) / ((q ^ 2 : ℕ) : ℝ)) ((b.val : ℝ) / ((q ^ 2 : ℕ) : ℝ)))
   linarith only [t1, hb_mainq2, hb_errq2]
 
-/-- Weighted sharpened I-step count lower bound `G_I^* ≥ (1 - 1/q)² Φ_I^*(q, p, L)`. -/
+/-- Weighted sharpened I-step count lower bound `G_I^* ≥ (1 - 1/q)² Φ_I^*(q, p, L)`
+(assuming `WeilKloostermanBound`). -/
 theorem G_I_sharp_ge (hWeil : WeilKloostermanBound)
     {q p L : ℕ} (hq : q.Prime) (hqodd : Odd q) (hp : p.Prime) (hp2 : p ≠ 2)
     (hL_le_p : L ≤ p) (τ : ℤ) :

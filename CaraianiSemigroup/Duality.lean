@@ -28,16 +28,19 @@ This module formalizes:
   and the monoid `MMonoid q hq` (`M`) inside `G'_q`.
 - Unconditional character separation on arbitrary commutative groups (`exists_circle_hom_ne_one`).
 - **Lemma S** (`lemmaS_order_unit_state`): unconditional construction of a normalized state from
-  an order unit in a torsion-free abelian group (via Zorn's lemma).
+  an order unit `u ∈ M` in a torsion-free abelian group `G` satisfying the inverse-power exclusion
+  `u⁻¹ ^ j ∉ M` for every `j > 0` (via Zorn's lemma).
 - Minimal published literature hypothesis `ElliottKishThm2`: Theorem 2 of Elliott–Kish
-  (Mathematika 63 (2017), no. 3, 919–943, as quoted in arXiv:1906.10060v2), with the published
-  modulus `δ = 6 * gcd(a, A) * (a * A)^2 * (a * B - A * b)^3`.
-- **Proposition 9** (`proposition9_group_generated`): for every odd prime `q`,
-  `GammaPrime q = GPrime q hq` and `GammaFull q = QPos`, covering BOTH `q = 3` (modulus
-  `2^3 * 3^11`) and `q ≠ 3` (modulus `2^3 * 3 * q^10`, via Relation `(R')` and Steps A–F
-  repairing the arXiv prime-3 gap).
-- **Theorem 10** (`theorem10_duality`): for every odd prime `q`, Conjectures 2.1 and 2.2 hold
-  for `q` if and only if the only state for `q` is the zero homomorphism.
+  (Mathematika 63 (2017), no. 3, 919–943), with the explicit modulus
+  `δ = 6 * gcd(a, A) * (a * A)^2 * (a * B - A * b)^3` from their 2023 restatement
+  (Ramanujan J. 61 (2023), 237–250, p. 1; arXiv:1906.10060v2).
+- **Proposition 9** (`proposition9_group_generated`): assuming `ElliottKishThm2`, for every odd
+  prime `q`, `GammaPrime q = GPrime q hq` and `GammaFull q = QPos`, covering BOTH `q = 3`
+  (modulus `2^3 * 3^11`) and `q ≠ 3` (modulus `2^3 * 3 * q^10`, via Relation `(R')` and Steps A–F
+  repairing the prime-3 factor).
+- **Theorem 10** (`theorem10_duality`): assuming `WeilKloostermanBound` and `ElliottKishThm2`,
+  for every odd prime `q`, Conjectures 2.1 and 2.2 hold for `q` if and only if the only state
+  for `q` is the zero homomorphism.
 -/
 
 @[expose] public section

@@ -1,0 +1,2489 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "97cec2c77d2f7fb462c5035cf41fc71c60aa14ccca1c69013ca1a77f519970c9",
+      "source_lines": 66,
+      "reader_sha256": "859d366973c24b46b78b000760d856535e8fb245dda7e84cb2bbfb2aeaa828ee",
+      "reader_lines": 86,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CaraianiSemigroup/BARRIERS.md",
+      "source_sha256": "21bf4769cf76339361eb91aebbe8bb19dffabc12763450f70eaaee9fcff445da",
+      "source_lines": 126,
+      "reader_sha256": "b38199ad688ea2a6e333d35524e07e0616f965797a1b1371efa0af6918aa621e",
+      "reader_lines": 126,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CaraianiSemigroup/BaseCerts.lean",
+      "source_sha256": "bfd2512492ac824d19979ccb82436758a0406ae85a69f9c9d529aefec2ca2417",
+      "source_lines": 1438,
+      "reader_sha256": "bfd2512492ac824d19979ccb82436758a0406ae85a69f9c9d529aefec2ca2417",
+      "reader_lines": 1438,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "48fd84a2b53b9c0bd0ab175ddf1014d778ed4bc269b5c487e41716ba4f8f1814",
+      "dossier_code_sha256": "308d16374678e26c8783253f98f4ff68b254648139c52eedc5bb0ce0df18af51",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "mod_doc"
+        ],
+        [
+          416,
+          false,
+          "decl_doc"
+        ],
+        [
+          564,
+          false,
+          "decl_doc"
+        ],
+        [
+          593,
+          false,
+          "mod_doc"
+        ],
+        [
+          593,
+          false,
+          "decl_doc"
+        ],
+        [
+          597,
+          false,
+          "decl_doc"
+        ],
+        [
+          601,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          852,
+          false,
+          "decl_doc"
+        ],
+        [
+          938,
+          false,
+          "mod_doc"
+        ],
+        [
+          938,
+          false,
+          "decl_doc"
+        ],
+        [
+          943,
+          false,
+          "decl_doc"
+        ],
+        [
+          948,
+          false,
+          "decl_doc"
+        ],
+        [
+          976,
+          false,
+          "decl_doc"
+        ],
+        [
+          988,
+          false,
+          "decl_doc"
+        ],
+        [
+          1006,
+          false,
+          "decl_doc"
+        ],
+        [
+          1010,
+          false,
+          "decl_doc"
+        ],
+        [
+          1013,
+          false,
+          "decl_doc"
+        ],
+        [
+          1164,
+          false,
+          "decl_doc"
+        ],
+        [
+          1175,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/BaseCertsQ11_19.lean",
+      "source_sha256": "fa80b919f2bce80acc6468feafc34d16b1c2676c89c0283ffed19a52f1607792",
+      "source_lines": 198,
+      "reader_sha256": "fa80b919f2bce80acc6468feafc34d16b1c2676c89c0283ffed19a52f1607792",
+      "reader_lines": 198,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e2cdc3980e82d42bb9050e1ef558bb9b17e309846f3dd56074910e6184850592",
+      "dossier_code_sha256": "5d96f19f3005d18f5f293034d891c0b393b2220e17059fa641eae63688b5cbc6",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "e2cdc3980e82d42bb9050e1ef558bb9b17e309846f3dd56074910e6184850592",
+        "3f0e875a66b02e2a34b1c2fef98542775b2642736e3e8b456c4813eff5234152"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/BaseCertsQ23.lean",
+      "source_sha256": "2d2a3399943d9ac3fb8e3e9a8cb7da031f508f49a246ba0fcee5d927e5369c9e",
+      "source_lines": 192,
+      "reader_sha256": "2d2a3399943d9ac3fb8e3e9a8cb7da031f508f49a246ba0fcee5d927e5369c9e",
+      "reader_lines": 192,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "37f30e4a782158909d31aa5ec0ba46432c26fac828bbd3657fa83434ec346971",
+      "dossier_code_sha256": "c3abadf9503ea25b4daec154d98c862ad047266ac31d60df1ed8b60e2af6b60e",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/BaseCertsQ29.lean",
+      "source_sha256": "97fc2a2ccbaa18f576c8a60221144064a8b44489f5a58097065e432200de0ce6",
+      "source_lines": 612,
+      "reader_sha256": "97fc2a2ccbaa18f576c8a60221144064a8b44489f5a58097065e432200de0ce6",
+      "reader_lines": 612,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "21553dcd3a3d0b2461c0069211468fbfd778a2b1d84cdd94ffd924512d617e6b",
+      "dossier_code_sha256": "e5e68345c999554217b98b58c5c4172ef681d79ba3e9352ea81be2f85bf39a8e",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/BaseCertsQ31.lean",
+      "source_sha256": "9c1bcd6089a0290567ceb6976eb3945d625d56e365805879680435bf1fd991c1",
+      "source_lines": 690,
+      "reader_sha256": "9c1bcd6089a0290567ceb6976eb3945d625d56e365805879680435bf1fd991c1",
+      "reader_lines": 690,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6313cb6df937713d110f5608adfe480465a7a5b9e567db51e2b173a0f619613f",
+      "dossier_code_sha256": "54939c0868f74b0dc677bbaa1f538922b5bae8231eeda406ba6c7d6cebf1c2f0",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/BaseCertsQ3_7.lean",
+      "source_sha256": "6c53008eb7a63a79baba8499ea01a21fefa8057b5204a8dec36fcec935c0ed21",
+      "source_lines": 117,
+      "reader_sha256": "6c53008eb7a63a79baba8499ea01a21fefa8057b5204a8dec36fcec935c0ed21",
+      "reader_lines": 117,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "7981fe93af80eeebb11e4eea1f528187662ac0f54767bf36ad408cb637730440",
+      "dossier_code_sha256": "32261efcac33d8a884661fc2cb648315bdfb270d8a916ecbe6f62ab144da6d80",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "7981fe93af80eeebb11e4eea1f528187662ac0f54767bf36ad408cb637730440",
+        "707eb70f0d3ea3881fa7b41bf2efc8917226e9c0c850db51e69b32ae5dd0294c"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/CompositeKloosterman.lean",
+      "source_sha256": "01358c4a3ff878d54b05bfdb15a8c0b9905b11e6771e4c9fb8b387d52f25bfe8",
+      "source_lines": 819,
+      "reader_sha256": "01358c4a3ff878d54b05bfdb15a8c0b9905b11e6771e4c9fb8b387d52f25bfe8",
+      "reader_lines": 819,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "86bd55274c6f17633f3ee9da88c0a0a1832727e2f38b2441326cdb39dfd6d0a7",
+      "dossier_code_sha256": "c665cbe33c7741fabf0139488ccab92e7328198bd45b68b79dbd2016d6c290bd",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "mod_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "mod_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "mod_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          316,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          363,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          442,
+          false,
+          "decl_doc"
+        ],
+        [
+          487,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
+          false,
+          "decl_doc"
+        ],
+        [
+          507,
+          false,
+          "decl_doc"
+        ],
+        [
+          534,
+          false,
+          "decl_doc"
+        ],
+        [
+          679,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "86bd55274c6f17633f3ee9da88c0a0a1832727e2f38b2441326cdb39dfd6d0a7",
+        "3018de39e5a2ab214e943c231d4c8399c99f9298e5c738f9bb4503157953b5bc"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/ConcreteCases.lean",
+      "source_sha256": "93347486d41e5f5a45cb341200d237eac67178f293f137fb0e56b8d1411bb61e",
+      "source_lines": 454,
+      "reader_sha256": "93347486d41e5f5a45cb341200d237eac67178f293f137fb0e56b8d1411bb61e",
+      "reader_lines": 454,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "43beba061149bc2e92e9221f7fd9006d13a2a73f427ef7f7f98074b55b481d96",
+      "dossier_code_sha256": "0705fa05008a26d9fecae4454df94bf293719ad2e906a5509b0c6f9d2c72f8bd",
+      "dossier_doc_slots": [
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "mod_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "mod_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "mod_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "43beba061149bc2e92e9221f7fd9006d13a2a73f427ef7f7f98074b55b481d96",
+        "d8658203aa3be00b99e8b15e875f85471c38768f93c9d4af85b2853d649952d9"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/Defs.lean",
+      "source_sha256": "bcdc98561078c88e7026620e6b8d246a599e9836063e6310600973f5b5cc3dc5",
+      "source_lines": 842,
+      "reader_sha256": "bcdc98561078c88e7026620e6b8d246a599e9836063e6310600973f5b5cc3dc5",
+      "reader_lines": 842,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2ed163d52969b54eac33b63039f3d23629640d6bcf575d5ccde3b00e3f08bf9a",
+      "dossier_code_sha256": "71ea23c05208452ab1f106d4db2c5884aaf374a266bf86cc77894fd23743252e",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "mod_doc"
+        ],
+        [
+          109,
+          false,
+          "mod_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "mod_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          336,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ],
+        [
+          388,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "mod_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          513,
+          false,
+          "decl_doc"
+        ],
+        [
+          611,
+          false,
+          "decl_doc"
+        ],
+        [
+          620,
+          false,
+          "mod_doc"
+        ],
+        [
+          620,
+          false,
+          "decl_doc"
+        ],
+        [
+          637,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "2ed163d52969b54eac33b63039f3d23629640d6bcf575d5ccde3b00e3f08bf9a",
+        "5d0d35be3da99f5a1542cfc623f3f63de44576119651da62aa759776d3708430"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/Duality.lean",
+      "source_sha256": "cc5e31223d879b31826155827a189011acc3138bcebf0af07858c766d186ac3e",
+      "source_lines": 2721,
+      "reader_sha256": "cc5e31223d879b31826155827a189011acc3138bcebf0af07858c766d186ac3e",
+      "reader_lines": 2721,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c24a850234eab674dc4ebb9e6f08efe54acf9f4b246eeddeafacbcf8619499c7",
+      "dossier_code_sha256": "2cfe798086c957f1c9a50c24183e498b50b6d09d0afed84d1f46e7310cca015e",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "mod_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          604,
+          false,
+          "mod_doc"
+        ],
+        [
+          604,
+          false,
+          "decl_doc"
+        ],
+        [
+          619,
+          false,
+          "decl_doc"
+        ],
+        [
+          699,
+          false,
+          "decl_doc"
+        ],
+        [
+          1008,
+          false,
+          "decl_doc"
+        ],
+        [
+          1417,
+          false,
+          "decl_doc"
+        ],
+        [
+          1754,
+          false,
+          "mod_doc"
+        ],
+        [
+          1776,
+          false,
+          "decl_doc"
+        ],
+        [
+          2104,
+          false,
+          "mod_doc"
+        ],
+        [
+          2119,
+          false,
+          "decl_doc"
+        ],
+        [
+          2155,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "c24a850234eab674dc4ebb9e6f08efe54acf9f4b246eeddeafacbcf8619499c7",
+        "bbbfac5ebb0d2dc1b8cd0c13d93114ba7b38e4bd0837b524bda5e4582f29cfae",
+        "730c80a5171b4397e178b5897ce742b4a7f86e06beefd71680904e4d87667564"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/FejerKloosterman.lean",
+      "source_sha256": "c3ba71b6e41f96ce3f786fa088ce213552a78636de9227a42cf013c8f2e4e583",
+      "source_lines": 1451,
+      "reader_sha256": "c3ba71b6e41f96ce3f786fa088ce213552a78636de9227a42cf013c8f2e4e583",
+      "reader_lines": 1451,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c19a02523876735804ab1adbb39cd52dc1a159813bd65bb4f471cddae55a51dd",
+      "dossier_code_sha256": "6a91c3e6ba66a6b42bcef23c9a005d125fb97208f819430bb451ca0c4ae92d1d",
+      "dossier_doc_slots": [
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "mod_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          378,
+          false,
+          "mod_doc"
+        ],
+        [
+          378,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          590,
+          false,
+          "decl_doc"
+        ],
+        [
+          726,
+          false,
+          "decl_doc"
+        ],
+        [
+          759,
+          false,
+          "mod_doc"
+        ],
+        [
+          759,
+          false,
+          "decl_doc"
+        ],
+        [
+          811,
+          false,
+          "decl_doc"
+        ],
+        [
+          815,
+          false,
+          "mod_doc"
+        ],
+        [
+          815,
+          false,
+          "decl_doc"
+        ],
+        [
+          819,
+          false,
+          "decl_doc"
+        ],
+        [
+          843,
+          false,
+          "decl_doc"
+        ],
+        [
+          1217,
+          false,
+          "mod_doc"
+        ],
+        [
+          1302,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "c19a02523876735804ab1adbb39cd52dc1a159813bd65bb4f471cddae55a51dd",
+        "ef91fbfd8e31c308e1198b573c543f3de5565d36172343c08d0acf977448c959"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/ReductionAndLargeness.lean",
+      "source_sha256": "e5012829fa15a3bcc63c902c5d1a3bdad52664761eef70d78f23fd0f4ea1f663",
+      "source_lines": 415,
+      "reader_sha256": "e5012829fa15a3bcc63c902c5d1a3bdad52664761eef70d78f23fd0f4ea1f663",
+      "reader_lines": 415,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5362f50017205a63443d7f3560e3aa1cc1b13a0e1c0cdc40286a3ed98eeef70c",
+      "dossier_code_sha256": "ec957eb9f13eb6c01b9187488bdd0d96c1faec8c001e88f0ac8f67d21195b98e",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "mod_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "5362f50017205a63443d7f3560e3aa1cc1b13a0e1c0cdc40286a3ed98eeef70c",
+        "109af0dd29ef24d28fe5512da8c155e832a63388679c726876743c529cbc0267"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/Sanity.lean",
+      "source_sha256": "bc38775d78ffc3ebdbc511e8793ac6b18834854908929fe70b569244a7b0d341",
+      "source_lines": 462,
+      "reader_sha256": "bc38775d78ffc3ebdbc511e8793ac6b18834854908929fe70b569244a7b0d341",
+      "reader_lines": 462,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b09b012e6aa705a135aac7ecc2422941752ce5f13d718b2a9bd000199b3fca03",
+      "dossier_code_sha256": "bab2c5bb2b001748f55390b945a3ddea1bc9e70080049f8057ad28a9e15d4fd9",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          38,
+          false,
+          "mod_doc"
+        ],
+        [
+          162,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/StepBounds.lean",
+      "source_sha256": "2f289b63dba4f19b5e893fc8ec023b85ec84755152d7d97058fb83731ad9d2fc",
+      "source_lines": 931,
+      "reader_sha256": "2f289b63dba4f19b5e893fc8ec023b85ec84755152d7d97058fb83731ad9d2fc",
+      "reader_lines": 931,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e6a0ed2c743687c18cf8173ac83689a70deeca7a414ca56d47f896e393652531",
+      "dossier_code_sha256": "9253cb486c520f8545bffc539a330fbba9145e43a246afdf0f25bfb1e8eb4a32",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "mod_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          514,
+          false,
+          "decl_doc"
+        ],
+        [
+          518,
+          false,
+          "mod_doc"
+        ],
+        [
+          518,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          568,
+          false,
+          "decl_doc"
+        ],
+        [
+          579,
+          false,
+          "decl_doc"
+        ],
+        [
+          703,
+          false,
+          "decl_doc"
+        ],
+        [
+          849,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "e6a0ed2c743687c18cf8173ac83689a70deeca7a414ca56d47f896e393652531",
+        "21fe6a0b3cde1451fda2a64e483a999c23983478c62edba8e198f722c828aa4d"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/StepTheorem.lean",
+      "source_sha256": "4f94246c92af0efb7c8ccae7b29c77e563a8aa12c14e29b4ad66ad471811e42f",
+      "source_lines": 1479,
+      "reader_sha256": "4f94246c92af0efb7c8ccae7b29c77e563a8aa12c14e29b4ad66ad471811e42f",
+      "reader_lines": 1479,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4e0465096e6ccb0ef07bb599f336a724f4e39b320287129e9063d5413130c356",
+      "dossier_code_sha256": "cca16b67612b63430d72535c51ab5edcf74e39c7ce290b32c2721ddf994618bf",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "mod_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          601,
+          false,
+          "decl_doc"
+        ],
+        [
+          839,
+          false,
+          "mod_doc"
+        ],
+        [
+          839,
+          false,
+          "decl_doc"
+        ],
+        [
+          1193,
+          false,
+          "decl_doc"
+        ],
+        [
+          1394,
+          false,
+          "mod_doc"
+        ],
+        [
+          1394,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "4e0465096e6ccb0ef07bb599f336a724f4e39b320287129e9063d5413130c356",
+        "969e241ab8a49ce3e77dc0c45eae28193c6e2616884cf721eaaa1f2a7a2c49fe",
+        "1521d7eb1531d3cadca6e042b5b5de62ba1f75977bb1dec33583990bf2aafc20"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/StepTheoremSharp.lean",
+      "source_sha256": "b6a93d03e52ee722a1aca116e2aae8dda096789270f4e1ee9242816e66b8942a",
+      "source_lines": 1772,
+      "reader_sha256": "b6a93d03e52ee722a1aca116e2aae8dda096789270f4e1ee9242816e66b8942a",
+      "reader_lines": 1772,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "79d36033c4e7b92c5001c5959b9adcc8f66b062c201033b2ceee04eb3b1a04f1",
+      "dossier_code_sha256": "8c81dbfd85bb217ed11a8c9a9995cdbd576ac8f3de2adff99ec67e47333e98c2",
+      "dossier_doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "mod_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "decl_doc"
+        ],
+        [
+          607,
+          false,
+          "decl_doc"
+        ],
+        [
+          792,
+          false,
+          "decl_doc"
+        ],
+        [
+          1175,
+          false,
+          "mod_doc"
+        ],
+        [
+          1175,
+          false,
+          "decl_doc"
+        ],
+        [
+          1270,
+          false,
+          "decl_doc"
+        ],
+        [
+          1463,
+          false,
+          "decl_doc"
+        ],
+        [
+          1531,
+          false,
+          "mod_doc"
+        ],
+        [
+          1531,
+          false,
+          "decl_doc"
+        ],
+        [
+          1663,
+          false,
+          "decl_doc"
+        ],
+        [
+          1670,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "79d36033c4e7b92c5001c5959b9adcc8f66b062c201033b2ceee04eb3b1a04f1",
+        "f647f159ded8201e9641b4ccdbe196eccc41d43ad89c0f2f36f4d9d6755c8fa0"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/Verify.lean",
+      "source_sha256": "6c0e6279f9f92d58e359c1af2cfab7311b207b48b6064a5cd6e3d2ec8e46cc9e",
+      "source_lines": 418,
+      "reader_sha256": "6c0e6279f9f92d58e359c1af2cfab7311b207b48b6064a5cd6e3d2ec8e46cc9e",
+      "reader_lines": 418,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f35157b299c4a3ac57bb232e4ba0b7d3c67a81fd4e4a4f92408f29f01d4614a2",
+      "dossier_code_sha256": "6919d7ab68978a1e256f6d7a11d95a0233958fad0a2df70c8f168f064112c723",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessCerts.lean",
+      "source_sha256": "8b8fb88488a770024ec1ccf8363f0eace7f4b3248120db1433e81c73510b41a0",
+      "source_lines": 445,
+      "reader_sha256": "8b8fb88488a770024ec1ccf8363f0eace7f4b3248120db1433e81c73510b41a0",
+      "reader_lines": 445,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "dfb5c43a08ef29ae54be5a3fbb5839ec29f4c14893e8edb5516b05a6fef5941f",
+      "dossier_code_sha256": "07755a2aa5ecac46c9f599ab5b0c26477a38c944127ff1ae1674aa1e08ed19f7",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "mod_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "mod_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_0.lean",
+      "source_sha256": "09196e155766e2ec0c80d150124be4bfa8b122faaaee99f292b08bd67caddddf",
+      "source_lines": 45,
+      "reader_sha256": "09196e155766e2ec0c80d150124be4bfa8b122faaaee99f292b08bd67caddddf",
+      "reader_lines": 45,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5fae107b38c4b1baf6ee00411851180a5e8fc1679401a19567090e3ca5e1d73d",
+      "dossier_code_sha256": "18c0023476d0284db552855870b5a4ac4bc5e548fb0c4470f85e411a21cd5983",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_1.lean",
+      "source_sha256": "78eaf47ff9b6eda7c0ea88662dd38ce95b6d76db170b00f38e4711f87aa903d3",
+      "source_lines": 33,
+      "reader_sha256": "78eaf47ff9b6eda7c0ea88662dd38ce95b6d76db170b00f38e4711f87aa903d3",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "65633d75b1b449e8f0eed36657b97a070955775f95d8835fc4607b720631e398",
+      "dossier_code_sha256": "8fb461481a04149a32ca848ec9aafa26c18387f3f6bc7f4da6ba50be27dad752",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_10.lean",
+      "source_sha256": "80ed9fb968c4ac9f2f716eea824f4fb7aabcf04356dcda518bbe657d1f044a9d",
+      "source_lines": 33,
+      "reader_sha256": "80ed9fb968c4ac9f2f716eea824f4fb7aabcf04356dcda518bbe657d1f044a9d",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b1cd80210dd491495b48c7763d24974463d1736ed1229df1238f704d9b084abe",
+      "dossier_code_sha256": "4f6685cf3b1966fde114b528a57b0aa5c99d837fe279aa70f628bb8a21dac16f",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_11.lean",
+      "source_sha256": "7f7963bba41f051763db6ddfd206333f5bba4b31213c881bb593353dac2790c2",
+      "source_lines": 33,
+      "reader_sha256": "7f7963bba41f051763db6ddfd206333f5bba4b31213c881bb593353dac2790c2",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ed4a64d4565843450cfc42e416a3140a015a1f1e228037bacac264043dafc5cb",
+      "dossier_code_sha256": "e85b4b475902f683e8702cfcf296b4ae72f37d81a41024465e8f47f48b7d44d9",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_2.lean",
+      "source_sha256": "f386ba1fe7dd6d455beb6f1a5f4a3e58fdfae8b84f49c990177c10380c8fa118",
+      "source_lines": 33,
+      "reader_sha256": "f386ba1fe7dd6d455beb6f1a5f4a3e58fdfae8b84f49c990177c10380c8fa118",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c69bf8c94bb5392d2d07aa006f898257d9671197086ef1d36972ca265e3801c6",
+      "dossier_code_sha256": "1bdd5e63810570f0e3b67402fea48683553456b692f4a7c3c309962a896e3eec",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_3.lean",
+      "source_sha256": "f8dfd840cdf88f7e574e30d6b553bc4e0ce3992dfd4b94c81fe8bfe5c754e4ac",
+      "source_lines": 33,
+      "reader_sha256": "f8dfd840cdf88f7e574e30d6b553bc4e0ce3992dfd4b94c81fe8bfe5c754e4ac",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "bf9b5fec204b3dc998a7012f77f41c005eb35e3dde2e6e50763dc00d3b459d81",
+      "dossier_code_sha256": "613cee6cffd3e2b181ff746093baf07640e4c77e27fa60c1619e5ad13924ecb5",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_4.lean",
+      "source_sha256": "b74b5f233e6a96ae169cc63ffa88ff031717a37158a100bce09ea7a959096856",
+      "source_lines": 33,
+      "reader_sha256": "b74b5f233e6a96ae169cc63ffa88ff031717a37158a100bce09ea7a959096856",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f9d5914499d2f6e2fc539271e6d1aef501389f58f655e20ea86d4a6c714ddad1",
+      "dossier_code_sha256": "ff7497ba818e6dfb6a68d21627b29551adea800b632f4ca25e39c2dc6603796b",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_5.lean",
+      "source_sha256": "9224f3d07b940a4920d0265507e78d382ac0b55e12d99d0884bf9a8a1d670f54",
+      "source_lines": 33,
+      "reader_sha256": "9224f3d07b940a4920d0265507e78d382ac0b55e12d99d0884bf9a8a1d670f54",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0e4fd207dccc061e0ca9e0b4dc57a8e50016f4bc40d69d5c942c8e4e56d43991",
+      "dossier_code_sha256": "de3ab784af30543ede90009228ed16ae52513d11246cd5be00e8893c27a4c6e5",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_6.lean",
+      "source_sha256": "2b4ada61464bf687d1fb7a3d3c535e7c8f83b55642fd65fb958b0ad5c45fc4fd",
+      "source_lines": 33,
+      "reader_sha256": "2b4ada61464bf687d1fb7a3d3c535e7c8f83b55642fd65fb958b0ad5c45fc4fd",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d971cb53272364db294f11aa4537c2c18a341e040a1493e4a9feb76fa27b5a0f",
+      "dossier_code_sha256": "b6ebb9165b6748ee6cbed79950b0672739c2bfb93c92ec5225a46359a95710b3",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_7.lean",
+      "source_sha256": "86170dc8df2dad9464f0b72afc7760c474a1e5e858708eb6bbbedb7e116d5ddf",
+      "source_lines": 33,
+      "reader_sha256": "86170dc8df2dad9464f0b72afc7760c474a1e5e858708eb6bbbedb7e116d5ddf",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1ba4afe882fbb2cbbc49e4c6a92b1e4d0a7b1057694a1d03c18838630a12df67",
+      "dossier_code_sha256": "dade85b348e8639b4fc6dd75f17bec1a8f111bd48d0adf52bd56cf5aa5d7ff13",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_8.lean",
+      "source_sha256": "620a56e40127cd42c95da9576660db78782b38f13ccbe5cf771700d57324c25a",
+      "source_lines": 33,
+      "reader_sha256": "620a56e40127cd42c95da9576660db78782b38f13ccbe5cf771700d57324c25a",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "25c522241ca8e38100ef819f651dbfaa1acf0e5bb339d90e3ee83d3db0dbfd2d",
+      "dossier_code_sha256": "bff7e047beaca1d02dbcc0bcdcfb8bfaaf6e14e80742e8387654b77577a0c7a0",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ11_9.lean",
+      "source_sha256": "98e0db54f70e935022836095b0d4d7974c35bfe1dba063d7bc9e8697dac13a12",
+      "source_lines": 33,
+      "reader_sha256": "98e0db54f70e935022836095b0d4d7974c35bfe1dba063d7bc9e8697dac13a12",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "29b1dadc250ae0affff1623f43e9d8f8d68e513c5aa2a69ab1051790cc1c0134",
+      "dossier_code_sha256": "864416c03b5fabbe84ab554738081f495cf8df515a698d6c65e12fc63e66bf58",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_0.lean",
+      "source_sha256": "8193a2313e802f997bd0512c58cc4119b0f9c72251eee837c3a4cbda1bdd39e2",
+      "source_lines": 45,
+      "reader_sha256": "8193a2313e802f997bd0512c58cc4119b0f9c72251eee837c3a4cbda1bdd39e2",
+      "reader_lines": 45,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "217eab5fba2ac4889acf4007b4f610f71ed312ff9c53708f9d5e8b1b42d41577",
+      "dossier_code_sha256": "b000656dc1699ff57933f9452df32001c37775a56cbfc72ae3d1a3e6dc0b3046",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_1.lean",
+      "source_sha256": "13495f5b90c70a0446c6fc9d6c127bf6ed2393a54e61944f0a396dcf6117624f",
+      "source_lines": 33,
+      "reader_sha256": "13495f5b90c70a0446c6fc9d6c127bf6ed2393a54e61944f0a396dcf6117624f",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b0035629eb3e0632fc38ce7b3f88eca60778b7cd594715506f38b863bac89600",
+      "dossier_code_sha256": "278c3a8e2d6e121c6b70530add6d8e3e72335bf75576a0d02c0f81cb4db89825",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_10.lean",
+      "source_sha256": "b3b289aedf5db39b8afcf44ee9804639d2a0839bead923c3c4c3806323417467",
+      "source_lines": 33,
+      "reader_sha256": "b3b289aedf5db39b8afcf44ee9804639d2a0839bead923c3c4c3806323417467",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "dec9c4a99ea4350beffd5adeb7360014cf66110374c9bf591f30f8d09db19d7d",
+      "dossier_code_sha256": "17a360dd1b3bc3ddf45302a022e37d1564bca75cc85a12aea46597b58678e819",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_11.lean",
+      "source_sha256": "9e7252b5e7f6e9242f6d97df805e5002618ae5dc8301a7df670aa6a5e026101b",
+      "source_lines": 33,
+      "reader_sha256": "9e7252b5e7f6e9242f6d97df805e5002618ae5dc8301a7df670aa6a5e026101b",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4d5d30ae770cc8257ea6516720597ffcb0d8829350b3ab5c1bee2712e2129365",
+      "dossier_code_sha256": "e9c438de8b2b315691d857780c5dba0486c925850accf7fa755a2b4215c1f88c",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_12.lean",
+      "source_sha256": "eeb910ce2b0f7b7f51d0964e509841b4621941fff0e9a97dd68f65b8294b3276",
+      "source_lines": 33,
+      "reader_sha256": "eeb910ce2b0f7b7f51d0964e509841b4621941fff0e9a97dd68f65b8294b3276",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8cfa1a9771a00c1fcad348ee8d0347c1688e882baae5453df6ca8ff3213acea2",
+      "dossier_code_sha256": "9c24ae76288368a6819a795eaf81e0fe7d0ff7f81f0e8323a62147902cd2a570",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_13.lean",
+      "source_sha256": "ea4dffaa595b9a8ddb7f926daaaeb051fb94d08e2511ba3f77448fa58296f259",
+      "source_lines": 33,
+      "reader_sha256": "ea4dffaa595b9a8ddb7f926daaaeb051fb94d08e2511ba3f77448fa58296f259",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "51e695c50d840de68ad6128138663d9ab62f47a51409cf0a4755ce5a01df7834",
+      "dossier_code_sha256": "fa53a2ce6a7d30dbb31911b015fd04a389bdc1f4190fe10def4eb1ee8415e64d",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_14.lean",
+      "source_sha256": "caf3b1c59f4b3e84383af3db45ff5d4221969b9e105333a3d6f5c8ee3cd48c2c",
+      "source_lines": 33,
+      "reader_sha256": "caf3b1c59f4b3e84383af3db45ff5d4221969b9e105333a3d6f5c8ee3cd48c2c",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "13de56b658d90358531cf844d99f063ee8a498925ae3eaae99fd760cb335135c",
+      "dossier_code_sha256": "34c4d832569041001afb5614dbbbc964119dda5d193fdc443c9fcaaf387ce5b5",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_15.lean",
+      "source_sha256": "f7b487e5406ccc6eb86fc926c7f8b8303555168001d2c33d66699d1eefdd3979",
+      "source_lines": 33,
+      "reader_sha256": "f7b487e5406ccc6eb86fc926c7f8b8303555168001d2c33d66699d1eefdd3979",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e971a0a619cbedf46a02afaa2a7aad23e876ec400be33689f91891822b9dd089",
+      "dossier_code_sha256": "7d12286d4d6697e556667c7fb8743ae62d25cde072d98541ca40faeaccf7cf8c",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_16.lean",
+      "source_sha256": "171c7c4425ef271c737b6c3ffe7e61e839e0c32dd248728724bf7a19d5a6ad5c",
+      "source_lines": 33,
+      "reader_sha256": "171c7c4425ef271c737b6c3ffe7e61e839e0c32dd248728724bf7a19d5a6ad5c",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a91ff955bff8bbba38a5c19ed2bc529deffc62d7036d6ddff41fdc23684cd25c",
+      "dossier_code_sha256": "3a6814acc1e82c70aeba5abe9c21705e9aed92df76f5e44a29bc4d050a13b6df",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_17.lean",
+      "source_sha256": "84b5f8badd8aedb4a4a32e46e72f9886921b9df171f857aa84d6e49b41a1d532",
+      "source_lines": 33,
+      "reader_sha256": "84b5f8badd8aedb4a4a32e46e72f9886921b9df171f857aa84d6e49b41a1d532",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b9f159077c8f40927f2e76c25b23150a93fbadf9dd0d2ce4ea827f4bab2d73e9",
+      "dossier_code_sha256": "7a21b368b127a787971df4bd41eac2cf98b83d7bc0bea506172018fac4ebe69d",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_18.lean",
+      "source_sha256": "8fdf6797ac65682fa59123f8b30d38473718c4c3cb73e4d1bbfa6fafb31bc561",
+      "source_lines": 33,
+      "reader_sha256": "8fdf6797ac65682fa59123f8b30d38473718c4c3cb73e4d1bbfa6fafb31bc561",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ce69683470dc04ccd26a379b7736fbde64e659883d002427ba1719e4a60f2b42",
+      "dossier_code_sha256": "903b00a9e1eaa48587ab5654998bb20bc2e8559addedb912a07e4b423d7a356e",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_19.lean",
+      "source_sha256": "86befe622f6d91a975bd5dd2a541a32a7e7d9d0f275b870917928de5efe244a5",
+      "source_lines": 33,
+      "reader_sha256": "86befe622f6d91a975bd5dd2a541a32a7e7d9d0f275b870917928de5efe244a5",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "7341dada09a47a9a8b7d40f43e21371dbf250fc8fccb8e18e6354c12e030eff1",
+      "dossier_code_sha256": "07b8473049e6386043c4bc773f6126a07e40ef7ae08e8e615d4d6430b31fa03a",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_2.lean",
+      "source_sha256": "737cfbd4b159d15194595f1ef22704c1c3b8391cb5e1118b2281dcac3f5406ad",
+      "source_lines": 33,
+      "reader_sha256": "737cfbd4b159d15194595f1ef22704c1c3b8391cb5e1118b2281dcac3f5406ad",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3ea3140a9244b0949a4b5ffac4c54c1145467be98dc53d2c3dc95ce7077f31d1",
+      "dossier_code_sha256": "03a081127050c0496032f47cf6da91450576206857c64e3945f79ebc94c8e2ed",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_3.lean",
+      "source_sha256": "0a232a22b769077e563da3bdbde4c02ba7b904f489d0df4068c305a37f73a5ea",
+      "source_lines": 33,
+      "reader_sha256": "0a232a22b769077e563da3bdbde4c02ba7b904f489d0df4068c305a37f73a5ea",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "65abc75c93776182de1144ea9210b16a55a4cb7a6bc15dd7e2662c1335ca0e72",
+      "dossier_code_sha256": "d8cb25362095d26e8da7429eb209b82e7cbff83c2f694d3c3e347a028b3e2c90",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_4.lean",
+      "source_sha256": "abb074920a8142c744f6ae424fc0da066a7de7b3073b7ea45ba1da64a1441263",
+      "source_lines": 33,
+      "reader_sha256": "abb074920a8142c744f6ae424fc0da066a7de7b3073b7ea45ba1da64a1441263",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "17cfed19c43294d5db27d42b61c98ff7273c468a02e24f2c943cc3a4cb25843d",
+      "dossier_code_sha256": "12239d01d2d0f569264474eea0594a4e06b790591570a2731bb64a73246652ca",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_5.lean",
+      "source_sha256": "b5fa22ede73af0feef272f11c9626f5dfa299740a518da1e117ffcfdb4b02fa5",
+      "source_lines": 33,
+      "reader_sha256": "b5fa22ede73af0feef272f11c9626f5dfa299740a518da1e117ffcfdb4b02fa5",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6db7126493d94cf30096227c51b8ef9d5795d84057aea9db9f57796f62233d08",
+      "dossier_code_sha256": "e030d4e16365a0f528637ecce050cdf9cb109813c0be5dc18085d94d745bc7f0",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_6.lean",
+      "source_sha256": "f07a7f03caf3baa491ed94aa73e189ed24b56f4d7e016536f080447f272ead82",
+      "source_lines": 33,
+      "reader_sha256": "f07a7f03caf3baa491ed94aa73e189ed24b56f4d7e016536f080447f272ead82",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "68a72a3fff61c3a078937b927d0db1b60df64c6f037ac55da6a385d3afe929a6",
+      "dossier_code_sha256": "6c93615e0949dd0f1e1d31655f1218ef3e6d55128f8c0d5b847eee57e8953f36",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_7.lean",
+      "source_sha256": "135413e20524b72e94a75db7c9cf153304f0c9a0a024985d4de1e15c2e2e6896",
+      "source_lines": 33,
+      "reader_sha256": "135413e20524b72e94a75db7c9cf153304f0c9a0a024985d4de1e15c2e2e6896",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a672aa99109b89b78b3b578c29e92226ce52708f52df2432e2001d60bd77cdf4",
+      "dossier_code_sha256": "b14824ddc860bc2f32c933112521f575b82f5230abd5aad201c786e4341ecd53",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_8.lean",
+      "source_sha256": "aa48e6995f8b4d82ae73098610b00414e879991262b23f21d1c855c3385301ee",
+      "source_lines": 33,
+      "reader_sha256": "aa48e6995f8b4d82ae73098610b00414e879991262b23f21d1c855c3385301ee",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a22097e589ab7080ba3c1a75a1e89abba170fd76b130e281b78b0b0ae7c6a658",
+      "dossier_code_sha256": "ad1fdb82f2855072ce9349cf87aebc932d69026ebffaa0bf95155a16f57c90f4",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ13_9.lean",
+      "source_sha256": "1cf631a9f74a7ad0478a0f8611d1ce807788b88c929e8adfb1970bf89fdaade4",
+      "source_lines": 33,
+      "reader_sha256": "1cf631a9f74a7ad0478a0f8611d1ce807788b88c929e8adfb1970bf89fdaade4",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "cacf3d9374636cdc04d9dcbdc5ff9e1f9fa0e99a7a1d2a421e0866621b8caaeb",
+      "dossier_code_sha256": "7c44135a68334f35c8d11c6f20c21e8ae270f92297cfd4ec79270d41fb97fdd9",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ3.lean",
+      "source_sha256": "bcdc8ce9dfa235afe17dcbad701a273d764e9976526a0fcf4ba888cf14166d54",
+      "source_lines": 46,
+      "reader_sha256": "bcdc8ce9dfa235afe17dcbad701a273d764e9976526a0fcf4ba888cf14166d54",
+      "reader_lines": 46,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "91f4c09f51499db44a86a2dac810034582527c2f80cd3d7c22abf0d4004b24b2",
+      "dossier_code_sha256": "87d6ca7d1b9655240d0d8f66927d2c94c4910e15f76bfadca06e74bee524b783",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "91f4c09f51499db44a86a2dac810034582527c2f80cd3d7c22abf0d4004b24b2",
+        "5a4f93c835c99ac71842926a3136cd3467f98111a9d6332305738a30d7c1f9f2"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ5_0.lean",
+      "source_sha256": "92265ca72759ff937c8f5996fca91c86b3bb5318d829db502d5880e97df87035",
+      "source_lines": 45,
+      "reader_sha256": "92265ca72759ff937c8f5996fca91c86b3bb5318d829db502d5880e97df87035",
+      "reader_lines": 45,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2a918454b36ac0fb0bf33082db1aff6050aab19e8482127e97806f894c0c27d4",
+      "dossier_code_sha256": "46eab30db7c61be183433ae62a825d0b033f1918f1933c5eb945717b9e790743",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ5_1.lean",
+      "source_sha256": "961377c4306947971216a3644de927549a12f903704ba6143b671aead610dfd9",
+      "source_lines": 33,
+      "reader_sha256": "961377c4306947971216a3644de927549a12f903704ba6143b671aead610dfd9",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b10cbacebc0c4d82e7ba079ef8cc7dbb7d3a949021991906c1ad5642f2e9a99a",
+      "dossier_code_sha256": "75a00df8f1a11ae53cfb1a6fc982336fcb64ab8f4696f64145080d414c011b90",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ7_0.lean",
+      "source_sha256": "af29cb0bf6946f484e1b8d734b1023971a12adae9ec56d9aa1f9e8570a784e87",
+      "source_lines": 45,
+      "reader_sha256": "af29cb0bf6946f484e1b8d734b1023971a12adae9ec56d9aa1f9e8570a784e87",
+      "reader_lines": 45,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "062efbcc277331b74f5a2874478ce16eb887753191822cf4b8b1f98e9e510151",
+      "dossier_code_sha256": "e98c027d17c197fb606e8e9bf6ce5cb2174f3dc056d056f9db4ef5fc179efb8c",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ7_1.lean",
+      "source_sha256": "00f0124c6168b9aa6d135942ecd8f5ea98f28432c41cd73e3da27949dde83b82",
+      "source_lines": 33,
+      "reader_sha256": "00f0124c6168b9aa6d135942ecd8f5ea98f28432c41cd73e3da27949dde83b82",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2ecfe7cb5a6e90faf467ffd6ba3ae53bb2a228e13b93bfab8786e09d91610bc1",
+      "dossier_code_sha256": "065555733590b5d402220b5e7e66f1dff58a4d6f52d2c9e03857c8bee398e2ab",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/WitnessQ7_2.lean",
+      "source_sha256": "cd931027c2db9f345a35475396cc4cd1f6962ee9417b9096be55158d1e430d62",
+      "source_lines": 33,
+      "reader_sha256": "cd931027c2db9f345a35475396cc4cd1f6962ee9417b9096be55158d1e430d62",
+      "reader_lines": 33,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "df8fb38356fafa960514bbbf2dc87060e628a59a23a081ede7d53159e1ec09d2",
+      "dossier_code_sha256": "e8f046daaa8c2c24cb875ff63496686a6eddc487e227ab3a246769bab71cf128",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/fidelity-packet.json",
+      "source_sha256": "ccbb931c070bd814add0463f002adb25beb2ff025bee620c373c5d0d2de09545",
+      "source_lines": 651,
+      "reader_sha256": "4a68273cae12dbea93fa18d972eadc713052a1b65cd02e91dc281ccdd4aee4f4",
+      "reader_lines": 651,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CaraianiSemigroup/fidelity.json",
+      "source_sha256": "c3b48ec7e345f0956caff3d03f80d0458ea48f0c15823e5777eca74311e12958",
+      "source_lines": 577,
+      "reader_sha256": "19db3d2c0f237cad0e6870b56397f23231d17feb422166c14459a8e37171367d",
+      "reader_lines": 531,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "CaraianiSemigroup/receipt.json",
+      "source_sha256": "41754c7deb26dabf2c500df4ce6602f734bc37e9cbfb6185f0869a98ad1cb213",
+      "source_lines": 5368,
+      "reader_sha256": "a2cad9776b3cb8c8cedb5cb2486b824326b8565d461969793a5129599bf2c5fa",
+      "reader_lines": 4989,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "f35c74117d934b6fbf8459afde507ccce4704afc960a002620a05b5a9f63219d",
+      "source_lines": 31,
+      "reader_sha256": "0143b30eaeea25bf54a3a350105eee510a8c150f3f4f848e7f44b123da271804",
+      "reader_lines": 33,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "Solution.lean",
+      "source_sha256": "c02b69b8a9b9e89f395050ca0c9b8ad134407a101ab3fdf7325a77daed297d35",
+      "source_lines": 18,
+      "reader_sha256": "c02b69b8a9b9e89f395050ca0c9b8ad134407a101ab3fdf7325a77daed297d35",
+      "reader_lines": 18,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c783213fcbeed83f0de5f12ff87923a7fea13086bc05da50f2793263e84b553a",
+      "dossier_code_sha256": "86db99e3cf3b171ee18bf2590007d8c3de80403640b33775beb999eb107dd4eb",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "85a2f5e8676413c5da4867723e7498079e93b1b4742fd4162e811811943ec4df",
+      "source_lines": 239,
+      "reader_sha256": "3ebfd1a72a3d5adab361dc936b49b61ef83f8e3b107d45fedf75dcf8cf52eca9",
+      "reader_lines": 237,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "3293867d647dc6b539141d0e34e1f755dcd5c9cdb0974fad4b6fdf6821dde924",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

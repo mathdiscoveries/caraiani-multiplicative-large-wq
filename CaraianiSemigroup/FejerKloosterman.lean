@@ -35,10 +35,11 @@ bound):
 * **Lemma 1 (all four parts, 100% unconditional):**
   - (i) `lemma1_i_count`, `lemma1_i_sum`: difference-pair count and `∑_t Λ_L(t) = L²`.
   - (ii) `lemma1_ii_fourier`: `∑_t Λ_L(t) e(t θ) = |F_L(θ)|²`.
-  - (iii) `lemma1_iii_parseval`, `lemma1_iii_parseval_zmod`: for `L ≤ p`,
+  - (iii) `lemma1_iii_parseval`, `lemma1_iii_parseval_zmod`: for `p > 0` and `L ≤ p`,
     `∑_{h mod p} |F_L(α + h/p)|² = p L`.
   - (iv) `lemma1_iv_congruence`, `lemma1_iv_gauss_sum`, `lemma1_iv_gauss_sum_Ico`:
-    `∑_{t ≡ r (mod q)} Λ_L(t) ≤ L²/q + q/4` and `∑_{j=1}^{q-1} |F_L(cj/q)|² ≤ q²/4`.
+    for `q ≥ 2`, `∑_{t ≡ r (mod q)} Λ_L(t) ≤ L²/q + q/4`, and for every `c` that is a unit
+    modulo `q` (`IsUnit (c : ZMod q)`), `∑_{j=1}^{q-1} |F_L(cj/q)|² ≤ q²/4`.
 * **Kloosterman sums** (`kloostermanSum`): unconditional evaluations
   `K(0, 0; p) = p - 1`, `K(u, 0; p) = K(0, v; p) = -1` for `u, v ≠ 0`, and the explicit
   minimal literature hypothesis `WeilKloostermanBound` (zero custom axioms).

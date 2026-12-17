@@ -24,7 +24,8 @@ import Mathlib.Tactic.Ring
 # Composite-Modulus Kloosterman Bounds Modulo `q` and `q²`
 
 Provides the completely elementary (Weil-free at `q` and `q²`) Fourier and Kloosterman bounds
-driving the `8×`-sharpened Step Theorem (`P_sharp`):
+driving the sharpened Step Theorem (`P_sharp`, whose leading `q⁴` coefficient is `8×` smaller
+asymptotically: `32 q⁴` vs `256 q⁴`, while both thresholds equal `37,249` at `q = 3`):
 
 * `R_I_sharp q = Nat.sqrt (32 * q^4) + Nat.sqrt (64 * q^3) + 2` (equals `⌈4√2 q²⌉ + ⌈8 q^{3/2}⌉`
   for every prime `q ≥ 3`) and `P_sharp q = max ((64 * q + 1)^2) ((R_I_sharp q)^2)`.

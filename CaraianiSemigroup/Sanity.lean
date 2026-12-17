@@ -16,13 +16,13 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Definition Sanity and Non-Vacuity Witnesses for `Challenge.lean`
+# Definition Sanity and Hypothesis-Satisfiability Witnesses for `Challenge.lean`
 
 Every test is a named `theorem` referencing the `CaraianiSemigroupChallenge`
 definitions and proved using only Lean's standard axioms (zero `sorry`, zero
 `native_decide`). Generated and checked by AI systems.
 
-* Non-vacuity witnesses for all 19 quantified theorems in `Challenge.lean` (the 10
+* Hypothesis-satisfiability witnesses for all 19 quantified theorems in `Challenge.lean` (the 10
   `baseCert_q*` theorems are closed propositions with 0 binders; cited external
   hypotheses `WeilKloostermanBound`, `ElliottKishThm2`, and
   `WitnessRangeHypSharp_q17..q31` are listed in `fidelity.json`).
@@ -68,7 +68,7 @@ private lemma Wq_zero_le_half {x : ℚ} (hx : x ∈ Wq 0) : x ≤ 1 / 2 := by
       exact ⟨mul_pos ha.1 hb.1, by nlinarith⟩
   exact hpos_le.2
 
-/-! ### Non-vacuity witnesses for all 19 quantified `Challenge.lean` theorems -/
+/-! ### Hypothesis-satisfiability witnesses for all 19 quantified `Challenge.lean` theorems -/
 
 theorem lemma0_numerator_coprime_nonvacuous :
     ∃ (q : ℕ) (_ : q.Prime) (x : ℚ) (_ : x ∈ Wq q), True :=

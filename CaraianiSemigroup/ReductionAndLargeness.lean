@@ -26,7 +26,7 @@ every odd prime `q`, using Lemma C (`Defs.lean`) and Theorem 1 (`StepTheorem.lea
   (3) `1 ∈ W_q` and `r, 1/r ∈ W_q` for all primes `r < P(q)` with `r ≠ q`;
   plus the `y`-reduction corollary combining a base bound `y` with a witness range `(y, P(q))`.
 * **Theorem 3** (`WqAug`, `WqAugFull`, `theorem3_caraiani_large_Wq`, `theorem3_caraiani_adjoin_q`):
-  unconditional resolution (modulo Weil's Kloosterman bound) of Caraiani's Section 1 largeness
+  conditional resolution (assuming `WeilKloostermanBound`) of Caraiani's Section 1 largeness
   conjecture for every odd prime `q`, with explicit bound `B ≥ P(q) - 1 = O(q⁴)`.
 -/
 
@@ -77,7 +77,8 @@ theorem theorem2_finite_reduction (hWeil : WeilKloostermanBound)
     ⟨fun h2 => h1_to_3 (h2_to_1 h2), h3_to_2⟩⟩
 
 /-- **Theorem 2 (`y`-reduction corollary)** (`report.md` §3.2):
-If `1 ∈ W_q`, every prime `r ≤ y` (`r ≠ q`) lies in `A_q ∩ B_q`, and every prime
+For every odd prime `q`, assuming `WeilKloostermanBound` (which supplies witnesses for all primes
+`p ≥ P(q)`), if `1 ∈ W_q`, every prime `r ≤ y` (`r ≠ q`) lies in `A_q ∩ B_q`, and every prime
 `p ∈ (y, P(q))` (`p ≠ q`) has both a P-witness and an I-witness, then `W_q = WqTargetSet q`
 and both Caraiani Conjectures 2.1 and 2.2 hold for `q`. -/
 theorem theorem2_y_reduction (hWeil : WeilKloostermanBound)
@@ -305,7 +306,8 @@ theorem theorem2_finite_reduction_sharp (hWeil : WeilKloostermanBound)
     ⟨fun h2 => h1_to_3 (h2_to_1 h2), h3_to_2⟩⟩
 
 /-- **Theorem 2, sharpened (`y`-reduction corollary below `P^*(q)`)**:
-If `1 ∈ W_q`, every prime `r ≤ y` (`r ≠ q`) lies in `A_q ∩ B_q`, and every prime
+For every odd prime `q`, assuming `WeilKloostermanBound` (which supplies witnesses for all primes
+`p ≥ P^*(q)`), if `1 ∈ W_q`, every prime `r ≤ y` (`r ≠ q`) lies in `A_q ∩ B_q`, and every prime
 `p ∈ (y, P^*(q))` (`p ≠ q`) has both a P-witness and an I-witness, then `W_q = WqTargetSet q`
 and both Caraiani Conjectures 2.1 and 2.2 hold for `q`. -/
 theorem theorem2_y_reduction_sharp (hWeil : WeilKloostermanBound)

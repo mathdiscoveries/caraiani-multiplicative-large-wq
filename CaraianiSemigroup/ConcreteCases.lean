@@ -84,7 +84,9 @@ certificates (`BaseCertsQ3_7.lean`, `BaseCertsQ11_19.lean`, `BaseCertsQ23.lean`,
   bundled in `theorem5_further_primes_of_witnesses`):** ALL FIVE base certificates unconditionally
   proved in Lean's pure kernel (`baseCert_q17` .. `baseCert_q31`); parameterized explicitly ONLY
   by `WeilKloostermanBound` and `WitnessRangeHypSharp q y(q)` (covering the sharpened ranges below
-  `P^*(q)` verified by the 128-bit C search `certificates/check_witnesses_full.c`).
+  `P^*(q)`, reported in the companion archive as verified by the external 128-bit C verifier
+  `certificates/check_witnesses_full.c`, which is not shipped in this standalone Lean package; see
+  `CaraianiSemigroup/BARRIERS.md`).
 * **Zero-state corollaries (`Wq_eq_target_implies_only_zero_state`, `theorem10_only_zero_state_q3`
   .. `theorem10_only_zero_state_q13`, `theorem10_only_zero_state_of_certs_sharp`):** The only
   state on `G'_q` is identically zero, needing **no `ElliottKishThm2`**.
@@ -237,7 +239,8 @@ theorem theorem5_q13 (hWeil : WeilKloostermanBound) :
     baseCert_q13.1 baseCert_q13.2 witnessRange_q13_sharp
 
 /-- **Theorem 4 (bundled pure-kernel settlement for `q ∈ {3, 5, 7, 11, 13}`):**
-For every prime `q ∈ {3, 5, 7, 11, 13}`, `W_q = T_q` and Caraiani Conjectures 2.1 and 2.2 hold.
+For every prime `q ∈ {3, 5, 7, 11, 13}`, `W_q = {x ∈ ℚ_{>0} | q ∤ x.num}` (`WqTargetSet q`) and
+Caraiani Conjectures 2.1 and 2.2 hold.
 Both the base certificates and all `240,339` prime witnesses in `(y(q), P^*(q))` are verified
 inside Lean 4's pure kernel; the ONLY external hypothesis is `WeilKloostermanBound`. -/
 theorem theorem4_pure_kernel_primes (hWeil : WeilKloostermanBound) :
@@ -428,7 +431,8 @@ theorem theorem10_only_zero_state_q13 (hWeil : WeilKloostermanBound) :
       ∀ x : GPrime 13 (by decide), Multiplicative.toAdd (f x) = 0 :=
   Wq_eq_target_implies_only_zero_state (by decide) ⟨6, rfl⟩ (theorem5_q13 hWeil).1
 
-/-- Zero-state corollary for any odd prime `q` with base & single-residue witness certificates. -/
+/-- Zero-state corollary for any odd prime `q` with base & single-residue witness certificates
+(assuming `WeilKloostermanBound`; needs NO `ElliottKishThm2`). -/
 theorem theorem10_only_zero_state_of_certs (hWeil : WeilKloostermanBound)
     {q y : ℕ} (hq : q.Prime) (hqodd : Odd q)
     (hbase : BaseCertHyp q y) (hwit : WitnessRangeHyp q y) :
@@ -438,7 +442,7 @@ theorem theorem10_only_zero_state_of_certs (hWeil : WeilKloostermanBound)
     (theorem2_y_reduction hWeil hq hqodd hbase.1 hbase.2 hwit).1
 
 /-- Zero-state corollary for any odd prime `q` with base & sharpened witness certificates
-(needs NO `ElliottKishThm2`). -/
+(assuming `WeilKloostermanBound`; needs NO `ElliottKishThm2`). -/
 theorem theorem10_only_zero_state_of_certs_sharp (hWeil : WeilKloostermanBound)
     {q y : ℕ} (hq : q.Prime) (hqodd : Odd q)
     (hbase : BaseCertHyp q y) (hwit : WitnessRangeHypSharp q y) :

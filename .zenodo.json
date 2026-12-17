@@ -6,7 +6,7 @@
     }
   ],
   "title": "Largeness and finite reduction for Caraiani's multiplicative semigroups",
-  "description": "Assuming Weil's bound, Caraiani's multiplicative semigroup W_q is large for every odd prime q. For B >= P^*(q) - 1, W_q[B] contains exactly the positive rationals whose reduced numerator is prime to q. By Fourier inversion modulo q and q^2, we prove that p and 1/p admit witnesses with smaller factors for every prime p >= P^*(q) = 32q^4 + O(q^{7/2}). Caraiani's Conjectures 2.1 and 2.2 reduce to membership of 1, r, 1/r in W_q for primes r < P^*(q) other than q. Under Weil's bound, pure-kernel Lean 4 proofs settle q = 3, 5, 7, 11, 13 with 240,339 witness primes. Lean base certificates and an exhaustive C witness search settle q = 17, 19, 23, 29, 31 under the same bound. Assuming also the theorem of Elliott and Kish, failure for q is equivalent to the existence of a nonzero completely additive state on the integers prime to q. Whether the conjectures hold for every odd prime q remains open. Companion page and archive: https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq",
+  "description": "Assuming Weil's bound, Caraiani's multiplicative semigroup W_q is large for every odd prime q: for B >= P^*(q) - 1, W_q[B] contains all positive rationals with reduced numerator prime to q. Combining a Weil-dependent twisted hyperbola estimate modulo p with character expansion modulo q (P-step) and composite-modulus Fourier expansion modulo q and q^2 (sharpened I-step), we show p and 1/p admit smaller-factor witnesses for every prime p >= P^*(q) = 32q^4 + O(q^{7/2}). Caraiani's Conjectures 2.1 and 2.2 reduce to membership of 1, r, 1/r in W_q for primes r < P^*(q), r != q. Under Weil's bound, pure-kernel Lean 4 proofs settle q = 3, 5, 7, 11, 13 (240,339 witness primes); for q = 17, 19, 23, 29, 31, Lean discharges the base certificates and reduces settlement under Weil's bound to five witness-range hypotheses whose C verification is reported in the companion archive. Assuming also Elliott-Kish Theorem 2, failure for q is equivalent to a nonzero completely additive state on positive integers prime to q. The general case remains open. Companion page and archive: https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -63,6 +63,21 @@
     },
     {
       "identifier": "https://doi.org/10.1007/s11139-021-00488-7",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-1-4613-8548-6",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/fmp.2016.6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4007/annals.2008.168.367",
       "relation": "references",
       "resource_type": "publication-article"
     }

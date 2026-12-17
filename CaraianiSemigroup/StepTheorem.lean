@@ -137,7 +137,8 @@ theorem sum_fejer_shift_real (L : ℕ) (τ : ℤ) :
 
 /-! ### Part (a): P-step main-minus-error bound and `theorem1_P_step` -/
 
-/-- Weighted P-step count lower bound `G_P ≥ (1 - 1/q)² Φ_P(q, p, L)` (`report.md` §3.1). -/
+/-- Weighted P-step count lower bound `G_P ≥ (1 - 1/q)² Φ_P(q, p, L)` (`report.md` §3.1;
+assuming `WeilKloostermanBound`). -/
 theorem G_P_ge_phiP (hWeil : WeilKloostermanBound)
     {q p L : ℕ} (hq : q.Prime) (hqodd : Odd q) (hp : p.Prime) (hp2 : p ≠ 2)
     (hL_le_p : L ≤ p) (hκ_lt_L2 : kappa q < (L : ℝ) ^ 2)
@@ -895,7 +896,8 @@ theorem theorem1_P_step (hWeil : WeilKloostermanBound)
 
 /-! ### Part (b): I-step main-minus-error bound and `theorem1_I_step` -/
 
-/-- Weighted I-step count lower bound `G_I ≥ (1 - 1/q) Φ_I(q, p, l)` (`report.md` §3.1). -/
+/-- Weighted I-step count lower bound `G_I ≥ (1 - 1/q) Φ_I(q, p, l)` (`report.md` §3.1;
+assuming `WeilKloostermanBound`). -/
 theorem G_I_ge_phiI (hWeil : WeilKloostermanBound)
     {q p l : ℕ} (hq : q.Prime) (hqodd : Odd q) (hp : p.Prime) (hp2 : p ≠ 2)
     (hqne : ((q : ℤ) : ZMod p) ≠ 0) (hl_le_p : l ≤ p)

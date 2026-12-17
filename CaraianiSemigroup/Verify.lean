@@ -11,12 +11,12 @@ public import CaraianiSemigroup
 # Axiom Verification Audit for `CaraianiSemigroup`
 
 Prints the Lean 4 kernel axioms used by every public `theorem` and `lemma` declaration
-across all modules of `CaraianiSemigroup` (100% coverage: 291 of 291 declarations). A clean
+across all modules of `CaraianiSemigroup` (100% coverage of public theorems and lemmas: 291 of 291). A clean
 audit must show ONLY Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
 
--- Defs.lean (34 public declarations)
+-- Defs.lean (34 public theorems and lemmas)
 #print axioms CaraianiSemigroup.subsemigroup_pow_mem
 #print axioms CaraianiSemigroup.two_mul_Tq
 #print axioms CaraianiSemigroup.gGen_eq_Tq_div
@@ -52,7 +52,7 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.prod_pow_mem_subsemigroup
 #print axioms CaraianiSemigroup.lemmaG_positive_relation_group
 
--- FejerKloosterman.lean (41 public declarations)
+-- FejerKloosterman.lean (41 public theorems and lemmas)
 #print axioms CaraianiSemigroup.eAdd_zero
 #print axioms CaraianiSemigroup.eAdd_add
 #print axioms CaraianiSemigroup.eAdd_sub
@@ -95,7 +95,7 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.hyperbolaErr_ff_le
 #print axioms CaraianiSemigroup.lemma1_fejer_all
 
--- CompositeKloosterman.lean (21 public declarations)
+-- CompositeKloosterman.lean (21 public theorems and lemmas)
 #print axioms CaraianiSemigroup.R_I_sharp_gt_real
 #print axioms CaraianiSemigroup.P_sharp_eq_3
 #print axioms CaraianiSemigroup.P_sharp_eq_5
@@ -118,7 +118,7 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.kloostermanSum_sq_l1_bound
 #print axioms CaraianiSemigroup.lemma_composite_kloosterman_l1
 
--- StepBounds.lean (23 public declarations)
+-- StepBounds.lean (23 public theorems and lemmas)
 #print axioms CaraianiSemigroup.P_bound_eq_P_three
 #print axioms CaraianiSemigroup.P_bound_eq_P_five
 #print axioms CaraianiSemigroup.P_bound_eq_P_seven
@@ -143,7 +143,7 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.psiI_at_p0_pos
 #print axioms CaraianiSemigroup.psiI_lower_pos
 
--- StepTheorem.lean (12 public declarations)
+-- StepTheorem.lean (12 public theorems and lemmas)
 #print axioms CaraianiSemigroup.betaChar_zero
 #print axioms CaraianiSemigroup.betaChar_ne_zero
 #print axioms CaraianiSemigroup.abs_betaChar_zero
@@ -157,7 +157,7 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.theorem1_I_step
 #print axioms CaraianiSemigroup.theorem1_step
 
--- StepTheoremSharp.lean (6 public declarations)
+-- StepTheoremSharp.lean (6 public theorems and lemmas)
 #print axioms CaraianiSemigroup.indicator_q_not_q2_fourier
 #print axioms CaraianiSemigroup.G_I_sharp_ge
 #print axioms CaraianiSemigroup.phiISharp_pos
@@ -165,7 +165,7 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.theorem1_step_sharp
 #print axioms CaraianiSemigroup.P_sharp_le_P_bound
 
--- ReductionAndLargeness.lean (11 public declarations)
+-- ReductionAndLargeness.lean (11 public theorems and lemmas)
 #print axioms CaraianiSemigroup.theorem2_finite_reduction
 #print axioms CaraianiSemigroup.theorem2_y_reduction
 #print axioms CaraianiSemigroup.Wq_le_WqAug
@@ -178,7 +178,7 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.theorem3_caraiani_large_Wq_sharp
 #print axioms CaraianiSemigroup.theorem3_caraiani_adjoin_q_sharp
 
--- Duality.lean (24 public declarations)
+-- Duality.lean (24 public theorems and lemmas)
 #print axioms CaraianiSemigroup.odd_prime_ge_three
 #print axioms CaraianiSemigroup.odd_pos
 #print axioms CaraianiSemigroup.mem_QPos_iff
@@ -204,155 +204,155 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.GammaPrime_eq_quotient_MMonoid
 #print axioms CaraianiSemigroup.theorem10_duality
 
--- BaseCerts.lean (5 public declarations)
+-- BaseCerts.lean (5 public theorems and lemmas)
 #print axioms CaraianiSemigroup.baseCert_sound
 #print axioms CaraianiSemigroup.baseCertChunks_sound
 #print axioms CaraianiSemigroup.baseCertSigned_sound
 #print axioms CaraianiSemigroup.checkWordBatch_sound
 #print axioms CaraianiSemigroup.baseCertSigned_of_words
 
--- BaseCertsQ3_7.lean (3 public declarations)
+-- BaseCertsQ3_7.lean (3 public theorems and lemmas)
 #print axioms CaraianiSemigroup.baseCert_q3
 #print axioms CaraianiSemigroup.baseCert_q5
 #print axioms CaraianiSemigroup.baseCert_q7
 
--- BaseCertsQ11_19.lean (4 public declarations)
+-- BaseCertsQ11_19.lean (4 public theorems and lemmas)
 #print axioms CaraianiSemigroup.baseCert_q11
 #print axioms CaraianiSemigroup.baseCert_q13
 #print axioms CaraianiSemigroup.baseCert_q17
 #print axioms CaraianiSemigroup.baseCert_q19
 
--- BaseCertsQ23.lean (1 public declarations)
+-- BaseCertsQ23.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.baseCert_q23
 
--- BaseCertsQ29.lean (1 public declarations)
+-- BaseCertsQ29.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.baseCert_q29
 
--- BaseCertsQ31.lean (1 public declarations)
+-- BaseCertsQ31.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.baseCert_q31
 
--- WitnessCerts.lean (5 public declarations)
+-- WitnessCerts.lean (5 public theorems and lemmas)
 #print axioms CaraianiSemigroup.not_prime_of_gcd_ne_one
 #print axioms CaraianiSemigroup.checkWitness_sound
 #print axioms CaraianiSemigroup.checkRange_sound
 #print axioms CaraianiSemigroup.checkTreeRange_sound
 #print axioms CaraianiSemigroup.checkTreeRangeFast_sound
 
--- WitnessQ11_0.lean (1 public declarations)
+-- WitnessQ11_0.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part0
 
--- WitnessQ11_1.lean (1 public declarations)
+-- WitnessQ11_1.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part1
 
--- WitnessQ11_10.lean (1 public declarations)
+-- WitnessQ11_10.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part10
 
--- WitnessQ11_11.lean (1 public declarations)
+-- WitnessQ11_11.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part11
 
--- WitnessQ11_2.lean (1 public declarations)
+-- WitnessQ11_2.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part2
 
--- WitnessQ11_3.lean (1 public declarations)
+-- WitnessQ11_3.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part3
 
--- WitnessQ11_4.lean (1 public declarations)
+-- WitnessQ11_4.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part4
 
--- WitnessQ11_5.lean (1 public declarations)
+-- WitnessQ11_5.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part5
 
--- WitnessQ11_6.lean (1 public declarations)
+-- WitnessQ11_6.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part6
 
--- WitnessQ11_7.lean (1 public declarations)
+-- WitnessQ11_7.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part7
 
--- WitnessQ11_8.lean (1 public declarations)
+-- WitnessQ11_8.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part8
 
--- WitnessQ11_9.lean (1 public declarations)
+-- WitnessQ11_9.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q11_part9
 
--- WitnessQ13_0.lean (1 public declarations)
+-- WitnessQ13_0.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part0
 
--- WitnessQ13_1.lean (1 public declarations)
+-- WitnessQ13_1.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part1
 
--- WitnessQ13_10.lean (1 public declarations)
+-- WitnessQ13_10.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part10
 
--- WitnessQ13_11.lean (1 public declarations)
+-- WitnessQ13_11.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part11
 
--- WitnessQ13_12.lean (1 public declarations)
+-- WitnessQ13_12.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part12
 
--- WitnessQ13_13.lean (1 public declarations)
+-- WitnessQ13_13.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part13
 
--- WitnessQ13_14.lean (1 public declarations)
+-- WitnessQ13_14.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part14
 
--- WitnessQ13_15.lean (1 public declarations)
+-- WitnessQ13_15.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part15
 
--- WitnessQ13_16.lean (1 public declarations)
+-- WitnessQ13_16.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part16
 
--- WitnessQ13_17.lean (1 public declarations)
+-- WitnessQ13_17.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part17
 
--- WitnessQ13_18.lean (1 public declarations)
+-- WitnessQ13_18.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part18
 
--- WitnessQ13_19.lean (1 public declarations)
+-- WitnessQ13_19.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part19
 
--- WitnessQ13_2.lean (1 public declarations)
+-- WitnessQ13_2.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part2
 
--- WitnessQ13_3.lean (1 public declarations)
+-- WitnessQ13_3.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part3
 
--- WitnessQ13_4.lean (1 public declarations)
+-- WitnessQ13_4.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part4
 
--- WitnessQ13_5.lean (1 public declarations)
+-- WitnessQ13_5.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part5
 
--- WitnessQ13_6.lean (1 public declarations)
+-- WitnessQ13_6.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part6
 
--- WitnessQ13_7.lean (1 public declarations)
+-- WitnessQ13_7.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part7
 
--- WitnessQ13_8.lean (1 public declarations)
+-- WitnessQ13_8.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part8
 
--- WitnessQ13_9.lean (1 public declarations)
+-- WitnessQ13_9.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q13_part9
 
--- WitnessQ3.lean (1 public declarations)
+-- WitnessQ3.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q3
 
--- WitnessQ5_0.lean (1 public declarations)
+-- WitnessQ5_0.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q5_part0
 
--- WitnessQ5_1.lean (1 public declarations)
+-- WitnessQ5_1.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q5_part1
 
--- WitnessQ7_0.lean (1 public declarations)
+-- WitnessQ7_0.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q7_part0
 
--- WitnessQ7_1.lean (1 public declarations)
+-- WitnessQ7_1.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q7_part1
 
--- WitnessQ7_2.lean (1 public declarations)
+-- WitnessQ7_2.lean (1 public theorems and lemmas)
 #print axioms CaraianiSemigroup.witnessCert_q7_part2
 
--- ConcreteCases.lean (32 public declarations)
+-- ConcreteCases.lean (32 public theorems and lemmas)
 #print axioms CaraianiSemigroup.P_bound_eq_11
 #print axioms CaraianiSemigroup.P_bound_eq_13
 #print axioms CaraianiSemigroup.P_bound_eq_17
@@ -386,7 +386,7 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.theorem10_only_zero_state_of_certs
 #print axioms CaraianiSemigroup.theorem10_only_zero_state_of_certs_sharp
 
--- ChallengeBridge.lean (29 public declarations)
+-- ChallengeBridge.lean (29 public theorems and lemmas)
 #print axioms CaraianiSemigroupChallenge.lemma0_numerator_coprime
 #print axioms CaraianiSemigroupChallenge.lemmaB_steps_full
 #print axioms CaraianiSemigroupChallenge.lemma1_fejer_all
