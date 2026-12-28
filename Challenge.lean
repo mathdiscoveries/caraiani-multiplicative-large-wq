@@ -24,7 +24,7 @@ public import Mathlib.NumberTheory.DirichletCharacter.Basic
 /-!
 # Caraiani's Weak `qx + 1` Multiplicative Semigroup (`caraiani-multiplicative-large-wq`)
 
-Self-contained Palomar challenge specification for all 29 compared theorems,
+Self-contained Palomar challenge specification for all 39 compared theorems,
 core lemmas, and pure-kernel certificates of `CaraianiSemigroup`.
 All definitions use library imports only (zero `by` blocks inside definitions or theorem types).
 Generated and checked by AI systems.
@@ -149,24 +149,35 @@ def WitnessRangeHypSharp (q y : ℕ) : Prop :=
   ∀ p : ℕ, y < p → p < P_sharp q → p.Prime → p ≠ q → HasPWitness q p ∧ HasIWitness q p
 
 /-- Explicit sharpened witness-range hypothesis for `q = 17` covering all 336,888 primes in
-`(89, 4,822,416)` (checked by external 128-bit C search `certificates/check_witnesses_full.c`). -/
+`(89, 4,822,416)`. The repository's 128-bit C program `paper/certificates/check_witnesses_full.c`
+verified this range outside Lean. Lean does not check the computation. -/
 def WitnessRangeHypSharp_q17 : Prop := WitnessRangeHypSharp 17 89
 
 /-- Explicit sharpened witness-range hypothesis for `q = 19` covering all 497,058 primes in
-`(79, 7,322,436)` (checked by external 128-bit C search `certificates/check_witnesses_full.c`). -/
+`(79, 7,322,436)`. The repository's 128-bit C program `paper/certificates/check_witnesses_full.c`
+verified this range outside Lean. Lean does not check the computation. -/
 def WitnessRangeHypSharp_q19 : Prop := WitnessRangeHypSharp 19 79
 
 /-- Explicit sharpened witness-range hypothesis for `q = 23` covering all 972,065 primes in
-`(229, 15,023,376)` (checked by external 128-bit C search `certificates/check_witnesses_full.c`). -/
+`(229, 15,023,376)`. The repository's 128-bit C program `paper/certificates/check_witnesses_full.c`
+verified this range outside Lean. Lean does not check the computation. -/
 def WitnessRangeHypSharp_q23 : Prop := WitnessRangeHypSharp 23 229
 
 /-- Explicit sharpened witness-range hypothesis for `q = 29` covering all 2,209,699 primes in
-`(503, 36,096,064)` (checked by external 128-bit C search `certificates/check_witnesses_full.c`). -/
+`(503, 36,096,064)`. The repository's 128-bit C program `paper/certificates/check_witnesses_full.c`
+verified this range outside Lean. Lean does not check the computation. -/
 def WitnessRangeHypSharp_q29 : Prop := WitnessRangeHypSharp 29 503
 
 /-- Explicit sharpened witness-range hypothesis for `q = 31` covering all 2,802,366 primes in
-`(599, 46,485,124)` (checked by external 128-bit C search `certificates/check_witnesses_full.c`). -/
+`(599, 46,485,124)`. The repository's 128-bit C program `paper/certificates/check_witnesses_full.c`
+verified this range outside Lean. Lean does not check the computation. -/
 def WitnessRangeHypSharp_q31 : Prop := WitnessRangeHypSharp 31 599
+
+/-- `ExactExceptionsBelow q Y E`: for every prime `p < Y` with `p ≠ 2` and `p ≠ q`, `p` lacks a
+P-witness or an I-witness with respect to `q` exactly when `p ∈ E`. -/
+def ExactExceptionsBelow (q Y : ℕ) (E : Finset ℕ) : Prop :=
+  ∀ p : ℕ, p < Y → p.Prime → p ≠ 2 → p ≠ q →
+    ((¬ HasPWitness q p ∨ ¬ HasIWitness q p) ↔ p ∈ E)
 
 /-! ### Compared Lemmas -/
 
@@ -407,15 +418,99 @@ theorem witnessRange_q11_sharp : WitnessRangeHypSharp 11 43 := by
 theorem witnessRange_q13_sharp : WitnessRangeHypSharp 13 71 := by
   sorry
 
+/-! ### Compared Exception Lists (Table 1) -/
+
+/-- Proposition 16(b) for `q = 3` (Table 1): the primes `p < P^*(3) = 37,249` with `p ≠ 2` and
+`p ≠ 3` that lack a P-witness or an I-witness are exactly 5, 7, 11, 13, 23 and 31. -/
+theorem table1_q3 :
+    ExactExceptionsBelow 3 (P_sharp 3)
+      {5, 7, 11, 13, 23, 31} := by
+  sorry
+
+/-- Proposition 16(b) for `q = 5` (Table 1): the primes `p < P^*(5) = 103,041` with `p ≠ 2` and
+`p ≠ 5` that lack a P-witness or an I-witness are exactly 3, 7, 11, 13, 23 and 29. -/
+theorem table1_q5 :
+    ExactExceptionsBelow 5 (P_sharp 5)
+      {3, 7, 11, 13, 23, 29} := by
+  sorry
+
+/-- Proposition 16(b) for `q = 7` (Table 1): the primes `p < P^*(7) = 201,601` with `p ≠ 2` and
+`p ≠ 7` that lack a P-witness or an I-witness are exactly 3, 5, 11, 13, 17, 19, 31, 43, 59 and 61.
+-/
+theorem table1_q7 :
+    ExactExceptionsBelow 7 (P_sharp 7)
+      {3, 5, 11, 13, 17, 19, 31, 43, 59, 61} := by
+  sorry
+
+/-- Proposition 16(b) for `q = 11` (Table 1): the primes `p < P^*(11) = 954,529` with `p ≠ 2` and
+`p ≠ 11` that lack a P-witness or an I-witness are exactly 3, 5, 7, 17, 19, 41 and 43. -/
+theorem table1_q11 :
+    ExactExceptionsBelow 11 (P_sharp 11)
+      {3, 5, 7, 17, 19, 41, 43} := by
+  sorry
+
+/-- Proposition 16(b) for `q = 13` (Table 1): the primes `p < P^*(13) = 1,774,224` with `p ≠ 2` and
+`p ≠ 13` that lack a P-witness or an I-witness are exactly 3, 5, 7, 17, 19, 31, 37 and 71. -/
+theorem table1_q13 :
+    ExactExceptionsBelow 13 (P_sharp 13)
+      {3, 5, 7, 17, 19, 31, 37, 71} := by
+  sorry
+
+/-- Table 1 for `q = 17`, below the witness range: the primes `p ≤ 89` with `p ≠ 2` and `p ≠ 17`
+that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 19, 31, 41, 43, 61, 73 and 89.
+That no prime `p` with `89 < p < P^*(17)` lacks one is the hypothesis `WitnessRangeHypSharp_q17`,
+not this theorem. -/
+theorem table1_q17 :
+    ExactExceptionsBelow 17 90
+      {3, 5, 7, 11, 13, 19, 31, 41, 43, 61, 73, 89} := by
+  sorry
+
+/-- Table 1 for `q = 19`, below the witness range: the primes `p ≤ 79` with `p ≠ 2` and `p ≠ 19`
+that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 23, 31, 43, 47, 71 and 79.
+That no prime `p` with `79 < p < P^*(19)` lacks one is the hypothesis `WitnessRangeHypSharp_q19`,
+not this theorem. -/
+theorem table1_q19 :
+    ExactExceptionsBelow 19 80
+      {3, 5, 7, 11, 13, 17, 23, 31, 43, 47, 71, 79} := by
+  sorry
+
+/-- Table 1 for `q = 23`, below the witness range: the primes `p ≤ 229` with `p ≠ 2` and `p ≠ 23`
+that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 19, 29, 37, 41, 43, 47, 53,
+59, 67, 83, 109, 151 and 229. That no prime `p` with `229 < p < P^*(23)` lacks one is the hypothesis
+`WitnessRangeHypSharp_q23`, not this theorem. -/
+theorem table1_q23 :
+    ExactExceptionsBelow 23 230
+      {3, 5, 7, 11, 13, 17, 19, 29, 37, 41, 43, 47, 53, 59, 67, 83, 109, 151, 229} := by
+  sorry
+
+/-- Table 1 for `q = 29`, below the witness range: the primes `p ≤ 503` with `p ≠ 2` and `p ≠ 29`
+that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 19, 23, 31, 37, 43, 53, 59,
+71, 73, 79, 83, 101, 113, 149, 163, 167, 191, 193, 197 and 503. That no prime `p` with
+`503 < p < P^*(29)` lacks one is the hypothesis `WitnessRangeHypSharp_q29`, not this theorem. -/
+theorem table1_q29 :
+    ExactExceptionsBelow 29 504
+      {3, 5, 7, 11, 13, 17, 19, 23, 31, 37, 43, 53, 59, 71, 73, 79, 83, 101, 113, 149, 163, 167,
+        191, 193, 197, 503} := by
+  sorry
+
+/-- Table 1 for `q = 31`, below the witness range: the primes `p ≤ 599` with `p ≠ 2` and `p ≠ 31`
+that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 43, 53,
+67, 71, 73, 103, 127, 131 and 599. That no prime `p` with `599 < p < P^*(31)` lacks one is the
+hypothesis `WitnessRangeHypSharp_q31`, not this theorem. -/
+theorem table1_q31 :
+    ExactExceptionsBelow 31 600
+      {3, 5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 43, 53, 67, 71, 73, 103, 127, 131, 599} := by
+  sorry
+
 /-! ### Duality and Group-Generation Definitions & Theorems (Proposition 14 and Theorem 6) -/
 
-/-- The set `G'_q` of positive rationals whose reduced numerator and denominator are both
-coprime to `q`. -/
+/-- The set `G'_q` of positive rationals with neither reduced numerator nor reduced denominator
+divisible by `q`. -/
 def GPrimeSet (q : ℕ) : Set ℚ :=
   {x : ℚ | 0 < x ∧ ¬ (q : ℤ) ∣ x.num ∧ ¬ q ∣ x.den}
 
 /-- A state on `G'_q` represented as a function `f : ℚ → ℝ` that is additive on `G'_q`
-with `f(2) ≤ 0` and `f(2m) ≤ f(qm + 1)` for every positive odd `m` prime to `q`. -/
+with `f(2) ≤ 0` and `f(2m) ≤ f(qm + 1)` for every positive odd `m` with `q ∤ m`. -/
 def IsStateFn (q : ℕ) (f : ℚ → ℝ) : Prop :=
   (∀ x ∈ GPrimeSet q, ∀ y ∈ GPrimeSet q, f (x * y) = f x + f y) ∧
   f 2 ≤ 0 ∧

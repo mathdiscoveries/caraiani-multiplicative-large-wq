@@ -1,15 +1,675 @@
 {
   "schema_version": 2,
-  "target": "CaraianiSemigroup",
-  "sources_sha256": "a024b84ddc92bc273fcf90f9d580508d657da7949ce42a835b24061a2fb968d6",
-  "scope": "29 compared Lean theorems in Challenge.lean (namespace CaraianiSemigroupChallenge), discharged by Solution.lean and the CaraianiSemigroup library (291 public theorems and lemmas explicitly listed in CaraianiSemigroup/Verify.lean across 55 library submodules, 60 .lean files; Challenge.lean intentionally holds 29 sorry placeholders): Lemmas 8, 9, 11, 12, 13, 15, Theorems 1-4 and 6, the Theorem 5 kernel reduction, ten base certificates (q = 3..31), five witness-range certificates (q = 3..13) and Proposition 14. Seven explicit cited parameterless Prop hypotheses: WeilKloostermanBound and ElliottKishThm2 (external literature not in Mathlib) and WitnessRangeHypSharp_q17, _q19, _q23, _q29, _q31 (external compute scale). Lemma 10 (CaraianiSemigroup.lemmaC_induction) is proved unconditionally in Defs.lean and audited in Verify.lean, and is omitted from Challenge.lean solely because its standalone universal step hypothesis lacks WeilKloostermanBound. E1 (the q in {17, 19, 23, 29, 31} witness ranges and the companion prop_certs exception lists) is outside Lean as external_compute_scale. Conjecture 7 (Conjectures 2.1-2.2 for every odd prime q) is open and not claimed.",
+  "discipline": "pure-math",
+  "sources_sha256": "c8f1b3eb411d8310071aeb62f05c46236cb1a4cfe6c7acb14d635fc9269147a3",
+  "scope": {
+    "axiom_reports": 314,
+    "specification_definitions": 35,
+    "compared_theorems": 39,
+    "supporting": 275,
+    "note": "CaraianiSemigroup/Verify.lean runs #print axioms on 314 declarations: the 39 compared theorems and 275 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. Verify.lean gives the list. Supporting counts the queries outside the comparison set. The specification count follows the kernel comparator, including generated auxiliaries. Words of this record were corrected after the audit with AI systems of OpenAI. Each new passage was read in a fresh session that had not written it, the last by OpenAI."
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim_id": "C01",
+      "is_main": false,
+      "informal_statement": "Lemma 8 (Numerator coprimality): unconditionally, for every prime `q : ℕ` and every `x : ℚ` with `x ∈ Wq q`, `0 < x` and `¬ (q : ℤ) ∣ x.num`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.lemma0_numerator_coprime",
+      "lean_statement_sha256": "87ef4c8a2be2bd6596915185ed64f82c370f8895161069d94fd86c3b38c6714b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The result quantifies over every prime q, including 2, and every member of the nonempty product closure. It gives both positivity and exclusion of q from the reduced numerator, with no denominator restriction.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.lemma0_numerator_coprime_nonvacuous"
+    },
+    {
+      "id": "C02",
+      "claim_id": "C02",
+      "is_main": false,
+      "informal_statement": "Lemma 9 (P-step and I-step algebraic identities and closure implications): unconditionally, for every odd prime `q : ℕ` and every prime `p : ℕ` with `p ≠ q`, (P) for all `s1, s2 : ℕ` with `1 ≤ s1`, `1 ≤ s2`, `Odd s1`, `Odd s2`, and `(2 * p) ∣ (q * s1 * s2 + 1)`, setting `k := (q * s1 * s2 + 1) / (2 * p)` gives `(p : ℚ) = gGen q (s1 * s2) * s1 * s2 * k⁻¹`, `0 < k`, `¬ q ∣ k`, and `(s1 ∈ Aset q → s2 ∈ Aset q → k ∈ Bset q → p ∈ Aset q)`; and (I) for all `D, m : ℕ` with `1 ≤ D`, `1 ≤ m`, and `(p * q) ∣ (2 * D * m - 1)`, setting `k := (2 * D * m - 1) / (p * q)` gives `Odd (k * p)`, `(p : ℚ)⁻¹ = gGen q (k * p) * k * D⁻¹ * m⁻¹`, `0 < k`, `¬ q ∣ D`, `¬ q ∣ m`, `(D < p → m < p → k < p)`, and `(k ∈ Aset q → D ∈ Bset q → m ∈ Bset q → p ∈ Bset q)`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.lemmaB_steps_full",
+      "lean_statement_sha256": "bff90437475872969e51124f293d158c3e546d7fcb3c304664e9a45679f2b60a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Both branches give the rational identity, positive quotient and stated closure implication for every prime p distinct from the odd prime q. The P branch excludes q from k. The I branch gives odd kp and excludes q from D and m. Only its bound k < p needs D,m < p.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.lemmaB_steps_full_nonvacuous"
+    },
+    {
+      "id": "C03",
+      "claim_id": "C03",
+      "is_main": false,
+      "informal_statement": "Lemma 11 (Fejér weights, Fourier expansion, Parseval identity, and congruence-class bounds): unconditionally, for every `L : ℕ`, (i) for all `t : ℤ`, `fejerWeight L t = |{(a, b) ∈ [0, L - 1]² : (a : ℤ) - (b : ℤ) = t}|` and `∑_{t ∈ [-L, L]} fejerWeight L t = L²`; (ii) for all `θ : ℝ`, `∑_{t ∈ [-L, L]} (fejerWeight L t : ℂ) * eAdd (t * θ) = (‖fejerDirichlet L θ‖² : ℂ)`; (iii) for all `p : ℕ` with `0 < p` and `L ≤ p` and all `α : ℝ`, `∑_{h ∈ [0, p - 1]} ‖fejerDirichlet L (α + h / p)‖² = p * L`; and (iv) for every `q : ℕ` with `2 ≤ q`, every `r : ZMod q` satisfies `∑_{t ∈ [-L, L], (t : ZMod q) = r} (fejerWeight L t : ℝ) ≤ L² / q + q / 4`, and every `c : ℤ` with `IsUnit (c : ZMod q)` satisfies `∑_{j ∈ [1, q - 1]} ‖fejerDirichlet L ((c * j : ℤ) / q)‖² ≤ q² / 4`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.lemma1_fejer_all",
+      "lean_statement_sha256": "ba1521b73dc0edbb3b45229e077d70e8f7cc9046838fa2566dbb6ba1703dc188",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Finset.range L implements 0 ≤ a,b < L even at L = 0. The signed difference count, total mass, Fourier identity, Parseval for every positive p ≥ L and both residue estimates for all q ≥ 2 agree, including the unit test on c."
+    },
+    {
+      "id": "C04",
+      "claim_id": "C04",
+      "is_main": false,
+      "informal_statement": "Lemma 12 (Twisted hyperbola count): assuming `WeilKloostermanBound`, for all `p, L₁, L₂ : ℕ` with `p.Prime`, `p ≠ 2`, `L₁ ≤ p`, `L₂ ≤ p`, every nonzero `c : ZMod p`, all `a₁, a₂, b₁, b₂, τ₁, τ₂ : ℤ` with `(a₁ : ZMod p) ≠ 0` and `(a₂ : ZMod p) ≠ 0`, and all `α₁, α₂ : ℝ`, putting `Sᵢ := Icc (τᵢ - Lᵢ) (τᵢ + Lᵢ)`, `wᵢ(t) := (fejerWeight Lᵢ (t - τᵢ) : ℂ) * eAdd (αᵢ * t)`, `zᵢ := ∑_{t ∈ Sᵢ} wᵢ(t)`, and `N := ∑_{t₁ ∈ S₁} ∑_{t₂ ∈ S₂} (if ((a₁ * t₁ + b₁ : ℤ) : ZMod p) * ((a₂ * t₂ + b₂ : ℤ) : ZMod p) = c then w₁(t₁) * w₂(t₂) else 0)`, we have `‖N - ((p - 1 : ℕ) : ℂ) * z₁ * z₂ / (p : ℂ)²‖ ≤ hyperbolaErr p L₁ L₂ ‖z₁‖ ‖z₂‖`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
+      "lean_statement_sha256": "286f9a259913caf551ddc5f8f7412f572011e97e4148444e64de524b449dd162",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Lean proves this claim only under WeilKloostermanBound (Weil’s bound for Kloosterman sums). The two independently shifted integer windows have zero weights at their endpoints. The affine congruence, real twists, slope and product exclusions, complex main term and all three real error terms agree for lengths from zero through p.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.lemma2_twisted_hyperbola_nonvacuous"
+    },
+    {
+      "id": "C05",
+      "claim_id": "C05",
+      "is_main": false,
+      "informal_statement": "Lemma 13 (Elementary composite-modulus Kloosterman identities and `L¹` bounds modulo `q` and `q²`): unconditionally (zero external hypotheses), for every odd prime `q : ℕ` (`[NeZero q] [NeZero (q²)]`), (i) for all `a : ZMod q`, `∑_{b ∈ (ZMod q) \\ {0}} ‖kloostermanSum q a b‖ ≤ (q - 1) * √q`; (ii) for all `a', b' : ZMod q`, `kloostermanSum (q²) (q * a'.val) (q * b'.val) = q * kloostermanSum q a' b'`; (iii) for all `a, b : ZMod (q²)`, if `a ≡ 0 (mod q)` and `b ≢ 0 (mod q)`, or if `a ≢ 0 (mod q)` and `b ≡ 0 (mod q)` under `ZMod.castHom` to `ZMod q`, then `kloostermanSum (q²) a b = 0`; and (iv) for all `a : ZMod (q²)` with `a ≢ 0 (mod q)`, `∑_{b : ZMod (q²), b ≢ 0 (mod q)} ‖kloostermanSum (q²) a b‖ ≤ q² * (q - 1) / √2`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+      "lean_statement_sha256": "e709072564d4e3157de0eb018112e0680457eebecab37af8af10c52203716984",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The prime estimate includes a = 0. The q² identity lifts the two representatives after scaling by q. Separate implications cover both mixed reductions, and the final sum restricts both frequencies to units with the stated √2 saving. Primality supplies both NeZero conditions.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.lemma_composite_kloosterman_l1_nonvacuous"
+    },
+    {
+      "id": "C06",
+      "claim_id": "C06",
+      "is_main": false,
+      "informal_statement": "Lemma 15 (Abstract order-unit state extension lemma): unconditionally, for every torsion-free commutative group `G` (`∀ g : G, ∀ n > 0, g ^ n = 1 → g = 1`), submonoid `M : Submonoid G`, and element `u ∈ M` such that `∀ x : G, ∃ N : ℕ, u ^ N * x ∈ M ∧ u ^ N * x⁻¹ ∈ M` and `∀ j > 0, u⁻¹ ^ j ∉ M`, there exists a group homomorphism `f : G →* Multiplicative ℝ` with `0 ≤ Multiplicative.toAdd (f m)` for all `m ∈ M` and `Multiplicative.toAdd (f u) = 1` (strictly generalizing the companion paper's Lemma 15 specialization to `G = G'_q`).",
+      "lean_theorem": "CaraianiSemigroupChallenge.lemmaS_order_unit_state",
+      "lean_statement_sha256": "7f35776b44224e5057627b3b7de4af84694aabb9c99c7e996ab0314d78ece63f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "An arbitrary torsion-free commutative group, submonoid and order unit have exactly the stated common exponent and inverse power conditions. Multiplicative.toAdd gives a real homomorphism nonnegative on the submonoid and normalized to one. The application to the rational subgroup is a specialization.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.lemmaS_order_unit_state_nonvacuous"
+    },
+    {
+      "id": "C07",
+      "claim_id": "C07",
+      "is_main": true,
+      "informal_statement": "Theorem 1 (Sharpened Step Theorem): assuming `WeilKloostermanBound`, for every odd prime `q` and every prime `p ≥ P_sharp q`, `p` admits both a P-witness and an I-witness (`HasPWitness q p ∧ HasIWitness q p`).",
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem1_step_sharp",
+      "lean_statement_sha256": "dbcab8dbe910d690960069511218396862f608ee02ef77ce9716ecf7ade48550",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Lean proves this claim only under WeilKloostermanBound (Weil’s bound for Kloosterman sums). The inclusive lower bound is the maximum of the two specified squares with separate integer square roots in the second radius. Every prime in this range gets both existential witnesses with the stated strict bounds, divisibilities and q exclusions.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem1_step_sharp_nonvacuous"
+    },
+    {
+      "id": "C08",
+      "claim_id": "C08",
+      "is_main": true,
+      "informal_statement": "Theorem 2 (Sharpened Finite Reduction): assuming `WeilKloostermanBound`, for every odd prime `q`, `(WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q) ↔ (Wq q : Set ℚ) = WqTargetSet q`, and `(Wq q : Set ℚ) = WqTargetSet q ↔ (1 : ℚ) ∈ Wq q ∧ ∀ r < P_sharp q, r.Prime → r ≠ q → r ∈ Aset q ∧ r ∈ Bset q`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem2_finite_reduction_sharp",
+      "lean_statement_sha256": "662e7e676ef84f38ffc5dcc6520eb77159045a394da30712a05c3fce9d014930",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Lean proves this claim only under WeilKloostermanBound (Weil’s bound for Kloosterman sums). Two equivalences link the conjecture pair to equality of carriers and that equality to the finite test. Membership of 1 is explicit. The test includes 2, excludes q, and checks both directions of prime membership strictly below P_sharp.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem2_finite_reduction_sharp_nonvacuous"
+    },
+    {
+      "id": "C09",
+      "claim_id": "C09",
+      "is_main": true,
+      "informal_statement": "Theorem 3 (Caraiani's largeness conjecture at sharpened threshold): assuming `WeilKloostermanBound`, for every odd prime `q` and every `B : ℕ` with `P_sharp q - 1 ≤ B`, `(WqAug q B : Set ℚ) = WqTargetSet q`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem3_caraiani_large_Wq_sharp",
+      "lean_statement_sha256": "f48f2ddc7f95a0aae0e83168860029289e2e5ca27576d4ed360dd9380d483baa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Lean proves this claim only under WeilKloostermanBound (Weil’s bound for Kloosterman sums). The extension includes 1/q and both r and its inverse for each prime r ≤ B other than q. The bound admits equality at P_sharp q − 1. The result gives equality with the positive rationals whose reduced numerator avoids q.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem3_caraiani_large_Wq_sharp_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "is_main": true,
+      "informal_statement": "Theorem 3 companion (adjoining `q`): assuming `WeilKloostermanBound`, for every odd prime `q` and every `B : ℕ` with `P_sharp q - 1 ≤ B`, `(WqAugFull q B : Set ℚ) = {x : ℚ | 0 < x}` (adjoining `-1` yields all of `ℚˣ`).",
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem3_caraiani_adjoin_q_sharp",
+      "lean_statement_sha256": "cee8c27d00ced9c5d25e29060290649e3222936427a136fff5390cbda2dff9b3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Lean proves this claim only under WeilKloostermanBound (Weil’s bound for Kloosterman sums). At the same inclusive cutoff WqAugFull also adjoins q. Lean establishes equality with the strictly positive rationals. The ledger explicitly excludes the aside about adjoining −1 from its Lean claims.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem3_caraiani_adjoin_q_sharp_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "is_main": true,
+      "informal_statement": "Theorem 4 (Pure-kernel settlement for `q ∈ {3, 5, 7, 11, 13}`): assuming `WeilKloostermanBound`, for every `q ∈ ({3, 5, 7, 11, 13} : Finset ℕ)`, `(Wq q : Set ℚ) = WqTargetSet q ∧ WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q`, with all five base certificates and all 240,339 sharpened witness primes discharged inside Lean 4's pure kernel.",
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem4_pure_kernel_primes",
+      "lean_statement_sha256": "e7b724247cd56c3beb14efe19ac73f7136e5d2dffc7ecefbbff40ec83e611708",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Lean proves this claim only under WeilKloostermanBound (Weil’s bound for Kloosterman sums). For precisely 3, 5, 7, 11 and 13 the bundle gives carrier equality and both conjectures. The base and open interval inputs are proved internally. The 240,339 prime cases count the certified domains, as confirmed by a separate sieve.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem4_pure_kernel_primes_nonvacuous"
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "is_main": true,
+      "informal_statement": "Theorem 5 (Kernel base-certificate discharge for `q ∈ {17, 19, 23, 29, 31}`): assuming `WeilKloostermanBound` together with the five explicit sharpened witness-range hypotheses `WitnessRangeHypSharp_q17`, `WitnessRangeHypSharp_q19`, `WitnessRangeHypSharp_q23`, `WitnessRangeHypSharp_q29`, and `WitnessRangeHypSharp_q31`, for every `q ∈ ({17, 19, 23, 29, 31} : Finset ℕ)`, `(Wq q : Set ℚ) = WqTargetSet q ∧ WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q` (discharging all five base certificates `baseCert_q17..q31` and the induction reduction inside Lean 4's pure kernel).",
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem5_further_primes_of_witnesses",
+      "lean_statement_sha256": "20c495091be377a8814aecd13d1dc365af9364d1e2d70d1eaa0d1e9710dbdcc4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Lean proves this claim only under WeilKloostermanBound (Weil’s bound for Kloosterman sums), WitnessRangeHypSharp_q17, WitnessRangeHypSharp_q19, WitnessRangeHypSharp_q23, WitnessRangeHypSharp_q29 and WitnessRangeHypSharp_q31. The five base certificates are proved internally. The bundle applies the reduction to give carrier equality and both conjectures for 17, 19, 23, 29 and 31. It assumes all five open intervals together. Their reported external computation is E1.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem5_further_primes_of_witnesses_nonvacuous"
+    },
+    {
+      "id": "C13",
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "Pure-kernel base certificate for `q = 3`: unconditionally, `(1 : ℚ) ∈ Wq 3 ∧ ∀ r ≤ 31, r.Prime → r ≠ 3 → r ∈ Aset 3 ∧ r ∈ Bset 3`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q3",
+      "lean_statement_sha256": "d5eb94f886a0e1b2adb0dc2b3f677a3872ebb8a44cd8b1f32331f6e4efd38774",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For q = 3, baseCertChunks_sound checks the positive relation and prime words. This supplies 1 and both r and its reciprocal for every prime through 31 except 3, including 2 and the endpoint, with no external premise."
+    },
+    {
+      "id": "C14",
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "Pure-kernel base certificate for `q = 5`: unconditionally, `(1 : ℚ) ∈ Wq 5 ∧ ∀ r ≤ 29, r.Prime → r ≠ 5 → r ∈ Aset 5 ∧ r ∈ Bset 5`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q5",
+      "lean_statement_sha256": "f2928a43f6e801028371319301a269054cad6b443998551da0cb263afd445eea",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For q = 5, baseCertChunks_sound checks the positive relation and prime words. This supplies 1 and both r and its reciprocal for every prime through 29 except 5, including 2 and the endpoint, with no external premise."
+    },
+    {
+      "id": "C15",
+      "claim_id": "C15",
+      "is_main": false,
+      "informal_statement": "Pure-kernel base certificate for `q = 7`: unconditionally, `(1 : ℚ) ∈ Wq 7 ∧ ∀ r ≤ 61, r.Prime → r ≠ 7 → r ∈ Aset 7 ∧ r ∈ Bset 7`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q7",
+      "lean_statement_sha256": "294469719236f0de5014d1f0f44ca894e5db7dfa3ce3597f7c3cc3a6269a41de",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For q = 7, baseCertChunks_sound checks the positive relation and prime words. This supplies 1 and both r and its reciprocal for every prime through 61 except 7, including 2 and the endpoint, with no external premise."
+    },
+    {
+      "id": "C16",
+      "claim_id": "C16",
+      "is_main": false,
+      "informal_statement": "Pure-kernel base certificate for `q = 11`: unconditionally, `(1 : ℚ) ∈ Wq 11 ∧ ∀ r ≤ 43, r.Prime → r ≠ 11 → r ∈ Aset 11 ∧ r ∈ Bset 11`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q11",
+      "lean_statement_sha256": "cf0f80c00a13f62d291c63e8c3ddd5023f9d89f3f8df80d72903840f231d4522",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For q = 11, baseCertChunks_sound checks the positive relation and prime words. This supplies 1 and both r and its reciprocal for every prime through 43 except 11, including 2 and the endpoint, with no external premise."
+    },
+    {
+      "id": "C17",
+      "claim_id": "C17",
+      "is_main": false,
+      "informal_statement": "Pure-kernel base certificate for `q = 13`: unconditionally, `(1 : ℚ) ∈ Wq 13 ∧ ∀ r ≤ 71, r.Prime → r ≠ 13 → r ∈ Aset 13 ∧ r ∈ Bset 13`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q13",
+      "lean_statement_sha256": "70f2ee0fb7a66664197536213dd9714fc0ac44414201be90cc069f942fa07cee",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For q = 13, baseCertChunks_sound checks the positive relation and prime words. This supplies 1 and both r and its reciprocal for every prime through 71 except 13, including 2 and the endpoint, with no external premise."
+    },
+    {
+      "id": "C18",
+      "claim_id": "C18",
+      "is_main": false,
+      "informal_statement": "Pure-kernel base certificate for `q = 17`: unconditionally, `(1 : ℚ) ∈ Wq 17 ∧ ∀ r ≤ 89, r.Prime → r ≠ 17 → r ∈ Aset 17 ∧ r ∈ Bset 17`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q17",
+      "lean_statement_sha256": "72b27a43ad2642402d7814fdf5ac3243c058d51863cc15a9a1bf1767dec920d6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For q = 17, baseCertChunks_sound checks the positive relation and prime words. This supplies 1 and both r and its reciprocal for every prime through 89 except 17, including 2 and the endpoint, with no external premise."
+    },
+    {
+      "id": "C19",
+      "claim_id": "C19",
+      "is_main": false,
+      "informal_statement": "Pure-kernel base certificate for `q = 19`: unconditionally, `(1 : ℚ) ∈ Wq 19 ∧ ∀ r ≤ 79, r.Prime → r ≠ 19 → r ∈ Aset 19 ∧ r ∈ Bset 19`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q19",
+      "lean_statement_sha256": "b1b4dee683e84caaa91d5d37e512c93be1eecbb613a25189a5b2c2626328d88b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For q = 19, baseCertChunks_sound checks the positive relation and prime words. This supplies 1 and both r and its reciprocal for every prime through 79 except 19, including 2 and the endpoint, with no external premise."
+    },
+    {
+      "id": "C20",
+      "claim_id": "C20",
+      "is_main": false,
+      "informal_statement": "Pure-kernel base certificate for `q = 23`: unconditionally, `(1 : ℚ) ∈ Wq 23 ∧ ∀ r ≤ 229, r.Prime → r ≠ 23 → r ∈ Aset 23 ∧ r ∈ Bset 23`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q23",
+      "lean_statement_sha256": "76161e342fed34aff6a554c8f4ae4f9d802320fe4dcbdf483d9ee48f77ddc5ed",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For q = 23, baseCertSigned_of_words combines the positive relation with the signed prime words. This supplies 1 and both r and its reciprocal for every prime through 229 except 23, including 2 and the endpoint, with no external premise."
+    },
+    {
+      "id": "C21",
+      "claim_id": "C21",
+      "is_main": false,
+      "informal_statement": "Pure-kernel base certificate for `q = 29`: unconditionally, `(1 : ℚ) ∈ Wq 29 ∧ ∀ r ≤ 503, r.Prime → r ≠ 29 → r ∈ Aset 29 ∧ r ∈ Bset 29`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q29",
+      "lean_statement_sha256": "8fddd7b1f7baab874d53ae7a51d9d536766bfcc0fc4c56b1b3ee5bc0c4449969",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For q = 29, baseCertSigned_of_words combines the positive relation with the signed prime words. This supplies 1 and both r and its reciprocal for every prime through 503 except 29, including 2 and the endpoint, with no external premise."
+    },
+    {
+      "id": "C22",
+      "claim_id": "C22",
+      "is_main": false,
+      "informal_statement": "Pure-kernel base certificate for `q = 31`: unconditionally, `(1 : ℚ) ∈ Wq 31 ∧ ∀ r ≤ 599, r.Prime → r ≠ 31 → r ∈ Aset 31 ∧ r ∈ Bset 31`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q31",
+      "lean_statement_sha256": "561d10b048236113e420e00a1250a86bc1e55f8e438e30376b3abc5f91cdc50c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For q = 31, baseCertSigned_of_words combines the positive relation with the signed prime words. This supplies 1 and both r and its reciprocal for every prime through 599 except 31, including 2 and the endpoint, with no external premise."
+    },
+    {
+      "id": "C23",
+      "claim_id": "C23",
+      "is_main": false,
+      "informal_statement": "Pure-kernel sharpened witness-range certificate for `q = 3`: unconditionally, `WitnessRangeHypSharp 3 31` holds, certifying both a P-witness and an I-witness for all 3,934 primes `p` in `(31, 37,249)` (`P_sharp 3 = 37,249`).",
+      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q3_sharp",
+      "lean_statement_sha256": "027616f35651bfb4c052c3e2a3f69970599b6201b63f3157b1c9cef34ce206b8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 3, the checked intervals start at 33. The omitted value 32 is even and greater than 2. The range proof gives both witnesses for every prime distinct from 3 strictly between 31 and 37,249. A separate sieve confirms the stated 3,934 cases.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.witnessRange_q3_sharp_nonvacuous"
+    },
+    {
+      "id": "C24",
+      "claim_id": "C24",
+      "is_main": false,
+      "informal_statement": "Pure-kernel sharpened witness-range certificate for `q = 5`: unconditionally, `WitnessRangeHypSharp 5 29` holds, certifying both a P-witness and an I-witness for all 9,845 primes `p` in `(29, 103,041)` (`P_sharp 5 = 103,041`).",
+      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q5_sharp",
+      "lean_statement_sha256": "068873b785a43c0994aab1e1613940a6082863cb250c380ac882f342c56de242",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 5, the checked intervals start at 31. The omitted value 30 is even and greater than 2. The range proof gives both witnesses for every prime distinct from 5 strictly between 29 and 103,041. A separate sieve confirms the stated 9,845 cases.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.witnessRange_q5_sharp_nonvacuous"
+    },
+    {
+      "id": "C25",
+      "claim_id": "C25",
+      "is_main": false,
+      "informal_statement": "Pure-kernel sharpened witness-range certificate for `q = 7`: unconditionally, `WitnessRangeHypSharp 7 61` holds, certifying both a P-witness and an I-witness for all 18,090 primes `p` in `(61, 201,601)` (`P_sharp 7 = 201,601`).",
+      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q7_sharp",
+      "lean_statement_sha256": "85833957dba03a36c2132e71c64ae8c784581be39d20c0bd386e7c85eb2807ae",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 7, the checked intervals start at 63. The omitted value 62 is even and greater than 2. The range proof gives both witnesses for every prime distinct from 7 strictly between 61 and 201,601. A separate sieve confirms the stated 18,090 cases.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.witnessRange_q7_sharp_nonvacuous"
+    },
+    {
+      "id": "C26",
+      "claim_id": "C26",
+      "is_main": false,
+      "informal_statement": "Pure-kernel sharpened witness-range certificate for `q = 11`: unconditionally, `WitnessRangeHypSharp 11 43` holds, certifying both a P-witness and an I-witness for all 75,222 primes `p` in `(43, 954,529)` (`P_sharp 11 = 954,529`).",
+      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q11_sharp",
+      "lean_statement_sha256": "080d471b37096ede34cb1a64effde4fa241bd54706c88840eb35b0994fc9a1f3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 11, the checked intervals start at 45. The omitted value 44 is even and greater than 2. The range proof gives both witnesses for every prime distinct from 11 strictly between 43 and 954,529. A separate sieve confirms the stated 75,222 cases.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.witnessRange_q11_sharp_nonvacuous"
+    },
+    {
+      "id": "C27",
+      "claim_id": "C27",
+      "is_main": false,
+      "informal_statement": "Pure-kernel sharpened witness-range certificate for `q = 13`: unconditionally, `WitnessRangeHypSharp 13 71` holds, certifying both a P-witness and an I-witness for all 133,248 primes `p` in `(71, 1,774,224)` (`P_sharp 13 = 1,774,224`).",
+      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q13_sharp",
+      "lean_statement_sha256": "9e75c4bd74956ea5b79ef20f57925337e92c4a8cc13fc507cab45d4d737e8924",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 13, the checked intervals start at 73. The omitted value 72 is even and greater than 2. The range proof gives both witnesses for every prime distinct from 13 strictly between 71 and 1,774,224. A separate sieve confirms the stated 133,248 cases.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.witnessRange_q13_sharp_nonvacuous"
+    },
+    {
+      "id": "C28",
+      "claim_id": "C28",
+      "is_main": false,
+      "informal_statement": "Proposition 14 (The group generated): assuming `ElliottKishThm2`, for every odd prime `q`, (i) for all `u : ℚˣ`, `(u : ℚ) ∈ GPrimeSet q ↔ u ∈ Subgroup.closure {v : ℚˣ | (v : ℚ) = hGen ∨ ∃ m : ℕ, Odd m ∧ ¬ q ∣ m ∧ (v : ℚ) = gGen q m}`, and (ii) for all `u : ℚˣ`, `0 < (u : ℚ) ↔ u ∈ Subgroup.closure {v : ℚˣ | (v : ℚ) ∈ WqGenSet q}`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.proposition9_group_generated",
+      "lean_statement_sha256": "376b87baf3a59cb7986da1a4c0f94b7b061433d1212f214588a009711e2034d9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Lean proves this claim only under ElliottKishThm2 (Elliott and Kish, Theorem 2 with the restated modulus). The bridge turns subgroup equalities into both membership equivalences for arbitrary rational units. Restricting odd m to q-free values generates the positive units with both numerator and denominator q-free. Allowing all odd m generates every positive rational.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.proposition9_group_generated_nonvacuous"
+    },
+    {
+      "id": "C29",
+      "claim_id": "C29",
+      "is_main": true,
+      "informal_statement": "Theorem 6 (Duality): assuming `WeilKloostermanBound` and `ElliottKishThm2`, for every odd prime `q`, `(WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q) ↔ ∀ f : ℚ → ℝ, IsStateFn q f → ∀ x ∈ GPrimeSet q, f x = 0`.",
+      "lean_theorem": "CaraianiSemigroupChallenge.theorem10_duality",
+      "lean_statement_sha256": "648540b402cf56fc6343c2f419e38113fd0998161d94400175f14b08d3966bb4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Lean proves this claim only under WeilKloostermanBound (Weil’s bound for Kloosterman sums) and ElliottKishThm2 (Elliott and Kish, Theorem 2 with the restated modulus). Both directions concern the conjunction of the conjectures. The bridge restricts an additive function to the subgroup and extends a subgroup homomorphism by zero. All inequality arguments lie in the subgroup, and vanishing is required precisely there.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem10_duality_nonvacuous"
+    },
+    {
+      "id": "C30",
+      "claim_id": "C30",
+      "is_main": false,
+      "informal_statement": "Proposition 16(b) for `q = 3` (Table 1): unconditionally, `ExactExceptionsBelow 3 (P_sharp 3) {5, 7, 11, 13, 23, 31}`, that is, the primes `p < P_sharp 3 = 37,249` with `p ≠ 2` and `p ≠ 3` that lack a P-witness or an I-witness are exactly 5, 7, 11, 13, 23 and 31.",
+      "lean_theorem": "CaraianiSemigroupChallenge.table1_q3",
+      "lean_statement_sha256": "e250b58acb4a28ee3d12edf5aeaad363dff2005809caf6538eec3188147cb986",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 3, ExactExceptionsBelow gives the biconditional for failure of at least one witness on primes other than 2 and 3. All 6 listed values match and lie in the tested domain. The small search and the interval certificate combine via exactExceptions_of_parts to cover p < P_sharp 3 = 37,249.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.table1_q3_nonvacuous"
+    },
+    {
+      "id": "C31",
+      "claim_id": "C31",
+      "is_main": false,
+      "informal_statement": "Proposition 16(b) for `q = 5` (Table 1): unconditionally, `ExactExceptionsBelow 5 (P_sharp 5) {3, 7, 11, 13, 23, 29}`, that is, the primes `p < P_sharp 5 = 103,041` with `p ≠ 2` and `p ≠ 5` that lack a P-witness or an I-witness are exactly 3, 7, 11, 13, 23 and 29.",
+      "lean_theorem": "CaraianiSemigroupChallenge.table1_q5",
+      "lean_statement_sha256": "d9e1030406ef45f4d75b0a01c2e094306c592a023713d2a15af9f08ec568f4e9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 5, ExactExceptionsBelow gives the biconditional for failure of at least one witness on primes other than 2 and 5. All 6 listed values match and lie in the tested domain. The small search and the interval certificate combine via exactExceptions_of_parts to cover p < P_sharp 5 = 103,041.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.table1_q5_nonvacuous"
+    },
+    {
+      "id": "C32",
+      "claim_id": "C32",
+      "is_main": false,
+      "informal_statement": "Proposition 16(b) for `q = 7` (Table 1): unconditionally, `ExactExceptionsBelow 7 (P_sharp 7) {3, 5, 11, 13, 17, 19, 31, 43, 59, 61}`, that is, the primes `p < P_sharp 7 = 201,601` with `p ≠ 2` and `p ≠ 7` that lack a P-witness or an I-witness are exactly 3, 5, 11, 13, 17, 19, 31, 43, 59 and 61.",
+      "lean_theorem": "CaraianiSemigroupChallenge.table1_q7",
+      "lean_statement_sha256": "bfc5867721499eab520ed09fea850691cbbcadc1890ed1bf54d0d9c2a57c21d1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 7, ExactExceptionsBelow gives the biconditional for failure of at least one witness on primes other than 2 and 7. All 10 listed values match and lie in the tested domain. The small search and the interval certificate combine via exactExceptions_of_parts to cover p < P_sharp 7 = 201,601.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.table1_q7_nonvacuous"
+    },
+    {
+      "id": "C33",
+      "claim_id": "C33",
+      "is_main": false,
+      "informal_statement": "Proposition 16(b) for `q = 11` (Table 1): unconditionally, `ExactExceptionsBelow 11 (P_sharp 11) {3, 5, 7, 17, 19, 41, 43}`, that is, the primes `p < P_sharp 11 = 954,529` with `p ≠ 2` and `p ≠ 11` that lack a P-witness or an I-witness are exactly 3, 5, 7, 17, 19, 41 and 43.",
+      "lean_theorem": "CaraianiSemigroupChallenge.table1_q11",
+      "lean_statement_sha256": "a3029dc824cd4d05703c5e081d3d9f3f3c01b5d2e511572b9a49e353757a1a3e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 11, ExactExceptionsBelow gives the biconditional for failure of at least one witness on primes other than 2 and 11. All 7 listed values match and lie in the tested domain. The small search and the interval certificate combine via exactExceptions_of_parts to cover p < P_sharp 11 = 954,529.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.table1_q11_nonvacuous"
+    },
+    {
+      "id": "C34",
+      "claim_id": "C34",
+      "is_main": false,
+      "informal_statement": "Proposition 16(b) for `q = 13` (Table 1): unconditionally, `ExactExceptionsBelow 13 (P_sharp 13) {3, 5, 7, 17, 19, 31, 37, 71}`, that is, the primes `p < P_sharp 13 = 1,774,224` with `p ≠ 2` and `p ≠ 13` that lack a P-witness or an I-witness are exactly 3, 5, 7, 17, 19, 31, 37 and 71.",
+      "lean_theorem": "CaraianiSemigroupChallenge.table1_q13",
+      "lean_statement_sha256": "6e8c6d1d7e172f86e2f215f7ba22652866de16aa44ee52e0a214ab4a4e2cbe9a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 13, ExactExceptionsBelow gives the biconditional for failure of at least one witness on primes other than 2 and 13. All 8 listed values match and lie in the tested domain. The small search and the interval certificate combine via exactExceptions_of_parts to cover p < P_sharp 13 = 1,774,224.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.table1_q13_nonvacuous"
+    },
+    {
+      "id": "C35",
+      "claim_id": "C35",
+      "is_main": false,
+      "informal_statement": "Table 1 for `q = 17` up to `y(17) = 89`: unconditionally, `ExactExceptionsBelow 17 90 {3, 5, 7, 11, 13, 19, 31, 41, 43, 61, 73, 89}`, that is, the primes `p ≤ 89` with `p ≠ 2` and `p ≠ 17` that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 19, 31, 41, 43, 61, 73 and 89. The primes `p` with `89 < p < P_sharp 17` are the hypothesis `WitnessRangeHypSharp_q17` (E1).",
+      "lean_theorem": "CaraianiSemigroupChallenge.table1_q17",
+      "lean_statement_sha256": "74bffde4563829fbde13f000c4c820a6bf22470daef658379ce69634199300d9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 17, ExactExceptionsBelow gives the biconditional for failure of at least one witness on primes other than 2 and 17. All 12 listed values match and lie in the tested domain. The strict bound p < 90 includes 89. The interval above 89 is separate and requires WitnessRangeHypSharp_q17 for an extension to P_sharp 17.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.table1_q17_nonvacuous"
+    },
+    {
+      "id": "C36",
+      "claim_id": "C36",
+      "is_main": false,
+      "informal_statement": "Table 1 for `q = 19` up to `y(19) = 79`: unconditionally, `ExactExceptionsBelow 19 80 {3, 5, 7, 11, 13, 17, 23, 31, 43, 47, 71, 79}`, that is, the primes `p ≤ 79` with `p ≠ 2` and `p ≠ 19` that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 23, 31, 43, 47, 71 and 79. The primes `p` with `79 < p < P_sharp 19` are the hypothesis `WitnessRangeHypSharp_q19` (E1).",
+      "lean_theorem": "CaraianiSemigroupChallenge.table1_q19",
+      "lean_statement_sha256": "d5983f3ccbf2b0daca9f153ace100fc82f81763511f343e9514c554d8787f158",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 19, ExactExceptionsBelow gives the biconditional for failure of at least one witness on primes other than 2 and 19. All 12 listed values match and lie in the tested domain. The strict bound p < 80 includes 79. The interval above 79 is separate and requires WitnessRangeHypSharp_q19 for an extension to P_sharp 19.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.table1_q19_nonvacuous"
+    },
+    {
+      "id": "C37",
+      "claim_id": "C37",
+      "is_main": false,
+      "informal_statement": "Table 1 for `q = 23` up to `y(23) = 229`: unconditionally, `ExactExceptionsBelow 23 230 {3, 5, 7, 11, 13, 17, 19, 29, 37, 41, 43, 47, 53, 59, 67, 83, 109, 151, 229}`, that is, the primes `p ≤ 229` with `p ≠ 2` and `p ≠ 23` that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 19, 29, 37, 41, 43, 47, 53, 59, 67, 83, 109, 151 and 229. The primes `p` with `229 < p < P_sharp 23` are the hypothesis `WitnessRangeHypSharp_q23` (E1).",
+      "lean_theorem": "CaraianiSemigroupChallenge.table1_q23",
+      "lean_statement_sha256": "3e622872220c9dd71dd6f4dde98bba6f095daac61356a33857ee4869fd01863e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 23, ExactExceptionsBelow gives the biconditional for failure of at least one witness on primes other than 2 and 23. All 19 listed values match and lie in the tested domain. The strict bound p < 230 includes 229. The interval above 229 is separate and requires WitnessRangeHypSharp_q23 for an extension to P_sharp 23.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.table1_q23_nonvacuous"
+    },
+    {
+      "id": "C38",
+      "claim_id": "C38",
+      "is_main": false,
+      "informal_statement": "Table 1 for `q = 29` up to `y(29) = 503`: unconditionally, `ExactExceptionsBelow 29 504 {3, 5, 7, 11, 13, 17, 19, 23, 31, 37, 43, 53, 59, 71, 73, 79, 83, 101, 113, 149, 163, 167, 191, 193, 197, 503}`, that is, the primes `p ≤ 503` with `p ≠ 2` and `p ≠ 29` that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 19, 23, 31, 37, 43, 53, 59, 71, 73, 79, 83, 101, 113, 149, 163, 167, 191, 193, 197 and 503. The primes `p` with `503 < p < P_sharp 29` are the hypothesis `WitnessRangeHypSharp_q29` (E1).",
+      "lean_theorem": "CaraianiSemigroupChallenge.table1_q29",
+      "lean_statement_sha256": "7a827b8ae41432f018ca4e6e6babfa759da4d67641474303797e32be60fa1f57",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 29, ExactExceptionsBelow gives the biconditional for failure of at least one witness on primes other than 2 and 29. All 26 listed values match and lie in the tested domain. The strict bound p < 504 includes 503. The interval above 503 is separate and requires WitnessRangeHypSharp_q29 for an extension to P_sharp 29.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.table1_q29_nonvacuous"
+    },
+    {
+      "id": "C39",
+      "claim_id": "C39",
+      "is_main": false,
+      "informal_statement": "Table 1 for `q = 31` up to `y(31) = 599`: unconditionally, `ExactExceptionsBelow 31 600 {3, 5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 43, 53, 67, 71, 73, 103, 127, 131, 599}`, that is, the primes `p ≤ 599` with `p ≠ 2` and `p ≠ 31` that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 43, 53, 67, 71, 73, 103, 127, 131 and 599. The primes `p` with `599 < p < P_sharp 31` are the hypothesis `WitnessRangeHypSharp_q31` (E1).",
+      "lean_theorem": "CaraianiSemigroupChallenge.table1_q31",
+      "lean_statement_sha256": "c33b94c6a68b115292ff611291ad957dd009e7693c953b63a0c62689378d60ab",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For q = 31, ExactExceptionsBelow gives the biconditional for failure of at least one witness on primes other than 2 and 31. All 20 listed values match and lie in the tested domain. The strict bound p < 600 includes 599. The interval above 599 is separate and requires WitnessRangeHypSharp_q31 for an extension to P_sharp 31.",
+      "nonvacuous_witness": "CaraianiSemigroupSanity.table1_q31_nonvacuous"
+    },
+    {
+      "id": "E1",
+      "claim_id": "E1",
+      "is_main": false,
+      "informal_statement": "The repository's deterministic 128-bit C program reported external computations (not included in this standalone package) verified five ranges outside Lean, namely `WitnessRangeHypSharp_q17` (336,888 primes in `(89, 4,822,416)`), `WitnessRangeHypSharp_q19` (497,058 primes in `(79, 7,322,436)`), `WitnessRangeHypSharp_q23` (972,065 primes in `(229, 15,023,376)`), `WitnessRangeHypSharp_q29` (2,209,699 primes in `(503, 36,096,064)`), and `WitnessRangeHypSharp_q31` (2,802,366 primes in `(599, 46,485,124)`). Lean does not check that computation and takes the ranges as explicit `Prop` hypotheses (`external_compute_scale`, see `CaraianiSemigroup/BARRIERS.md`).",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "justification": "The five open intervals are premises of theorem5_further_primes_of_witnesses. The small tables stop at y(q), and exactExceptions_of_parts needs a range proof to extend each table. Independent arithmetic confirms both witnesses throughout these intervals without certifying the reported C run.",
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "For q = 17, 19, 23, 29 and 31 the kernel lacks certificates for 6,818,076 prime cases and the intervening gaps. The ledger estimates about 130 MB of additional source and 9,800 CPU seconds with the current checker, above the estimated 7,200 CPU seconds available for the entire package. The external calculation supplies no kernel proof of these propositions."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "CaraianiSemigroupChallenge.Bset",
+      "kind": "division_operator",
+      "justification": "The membership predicate explicitly requires n > 0, so inversion of the rational cast gives the ordinary unit fraction."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.ElliottKishThm2",
+      "kind": "nat_truncating_sub",
+      "justification": "Both affine values are required to be strictly positive at every index in the eventual equality. Int.toNat preserves those values even with signed offsets. The determinant is computed in ℤ."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.IsIWitness",
+      "kind": "division_operator",
+      "justification": "The bounds force p > 1 and 2Dm − 1 > 0. Divisibility by pq rules out q = 0 and makes the natural quotient exact."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.IsIWitness",
+      "kind": "nat_truncating_sub",
+      "justification": "D and m are at least one, so subtracting one from 2Dm in ℕ yields a positive integer in both tests."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.IsPWitness",
+      "kind": "division_operator",
+      "justification": "The coordinate bounds imply p > 1 and the divisibility conjunct forces the quotient by 2p to be integral before its strict comparison with p."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.R_I_sharp",
+      "kind": "junk_value_api",
+      "justification": "Nat.sqrt takes the floor on each nonnegative integer radicand separately. The addition of two precedes squaring the radius in P_sharp."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.WeakQxPlusOneConj21",
+      "kind": "division_operator",
+      "justification": "The reciprocal is in ℚ and the universal implication restricts n to positive naturals. The value at zero cannot affect the assertion."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.WeilKloostermanBound",
+      "kind": "junk_value_api",
+      "justification": "The real square root is taken on the cast of a prime modulus and so is the positive square root in Weil’s estimate."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.WqAugGenSet",
+      "kind": "division_operator",
+      "justification": "The adjoined r is prime by definition. The set accepts arbitrary q, including zero with inverse zero, but both largeness statements require q prime, so both reciprocals there have positive denominators."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.fejerWeight",
+      "kind": "nat_truncating_sub",
+      "justification": "The branch subtracting |t| from L requires |t| < L. Every other input has weight zero, including the endpoints and L = 0."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.gGen",
+      "kind": "division_operator",
+      "justification": "The division is rational. At m = 0 the value is zero. Every generating input is odd and therefore positive, and the step identities supply positive arguments as well."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.hGen",
+      "kind": "division_operator",
+      "justification": "The numerator and denominator are rational and 2 is nonzero, so this is the rational half."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.hyperbolaErr",
+      "kind": "division_operator",
+      "justification": "The unrestricted formula uses real division by p², which gives zero at p = 0. The hyperbola claim requires p prime, so the denominator there is positive."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.hyperbolaErr",
+      "kind": "junk_value_api",
+      "justification": "The argument to Real.sqrt is a natural cast and hence nonnegative for every input, including zero."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.hyperbolaErr",
+      "kind": "nat_truncating_sub",
+      "justification": "Each residual pLᵢ − fᵢ is computed in ℝ after casting the natural factors. The expression retains its sign."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.kloostermanSum",
+      "kind": "division_operator",
+      "justification": "The inverse belongs to the unit group of ZMod p. The canonical representative is cast to ℝ before division, and NeZero p gives a positive modulus."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma1_fejer_all",
+      "kind": "division_operator",
+      "justification": "The phases and bounds use real division. Parseval requires positive p, the residue estimates require q ≥ 2, and the remaining denominator is 4."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma1_fejer_all",
+      "kind": "nat_truncating_sub",
+      "justification": "Both coordinates are cast to ℤ before subtraction. The signed interval includes both endpoints, and range L implements the empty set at L = 0 without computing a natural predecessor."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
+      "kind": "division_operator",
+      "justification": "The main term is divided by the square of a nonzero complex cast of the odd prime p. The norm is then compared with the real error."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural difference p − 1 is exact since p is an odd prime. The translated endpoints and displacements use signed integer arithmetic."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemmaB_steps_full",
+      "kind": "division_operator",
+      "justification": "Both natural divisions have positive prime factors in the denominators and explicit divisibility hypotheses. The identities give positive k in both branches, and p, D and m are positive wherever inverted in ℚ."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemmaB_steps_full",
+      "kind": "nat_truncating_sub",
+      "justification": "The I branch assumes D,m ≥ 1 before testing divisibility and forming k. Thus the natural subtraction in 2Dm − 1 agrees with integer subtraction."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemmaS_order_unit_state",
+      "kind": "division_operator",
+      "justification": "The inverse operations are group inverses of x and u. Every group element is invertible, and the excluded powers have strictly positive exponents."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+      "kind": "division_operator",
+      "justification": "The denominator in the last real bound is √2, which is strictly positive."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+      "kind": "junk_value_api",
+      "justification": "The two real radicals have arguments q and 2. Primality gives q > 0 and both roots have their usual positive values."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
+      "kind": "nat_truncating_sub",
+      "justification": "The expressions q − 1 in the two bounds subtract one after casting q to ℝ. There is no natural truncation."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.theorem3_caraiani_adjoin_q_sharp",
+      "kind": "nat_truncating_sub",
+      "justification": "The radius is at least two. Its square gives P_sharp q ≥ 4, so P_sharp q − 1 is the exact predecessor in the bound on B when adjoining q."
+    },
+    {
+      "declaration": "CaraianiSemigroupChallenge.theorem3_caraiani_large_Wq_sharp",
+      "kind": "nat_truncating_sub",
+      "justification": "For an odd prime q the branch (64q+1)² is at least 37249. Natural subtraction by one in the cutoff therefore retains the intended boundary."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
   "external_hypotheses": [
     {
-      "name": "CaraianiSemigroupChallenge.WeilKloostermanBound",
-      "class": "external_literature_not_in_mathlib",
       "atomic": true,
-      "citation": "A. Weil, On some exponential sums, Proc. Natl. Acad. Sci. USA 34 (1948), no. 5, 204-207, doi:10.1073/pnas.34.5.204: |K(u, v; p)| <= 2 sqrt(p) for an odd prime p and u, v nonzero mod p.",
       "barrier": "Weil's bound needs the Riemann hypothesis for curves over finite fields (or Stepanov-Bombieri auxiliary-polynomial machinery for Artin-Schreier curves); neither is in Mathlib. The Prop states exactly the classical bound for the classical sum (kloostermanSum uses val/p, which is 1-periodic-equivalent) and bundles no original argument: all Fejer, Parseval, composite-modulus Kloosterman and step estimates are proved in Lean.",
+      "citation": "A. Weil, On some exponential sums, Proc. Natl. Acad. Sci. USA 34 (1948), no. 5, 204-207, doi:10.1073/pnas.34.5.204: |K(u, v; p)| <= 2 sqrt(p) for an odd prime p and u, v nonzero mod p.",
+      "class": "external_literature_not_in_mathlib",
+      "name": "CaraianiSemigroupChallenge.WeilKloostermanBound",
       "used_by": [
         "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
         "CaraianiSemigroupChallenge.theorem1_step_sharp",
@@ -22,510 +682,65 @@
       ]
     },
     {
-      "name": "CaraianiSemigroupChallenge.ElliottKishThm2",
-      "class": "external_literature_not_in_mathlib",
       "atomic": true,
-      "citation": "P. D. T. A. Elliott and J. Kish, Harmonic analysis on the positive rationals. Determination of the group generated by the ratios (an+b)/(An+B), Mathematika 63 (2017), no. 3, 919-943, doi:10.1112/S0025579317000304, Theorem 2, with the explicit modulus 6 gcd(a, A) (aA)^2 Delta^3 as restated in Ramanujan J. 61 (2023), 237-250, doi:10.1007/s11139-021-00488-7.",
       "barrier": "Elliott-Kish Theorem 2 rests on harmonic analysis on Q_{>0}, large-sieve / dual Turan-Kubilius inequalities and character-sum estimates absent from Mathlib. The Prop is a single published theorem: complete multiplicativity (including at 0), unimodularity on n >= 1, c != 0 and an eventual affine relation (with positivity of both affine forms, so Int.toNat is faithful) imply agreement with a Dirichlet character mod delta = |6 gcd(a, A) (aA)^2 Delta^3| on primes not dividing delta, using the explicit modulus quoted in Elliott-Kish's 2023 restatement (Ramanujan J. 61 (2023), 237-250, p. 1). The subgroup-generation deduction, the prime-3 repair and the state lemma are proved in Lean.",
+      "citation": "P. D. T. A. Elliott and J. Kish, Harmonic analysis on the positive rationals. Determination of the group generated by the ratios (an+b)/(An+B), Mathematika 63 (2017), no. 3, 919-943, doi:10.1112/S0025579317000304, Theorem 2, with the explicit modulus 6 gcd(a, A) (aA)^2 Delta^3 as restated in Ramanujan J. 61 (2023), 237-250, doi:10.1007/s11139-021-00488-7.",
+      "class": "external_literature_not_in_mathlib",
+      "name": "CaraianiSemigroupChallenge.ElliottKishThm2",
       "used_by": [
         "CaraianiSemigroupChallenge.proposition9_group_generated",
         "CaraianiSemigroupChallenge.theorem10_duality"
       ]
     },
     {
+      "atomic": true,
+      "barrier": "Finite decidable statement at compute scale: 336,888 primes for q = 17 alone (1.40x the whole 240,339-prime Theorem 4 kernel load) with composite rejection against the primorial up to floor(sqrt(P_sharp 17)) = 2196; a benchmark outside this package measured about 0.96 ms of kernel time per prime and 0.067 ms per odd composite, about 2.7 CPU hours for all five Theorem 5 ranges, beyond the 1,800 s kernel check of the package (see CaraianiSemigroup/BARRIERS.md). It is a single computational fact with no original proof glue (the induction from witnesses to Wq = WqTargetSet is proved in Lean) and remains an explicit Prop hypothesis.",
+      "citation": "Reported in the companion archive as verified by the external deterministic 128-bit C verifier reported external computations (not included in this standalone package), shipped in this repository's folder `paper/` and outside the Lean proof: P- and I-witnesses for all 336,888 primes p with 89 < p < P_sharp 17 = 4,822,416 (WitnessRangeHypSharp 17 89), part of the 6,818,076-prime / 48,055,880-odd-composite Theorem 5 computation reported in the companion archive (see CaraianiSemigroup/BARRIERS.md).",
+      "class": "external_compute_scale",
       "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q17",
-      "class": "external_compute_scale",
-      "atomic": true,
-      "citation": "Reported in the companion archive as verified by the external deterministic 128-bit C verifier reported external computations (not included in this standalone package) (not shipped in this standalone Lean package): P- and I-witnesses for all 336,888 primes p with 89 < p < P_sharp 17 = 4,822,416 (WitnessRangeHypSharp 17 89), part of the 6,818,076-prime / 48,055,880-odd-composite Theorem 5 replay documented in CaraianiSemigroup/BARRIERS.md.",
-      "barrier": "Finite decidable statement at compute scale: 336,888 primes for q = 17 alone (1.40x the whole 240,339-prime Theorem 4 kernel load) with composite rejection against the primorial up to floor(sqrt(P_sharp 17)) = 2196; pure-kernel reduction without native_decide was not attempted or benchmarked at this scale (see CaraianiSemigroup/BARRIERS.md). It is a single computational fact with no original proof glue (the induction from witnesses to Wq = WqTargetSet is proved in Lean) and remains an explicit Prop hypothesis.",
       "used_by": [
         "CaraianiSemigroupChallenge.theorem5_further_primes_of_witnesses"
       ]
     },
     {
+      "atomic": true,
+      "barrier": "Finite decidable statement at compute scale: 497,058 primes for q = 19 alone (2.07x the whole 240,339-prime Theorem 4 kernel load) with composite rejection against the primorial up to floor(sqrt(P_sharp 19)) = 2706; a benchmark outside this package measured about 0.96 ms of kernel time per prime and 0.067 ms per odd composite, about 2.7 CPU hours for all five Theorem 5 ranges, beyond the 1,800 s kernel check of the package (see CaraianiSemigroup/BARRIERS.md). It is a single computational fact with no original proof glue (the induction from witnesses to Wq = WqTargetSet is proved in Lean) and remains an explicit Prop hypothesis.",
+      "citation": "Reported in the companion archive as verified by the external deterministic 128-bit C verifier reported external computations (not included in this standalone package), shipped in this repository's folder `paper/` and outside the Lean proof: P- and I-witnesses for all 497,058 primes p with 79 < p < P_sharp 19 = 7,322,436 (WitnessRangeHypSharp 19 79), part of the 6,818,076-prime / 48,055,880-odd-composite Theorem 5 computation reported in the companion archive (see CaraianiSemigroup/BARRIERS.md).",
+      "class": "external_compute_scale",
       "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q19",
-      "class": "external_compute_scale",
-      "atomic": true,
-      "citation": "Reported in the companion archive as verified by the external deterministic 128-bit C verifier reported external computations (not included in this standalone package) (not shipped in this standalone Lean package): P- and I-witnesses for all 497,058 primes p with 79 < p < P_sharp 19 = 7,322,436 (WitnessRangeHypSharp 19 79), part of the 6,818,076-prime / 48,055,880-odd-composite Theorem 5 replay documented in CaraianiSemigroup/BARRIERS.md.",
-      "barrier": "Finite decidable statement at compute scale: 497,058 primes for q = 19 alone (2.07x the whole 240,339-prime Theorem 4 kernel load) with composite rejection against the primorial up to floor(sqrt(P_sharp 19)) = 2706; pure-kernel reduction without native_decide was not attempted or benchmarked at this scale (see CaraianiSemigroup/BARRIERS.md). It is a single computational fact with no original proof glue (the induction from witnesses to Wq = WqTargetSet is proved in Lean) and remains an explicit Prop hypothesis.",
       "used_by": [
         "CaraianiSemigroupChallenge.theorem5_further_primes_of_witnesses"
       ]
     },
     {
+      "atomic": true,
+      "barrier": "Finite decidable statement at compute scale: 972,065 primes for q = 23 alone (4.04x the whole 240,339-prime Theorem 4 kernel load) with composite rejection against the primorial up to floor(sqrt(P_sharp 23)) = 3876; a benchmark outside this package measured about 0.96 ms of kernel time per prime and 0.067 ms per odd composite, about 2.7 CPU hours for all five Theorem 5 ranges, beyond the 1,800 s kernel check of the package (see CaraianiSemigroup/BARRIERS.md). It is a single computational fact with no original proof glue (the induction from witnesses to Wq = WqTargetSet is proved in Lean) and remains an explicit Prop hypothesis.",
+      "citation": "Reported in the companion archive as verified by the external deterministic 128-bit C verifier reported external computations (not included in this standalone package), shipped in this repository's folder `paper/` and outside the Lean proof: P- and I-witnesses for all 972,065 primes p with 229 < p < P_sharp 23 = 15,023,376 (WitnessRangeHypSharp 23 229), part of the 6,818,076-prime / 48,055,880-odd-composite Theorem 5 computation reported in the companion archive (see CaraianiSemigroup/BARRIERS.md).",
+      "class": "external_compute_scale",
       "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q23",
-      "class": "external_compute_scale",
-      "atomic": true,
-      "citation": "Reported in the companion archive as verified by the external deterministic 128-bit C verifier reported external computations (not included in this standalone package) (not shipped in this standalone Lean package): P- and I-witnesses for all 972,065 primes p with 229 < p < P_sharp 23 = 15,023,376 (WitnessRangeHypSharp 23 229), part of the 6,818,076-prime / 48,055,880-odd-composite Theorem 5 replay documented in CaraianiSemigroup/BARRIERS.md.",
-      "barrier": "Finite decidable statement at compute scale: 972,065 primes for q = 23 alone (4.04x the whole 240,339-prime Theorem 4 kernel load) with composite rejection against the primorial up to floor(sqrt(P_sharp 23)) = 3876; pure-kernel reduction without native_decide was not attempted or benchmarked at this scale (see CaraianiSemigroup/BARRIERS.md). It is a single computational fact with no original proof glue (the induction from witnesses to Wq = WqTargetSet is proved in Lean) and remains an explicit Prop hypothesis.",
       "used_by": [
         "CaraianiSemigroupChallenge.theorem5_further_primes_of_witnesses"
       ]
     },
     {
+      "atomic": true,
+      "barrier": "Finite decidable statement at compute scale: 2,209,699 primes for q = 29 alone (9.19x the whole 240,339-prime Theorem 4 kernel load) with composite rejection against the primorial up to floor(sqrt(P_sharp 29)) = 6008; a benchmark outside this package measured about 0.96 ms of kernel time per prime and 0.067 ms per odd composite, about 2.7 CPU hours for all five Theorem 5 ranges, beyond the 1,800 s kernel check of the package (see CaraianiSemigroup/BARRIERS.md). It is a single computational fact with no original proof glue (the induction from witnesses to Wq = WqTargetSet is proved in Lean) and remains an explicit Prop hypothesis.",
+      "citation": "Reported in the companion archive as verified by the external deterministic 128-bit C verifier reported external computations (not included in this standalone package), shipped in this repository's folder `paper/` and outside the Lean proof: P- and I-witnesses for all 2,209,699 primes p with 503 < p < P_sharp 29 = 36,096,064 (WitnessRangeHypSharp 29 503), part of the 6,818,076-prime / 48,055,880-odd-composite Theorem 5 computation reported in the companion archive (see CaraianiSemigroup/BARRIERS.md).",
+      "class": "external_compute_scale",
       "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q29",
-      "class": "external_compute_scale",
-      "atomic": true,
-      "citation": "Reported in the companion archive as verified by the external deterministic 128-bit C verifier reported external computations (not included in this standalone package) (not shipped in this standalone Lean package): P- and I-witnesses for all 2,209,699 primes p with 503 < p < P_sharp 29 = 36,096,064 (WitnessRangeHypSharp 29 503), part of the 6,818,076-prime / 48,055,880-odd-composite Theorem 5 replay documented in CaraianiSemigroup/BARRIERS.md.",
-      "barrier": "Finite decidable statement at compute scale: 2,209,699 primes for q = 29 alone (9.19x the whole 240,339-prime Theorem 4 kernel load) with composite rejection against the primorial up to floor(sqrt(P_sharp 29)) = 6008; pure-kernel reduction without native_decide was not attempted or benchmarked at this scale (see CaraianiSemigroup/BARRIERS.md). It is a single computational fact with no original proof glue (the induction from witnesses to Wq = WqTargetSet is proved in Lean) and remains an explicit Prop hypothesis.",
       "used_by": [
         "CaraianiSemigroupChallenge.theorem5_further_primes_of_witnesses"
       ]
     },
     {
+      "atomic": true,
+      "barrier": "Finite decidable statement at compute scale: 2,802,366 primes for q = 31 alone (11.66x the whole 240,339-prime Theorem 4 kernel load) with composite rejection against the primorial up to floor(sqrt(P_sharp 31)) = 6818; a benchmark outside this package measured about 0.96 ms of kernel time per prime and 0.067 ms per odd composite, about 2.7 CPU hours for all five Theorem 5 ranges, beyond the 1,800 s kernel check of the package (see CaraianiSemigroup/BARRIERS.md). It is a single computational fact with no original proof glue (the induction from witnesses to Wq = WqTargetSet is proved in Lean) and remains an explicit Prop hypothesis.",
+      "citation": "Reported in the companion archive as verified by the external deterministic 128-bit C verifier reported external computations (not included in this standalone package), shipped in this repository's folder `paper/` and outside the Lean proof: P- and I-witnesses for all 2,802,366 primes p with 599 < p < P_sharp 31 = 46,485,124 (WitnessRangeHypSharp 31 599), part of the 6,818,076-prime / 48,055,880-odd-composite Theorem 5 computation reported in the companion archive (see CaraianiSemigroup/BARRIERS.md).",
+      "class": "external_compute_scale",
       "name": "CaraianiSemigroupChallenge.WitnessRangeHypSharp_q31",
-      "class": "external_compute_scale",
-      "atomic": true,
-      "citation": "Reported in the companion archive as verified by the external deterministic 128-bit C verifier reported external computations (not included in this standalone package) (not shipped in this standalone Lean package): P- and I-witnesses for all 2,802,366 primes p with 599 < p < P_sharp 31 = 46,485,124 (WitnessRangeHypSharp 31 599), part of the 6,818,076-prime / 48,055,880-odd-composite Theorem 5 replay documented in CaraianiSemigroup/BARRIERS.md.",
-      "barrier": "Finite decidable statement at compute scale: 2,802,366 primes for q = 31 alone (11.66x the whole 240,339-prime Theorem 4 kernel load) with composite rejection against the primorial up to floor(sqrt(P_sharp 31)) = 6818; pure-kernel reduction without native_decide was not attempted or benchmarked at this scale (see CaraianiSemigroup/BARRIERS.md). It is a single computational fact with no original proof glue (the induction from witnesses to Wq = WqTargetSet is proved in Lean) and remains an explicit Prop hypothesis.",
       "used_by": [
         "CaraianiSemigroupChallenge.theorem5_further_primes_of_witnesses"
       ]
     }
-  ],
-  "claims": [
-    {
-      "claim_id": "C01",
-      "is_main": false,
-      "informal_statement": "Lemma 8 (Numerator coprimality): unconditionally, for every prime `q : ℕ` and every `x : ℚ` with `x ∈ Wq q`, `0 < x` and `¬ (q : ℤ) ∣ x.num`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.lemma0_numerator_coprime",
-      "lean_statement_sha256": "87ef4c8a2be2bd6596915185ed64f82c370f8895161069d94fd86c3b38c6714b",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.lemma0_numerator_coprime_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C02",
-      "is_main": false,
-      "informal_statement": "Lemma 9 (P-step and I-step algebraic identities and closure implications): unconditionally, for every odd prime `q : ℕ` and every prime `p : ℕ` with `p ≠ q`, (P) for all `s1, s2 : ℕ` with `1 ≤ s1`, `1 ≤ s2`, `Odd s1`, `Odd s2`, and `(2 * p) ∣ (q * s1 * s2 + 1)`, setting `k := (q * s1 * s2 + 1) / (2 * p)` gives `(p : ℚ) = gGen q (s1 * s2) * s1 * s2 * k⁻¹`, `0 < k`, `¬ q ∣ k`, and `(s1 ∈ Aset q → s2 ∈ Aset q → k ∈ Bset q → p ∈ Aset q)`; and (I) for all `D, m : ℕ` with `1 ≤ D`, `1 ≤ m`, and `(p * q) ∣ (2 * D * m - 1)`, setting `k := (2 * D * m - 1) / (p * q)` gives `Odd (k * p)`, `(p : ℚ)⁻¹ = gGen q (k * p) * k * D⁻¹ * m⁻¹`, `0 < k`, `¬ q ∣ D`, `¬ q ∣ m`, `(D < p → m < p → k < p)`, and `(k ∈ Aset q → D ∈ Bset q → m ∈ Bset q → p ∈ Bset q)`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.lemmaB_steps_full",
-      "lean_statement_sha256": "bff90437475872969e51124f293d158c3e546d7fcb3c304664e9a45679f2b60a",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.lemmaB_steps_full_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C03",
-      "is_main": false,
-      "informal_statement": "Lemma 11 (Fejér weights, Fourier expansion, Parseval identity, and congruence-class bounds): unconditionally, for every `L : ℕ`, (i) for all `t : ℤ`, `fejerWeight L t = |{(a, b) ∈ [0, L - 1]² : (a : ℤ) - (b : ℤ) = t}|` and `∑_{t ∈ [-L, L]} fejerWeight L t = L²`; (ii) for all `θ : ℝ`, `∑_{t ∈ [-L, L]} (fejerWeight L t : ℂ) * eAdd (t * θ) = (‖fejerDirichlet L θ‖² : ℂ)`; (iii) for all `p : ℕ` with `0 < p` and `L ≤ p` and all `α : ℝ`, `∑_{h ∈ [0, p - 1]} ‖fejerDirichlet L (α + h / p)‖² = p * L`; and (iv) for every `q : ℕ` with `2 ≤ q`, every `r : ZMod q` satisfies `∑_{t ∈ [-L, L], (t : ZMod q) = r} (fejerWeight L t : ℝ) ≤ L² / q + q / 4`, and every `c : ℤ` with `IsUnit (c : ZMod q)` satisfies `∑_{j ∈ [1, q - 1]} ‖fejerDirichlet L ((c * j : ℤ) / q)‖² ≤ q² / 4`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.lemma1_fejer_all",
-      "lean_statement_sha256": "ba1521b73dc0edbb3b45229e077d70e8f7cc9046838fa2566dbb6ba1703dc188",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.lemma1_fejer_all_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C04",
-      "is_main": false,
-      "informal_statement": "Lemma 12 (Twisted hyperbola count): assuming `WeilKloostermanBound`, for all `p, L₁, L₂ : ℕ` with `p.Prime`, `p ≠ 2`, `L₁ ≤ p`, `L₂ ≤ p`, every nonzero `c : ZMod p`, all `a₁, a₂, b₁, b₂, τ₁, τ₂ : ℤ` with `(a₁ : ZMod p) ≠ 0` and `(a₂ : ZMod p) ≠ 0`, and all `α₁, α₂ : ℝ`, putting `Sᵢ := Icc (τᵢ - Lᵢ) (τᵢ + Lᵢ)`, `wᵢ(t) := (fejerWeight Lᵢ (t - τᵢ) : ℂ) * eAdd (αᵢ * t)`, `zᵢ := ∑_{t ∈ Sᵢ} wᵢ(t)`, and `N := ∑_{t₁ ∈ S₁} ∑_{t₂ ∈ S₂} (if ((a₁ * t₁ + b₁ : ℤ) : ZMod p) * ((a₂ * t₂ + b₂ : ℤ) : ZMod p) = c then w₁(t₁) * w₂(t₂) else 0)`, we have `‖N - ((p - 1 : ℕ) : ℂ) * z₁ * z₂ / (p : ℂ)²‖ ≤ hyperbolaErr p L₁ L₂ ‖z₁‖ ‖z₂‖`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
-      "lean_statement_sha256": "286f9a259913caf551ddc5f8f7412f572011e97e4148444e64de524b449dd162",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.lemma2_twisted_hyperbola_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C05",
-      "is_main": false,
-      "informal_statement": "Lemma 13 (Elementary composite-modulus Kloosterman identities and `L¹` bounds modulo `q` and `q²`): unconditionally (zero external hypotheses), for every odd prime `q : ℕ` (`[NeZero q] [NeZero (q²)]`), (i) for all `a : ZMod q`, `∑_{b ∈ (ZMod q) \\ {0}} ‖kloostermanSum q a b‖ ≤ (q - 1) * √q`; (ii) for all `a', b' : ZMod q`, `kloostermanSum (q²) (q * a'.val) (q * b'.val) = q * kloostermanSum q a' b'`; (iii) for all `a, b : ZMod (q²)`, if `a ≡ 0 (mod q)` and `b ≢ 0 (mod q)`, or if `a ≢ 0 (mod q)` and `b ≡ 0 (mod q)` under `ZMod.castHom` to `ZMod q`, then `kloostermanSum (q²) a b = 0`; and (iv) for all `a : ZMod (q²)` with `a ≢ 0 (mod q)`, `∑_{b : ZMod (q²), b ≢ 0 (mod q)} ‖kloostermanSum (q²) a b‖ ≤ q² * (q - 1) / √2`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
-      "lean_statement_sha256": "e709072564d4e3157de0eb018112e0680457eebecab37af8af10c52203716984",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.lemma_composite_kloosterman_l1_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C06",
-      "is_main": false,
-      "informal_statement": "Lemma 15 (Abstract order-unit state extension lemma): unconditionally, for every torsion-free commutative group `G` (`∀ g : G, ∀ n > 0, g ^ n = 1 → g = 1`), submonoid `M : Submonoid G`, and element `u ∈ M` such that `∀ x : G, ∃ N : ℕ, u ^ N * x ∈ M ∧ u ^ N * x⁻¹ ∈ M` and `∀ j > 0, u⁻¹ ^ j ∉ M`, there exists a group homomorphism `f : G →* Multiplicative ℝ` with `0 ≤ Multiplicative.toAdd (f m)` for all `m ∈ M` and `Multiplicative.toAdd (f u) = 1` (strictly generalizing the companion paper's Lemma 15 specialization to `G = G'_q`).",
-      "lean_theorem": "CaraianiSemigroupChallenge.lemmaS_order_unit_state",
-      "lean_statement_sha256": "7f35776b44224e5057627b3b7de4af84694aabb9c99c7e996ab0314d78ece63f",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.lemmaS_order_unit_state_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C07",
-      "is_main": true,
-      "informal_statement": "Theorem 1 (Sharpened Step Theorem): assuming `WeilKloostermanBound`, for every odd prime `q` and every prime `p ≥ P_sharp q`, `p` admits both a P-witness and an I-witness (`HasPWitness q p ∧ HasIWitness q p`).",
-      "lean_theorem": "CaraianiSemigroupChallenge.theorem1_step_sharp",
-      "lean_statement_sha256": "dbcab8dbe910d690960069511218396862f608ee02ef77ce9716ecf7ade48550",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem1_step_sharp_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C08",
-      "is_main": true,
-      "informal_statement": "Theorem 2 (Sharpened Finite Reduction): assuming `WeilKloostermanBound`, for every odd prime `q`, `(WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q) ↔ (Wq q : Set ℚ) = WqTargetSet q`, and `(Wq q : Set ℚ) = WqTargetSet q ↔ (1 : ℚ) ∈ Wq q ∧ ∀ r < P_sharp q, r.Prime → r ≠ q → r ∈ Aset q ∧ r ∈ Bset q`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.theorem2_finite_reduction_sharp",
-      "lean_statement_sha256": "662e7e676ef84f38ffc5dcc6520eb77159045a394da30712a05c3fce9d014930",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem2_finite_reduction_sharp_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C09",
-      "is_main": true,
-      "informal_statement": "Theorem 3 (Caraiani's largeness conjecture at sharpened threshold): assuming `WeilKloostermanBound`, for every odd prime `q` and every `B : ℕ` with `P_sharp q - 1 ≤ B`, `(WqAug q B : Set ℚ) = WqTargetSet q`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.theorem3_caraiani_large_Wq_sharp",
-      "lean_statement_sha256": "f48f2ddc7f95a0aae0e83168860029289e2e5ca27576d4ed360dd9380d483baa",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem3_caraiani_large_Wq_sharp_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C10",
-      "is_main": true,
-      "informal_statement": "Theorem 3 companion (adjoining `q`): assuming `WeilKloostermanBound`, for every odd prime `q` and every `B : ℕ` with `P_sharp q - 1 ≤ B`, `(WqAugFull q B : Set ℚ) = {x : ℚ | 0 < x}` (adjoining `-1` yields all of `ℚˣ`).",
-      "lean_theorem": "CaraianiSemigroupChallenge.theorem3_caraiani_adjoin_q_sharp",
-      "lean_statement_sha256": "cee8c27d00ced9c5d25e29060290649e3222936427a136fff5390cbda2dff9b3",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem3_caraiani_adjoin_q_sharp_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C11",
-      "is_main": true,
-      "informal_statement": "Theorem 4 (Pure-kernel settlement for `q ∈ {3, 5, 7, 11, 13}`): assuming `WeilKloostermanBound`, for every `q ∈ ({3, 5, 7, 11, 13} : Finset ℕ)`, `(Wq q : Set ℚ) = WqTargetSet q ∧ WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q`, with all five base certificates and all 240,339 sharpened witness primes discharged inside Lean 4's pure kernel.",
-      "lean_theorem": "CaraianiSemigroupChallenge.theorem4_pure_kernel_primes",
-      "lean_statement_sha256": "e7b724247cd56c3beb14efe19ac73f7136e5d2dffc7ecefbbff40ec83e611708",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem4_pure_kernel_primes_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C12",
-      "is_main": true,
-      "informal_statement": "Theorem 5 (Kernel base-certificate discharge for `q ∈ {17, 19, 23, 29, 31}`): assuming `WeilKloostermanBound` together with the five explicit sharpened witness-range hypotheses `WitnessRangeHypSharp_q17`, `WitnessRangeHypSharp_q19`, `WitnessRangeHypSharp_q23`, `WitnessRangeHypSharp_q29`, and `WitnessRangeHypSharp_q31`, for every `q ∈ ({17, 19, 23, 29, 31} : Finset ℕ)`, `(Wq q : Set ℚ) = WqTargetSet q ∧ WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q` (discharging all five base certificates `baseCert_q17..q31` and the induction reduction inside Lean 4's pure kernel).",
-      "lean_theorem": "CaraianiSemigroupChallenge.theorem5_further_primes_of_witnesses",
-      "lean_statement_sha256": "20c495091be377a8814aecd13d1dc365af9364d1e2d70d1eaa0d1e9710dbdcc4",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem5_further_primes_of_witnesses_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C13",
-      "is_main": false,
-      "informal_statement": "Pure-kernel base certificate for `q = 3`: unconditionally, `(1 : ℚ) ∈ Wq 3 ∧ ∀ r ≤ 31, r.Prime → r ≠ 3 → r ∈ Aset 3 ∧ r ∈ Bset 3`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q3",
-      "lean_statement_sha256": "d5eb94f886a0e1b2adb0dc2b3f677a3872ebb8a44cd8b1f32331f6e4efd38774",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C14",
-      "is_main": false,
-      "informal_statement": "Pure-kernel base certificate for `q = 5`: unconditionally, `(1 : ℚ) ∈ Wq 5 ∧ ∀ r ≤ 29, r.Prime → r ≠ 5 → r ∈ Aset 5 ∧ r ∈ Bset 5`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q5",
-      "lean_statement_sha256": "f2928a43f6e801028371319301a269054cad6b443998551da0cb263afd445eea",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C15",
-      "is_main": false,
-      "informal_statement": "Pure-kernel base certificate for `q = 7`: unconditionally, `(1 : ℚ) ∈ Wq 7 ∧ ∀ r ≤ 61, r.Prime → r ≠ 7 → r ∈ Aset 7 ∧ r ∈ Bset 7`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q7",
-      "lean_statement_sha256": "294469719236f0de5014d1f0f44ca894e5db7dfa3ce3597f7c3cc3a6269a41de",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C16",
-      "is_main": false,
-      "informal_statement": "Pure-kernel base certificate for `q = 11`: unconditionally, `(1 : ℚ) ∈ Wq 11 ∧ ∀ r ≤ 43, r.Prime → r ≠ 11 → r ∈ Aset 11 ∧ r ∈ Bset 11`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q11",
-      "lean_statement_sha256": "cf0f80c00a13f62d291c63e8c3ddd5023f9d89f3f8df80d72903840f231d4522",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C17",
-      "is_main": false,
-      "informal_statement": "Pure-kernel base certificate for `q = 13`: unconditionally, `(1 : ℚ) ∈ Wq 13 ∧ ∀ r ≤ 71, r.Prime → r ≠ 13 → r ∈ Aset 13 ∧ r ∈ Bset 13`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q13",
-      "lean_statement_sha256": "70f2ee0fb7a66664197536213dd9714fc0ac44414201be90cc069f942fa07cee",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C18",
-      "is_main": false,
-      "informal_statement": "Pure-kernel base certificate for `q = 17`: unconditionally, `(1 : ℚ) ∈ Wq 17 ∧ ∀ r ≤ 89, r.Prime → r ≠ 17 → r ∈ Aset 17 ∧ r ∈ Bset 17`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q17",
-      "lean_statement_sha256": "72b27a43ad2642402d7814fdf5ac3243c058d51863cc15a9a1bf1767dec920d6",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C19",
-      "is_main": false,
-      "informal_statement": "Pure-kernel base certificate for `q = 19`: unconditionally, `(1 : ℚ) ∈ Wq 19 ∧ ∀ r ≤ 79, r.Prime → r ≠ 19 → r ∈ Aset 19 ∧ r ∈ Bset 19`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q19",
-      "lean_statement_sha256": "b1b4dee683e84caaa91d5d37e512c93be1eecbb613a25189a5b2c2626328d88b",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C20",
-      "is_main": false,
-      "informal_statement": "Pure-kernel base certificate for `q = 23`: unconditionally, `(1 : ℚ) ∈ Wq 23 ∧ ∀ r ≤ 229, r.Prime → r ≠ 23 → r ∈ Aset 23 ∧ r ∈ Bset 23`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q23",
-      "lean_statement_sha256": "76161e342fed34aff6a554c8f4ae4f9d802320fe4dcbdf483d9ee48f77ddc5ed",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C21",
-      "is_main": false,
-      "informal_statement": "Pure-kernel base certificate for `q = 29`: unconditionally, `(1 : ℚ) ∈ Wq 29 ∧ ∀ r ≤ 503, r.Prime → r ≠ 29 → r ∈ Aset 29 ∧ r ∈ Bset 29`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q29",
-      "lean_statement_sha256": "8fddd7b1f7baab874d53ae7a51d9d536766bfcc0fc4c56b1b3ee5bc0c4449969",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C22",
-      "is_main": false,
-      "informal_statement": "Pure-kernel base certificate for `q = 31`: unconditionally, `(1 : ℚ) ∈ Wq 31 ∧ ∀ r ≤ 599, r.Prime → r ≠ 31 → r ∈ Aset 31 ∧ r ∈ Bset 31`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.baseCert_q31",
-      "lean_statement_sha256": "561d10b048236113e420e00a1250a86bc1e55f8e438e30376b3abc5f91cdc50c",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C23",
-      "is_main": false,
-      "informal_statement": "Pure-kernel sharpened witness-range certificate for `q = 3`: unconditionally, `WitnessRangeHypSharp 3 31` holds, certifying both a P-witness and an I-witness for all 3,934 primes `p` in `(31, 37,249)` (`P_sharp 3 = 37,249`).",
-      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q3_sharp",
-      "lean_statement_sha256": "027616f35651bfb4c052c3e2a3f69970599b6201b63f3157b1c9cef34ce206b8",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.witnessRange_q3_sharp_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C24",
-      "is_main": false,
-      "informal_statement": "Pure-kernel sharpened witness-range certificate for `q = 5`: unconditionally, `WitnessRangeHypSharp 5 29` holds, certifying both a P-witness and an I-witness for all 9,845 primes `p` in `(29, 103,041)` (`P_sharp 5 = 103,041`).",
-      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q5_sharp",
-      "lean_statement_sha256": "068873b785a43c0994aab1e1613940a6082863cb250c380ac882f342c56de242",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.witnessRange_q5_sharp_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C25",
-      "is_main": false,
-      "informal_statement": "Pure-kernel sharpened witness-range certificate for `q = 7`: unconditionally, `WitnessRangeHypSharp 7 61` holds, certifying both a P-witness and an I-witness for all 18,090 primes `p` in `(61, 201,601)` (`P_sharp 7 = 201,601`).",
-      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q7_sharp",
-      "lean_statement_sha256": "85833957dba03a36c2132e71c64ae8c784581be39d20c0bd386e7c85eb2807ae",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.witnessRange_q7_sharp_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C26",
-      "is_main": false,
-      "informal_statement": "Pure-kernel sharpened witness-range certificate for `q = 11`: unconditionally, `WitnessRangeHypSharp 11 43` holds, certifying both a P-witness and an I-witness for all 75,222 primes `p` in `(43, 954,529)` (`P_sharp 11 = 954,529`).",
-      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q11_sharp",
-      "lean_statement_sha256": "080d471b37096ede34cb1a64effde4fa241bd54706c88840eb35b0994fc9a1f3",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.witnessRange_q11_sharp_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C27",
-      "is_main": false,
-      "informal_statement": "Pure-kernel sharpened witness-range certificate for `q = 13`: unconditionally, `WitnessRangeHypSharp 13 71` holds, certifying both a P-witness and an I-witness for all 133,248 primes `p` in `(71, 1,774,224)` (`P_sharp 13 = 1,774,224`).",
-      "lean_theorem": "CaraianiSemigroupChallenge.witnessRange_q13_sharp",
-      "lean_statement_sha256": "9e75c4bd74956ea5b79ef20f57925337e92c4a8cc13fc507cab45d4d737e8924",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.witnessRange_q13_sharp_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C28",
-      "is_main": false,
-      "informal_statement": "Proposition 14 (The group generated): assuming `ElliottKishThm2`, for every odd prime `q`, (i) for all `u : ℚˣ`, `(u : ℚ) ∈ GPrimeSet q ↔ u ∈ Subgroup.closure {v : ℚˣ | (v : ℚ) = hGen ∨ ∃ m : ℕ, Odd m ∧ ¬ q ∣ m ∧ (v : ℚ) = gGen q m}`, and (ii) for all `u : ℚˣ`, `0 < (u : ℚ) ↔ u ∈ Subgroup.closure {v : ℚˣ | (v : ℚ) ∈ WqGenSet q}`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.proposition9_group_generated",
-      "lean_statement_sha256": "376b87baf3a59cb7986da1a4c0f94b7b061433d1212f214588a009711e2034d9",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.proposition9_group_generated_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C29",
-      "is_main": true,
-      "informal_statement": "Theorem 6 (Duality): assuming `WeilKloostermanBound` and `ElliottKishThm2`, for every odd prime `q`, `(WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q) ↔ ∀ f : ℚ → ℝ, IsStateFn q f → ∀ x ∈ GPrimeSet q, f x = 0`.",
-      "lean_theorem": "CaraianiSemigroupChallenge.theorem10_duality",
-      "lean_statement_sha256": "648540b402cf56fc6343c2f419e38113fd0998161d94400175f14b08d3966bb4",
-      "nonvacuous_witness": "CaraianiSemigroupSanity.theorem10_duality_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "E1",
-      "is_main": false,
-      "informal_statement": "Exhaustive certification of `WitnessRangeHypSharp_q17` (336,888 primes in `(89, 4,822,416)`), `WitnessRangeHypSharp_q19` (497,058 primes in `(79, 7,322,436)`), `WitnessRangeHypSharp_q23` (972,065 primes in `(229, 15,023,376)`), `WitnessRangeHypSharp_q29` (2,209,699 primes in `(503, 36,096,064)`), and `WitnessRangeHypSharp_q31` (2,802,366 primes in `(599, 46,485,124)`) — totaling 6,818,076 primes and 48,055,880 odd composites — together with exact non-existence of P- or I-witnesses for the companion paper's listed small exception primes `p ≤ y(q)` in Proposition 16 (`prop_certs`), is reported in the companion archive as verified externally by the deterministic 128-bit C verifier reported external computations (not included in this standalone package) (not shipped in this standalone Lean package; `external_compute_scale`: 28.37× more primes than Theorem 4's 240,339 kernel-checked primes and a 2,914-decimal-digit primorial up to `⌊√46,485,124⌋ = 6818`; pure-kernel Lean 4 reduction without `native_decide` was not attempted or benchmarked at this scale, so these ranges remain explicit `Prop` hypotheses; see `CaraianiSemigroup/BARRIERS.md`).",
-      "lean_theorem": "",
-      "fidelity": "unformalized",
-      "counts_as_lean": false,
-      "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Exhaustive witness certification of 6,818,076 primes plus 48,055,880 odd-composite rejections across q in {17, 19, 23, 29, 31} (28.37x the 240,339 primes Theorem 4 already checks in the kernel), with composite rejection by gcd against a 2,914-decimal-digit primorial of the 875 odd primes up to 6818 = floor(sqrt(46,485,124)); reported in the companion archive as verified by the external deterministic 128-bit C verifier reported external computations (not included in this standalone package), together with the prop_certs small-prime exception lists (documented in CaraianiSemigroup/BARRIERS.md). Neither the external C verifier nor an execution receipt is pinned in this standalone Lean package, and the witness search was not re-run inside Lean."
-    }
-  ],
-  "footgun_signoffs": [
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.Bset",
-      "justification": "(n : Q)^-1 is guarded by the conjunct 0 < n in the same set-builder, so Rat's 0^-1 = 0 junk is never reached; 1/n is the genuine reciprocal."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CaraianiSemigroupChallenge.ElliottKishThm2",
-      "justification": "Delta := a*B - A*b is computed in Z (casts of a, A to Z), genuine signed subtraction, not Nat. The flagged Int.toNat on (a*n + b) and (A*n + B) is guarded by 0 < a*n + b and 0 < A*n + B in the same conjunct for every n >= N0, so toNat is faithful wherever the functional equation is imposed. delta = natAbs of a product of nonzero integers (a, A >= 1, gcd >= 1, Delta != 0), so delta >= 6 and ZMod delta is a genuine modulus."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.IsIWitness",
-      "justification": "Nat floor division (2*D*m - 1)/(p*q) follows the conjunct (p*q) | (2*D*m - 1) in the same definition, so it is the exact cofactor k with k*p*q = 2Dm - 1; if p*q = 0 the divisibility conjunct is false (2Dm - 1 >= 1), so no 0-division value is ever used."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CaraianiSemigroupChallenge.IsIWitness",
-      "justification": "2*D*m - 1 in Nat is guarded by the conjuncts 1 <= D and 1 <= m of the same definition, so 2Dm >= 2 and the subtraction is exact (value >= 1)."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.IsPWitness",
-      "justification": "(q*s1*s2 + 1)/(2*p) is Nat floor division preceded by the conjunct (2*p) | (q*s1*s2 + 1), so it is the exact quotient k with 2pk = q s1 s2 + 1; the bound s1 < p forces p >= 2, so 2p != 0."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CaraianiSemigroupChallenge.R_I_sharp",
-      "justification": "Nat.sqrt is the intended floor square root (docstring and ledger write floor(sqrt(32 q^4)) + floor(sqrt(64 q^3)) + 2); it is total on Nat with no junk value. Values recomputed with math.isqrt for q = 3..31 (e.g. R_I_sharp 3 = 93, 11 = 977, 13 = 1332, 31 = 6818)."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.WeakQxPlusOneConj21",
-      "justification": "(n : Q)^-1 is guarded by the hypothesis 0 < n, so the 0^-1 = 0 junk is excluded and the statement is 1/n in Wq q for every positive n."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CaraianiSemigroupChallenge.WeilKloostermanBound",
-      "justification": "Real.sqrt (p : R) is applied only under p.Prime and p != 2, so p >= 3 > 0 and the value is the genuine square root (no clamp at 0)."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.WqAugGenSet",
-      "justification": "(q : Q)^-1 would be junk 0 only for q = 0, but every theorem using WqAug / WqAugFull assumes q.Prime; (r : Q)^-1 is taken only for r.Prime. All inverses are genuine reciprocals on the guarded domain."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CaraianiSemigroupChallenge.fejerWeight",
-      "justification": "L - t.natAbs in Nat is evaluated only in the branch t.natAbs < L of the if, so it is exact; otherwise the value is 0. This is max(L - |t|, 0) as intended."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.gGen",
-      "justification": "Rat division by 2*m is junk only at m = 0. Every use supplies m >= 1: WqGenSet and proposition9 require Odd m; lemmaB uses s1*s2 with 1 <= s1, s2 and k*p with k > 0 and p prime (and proves Odd (k*p)); IsStateFn quantifies over odd m."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.hGen",
-      "justification": "Literal 1/2 in Q; the denominator is the nonzero constant 2."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.hyperbolaErr",
-      "justification": "Real division by (p : R)^2 is junk only at p = 0; hyperbolaErr is used solely in lemma2_twisted_hyperbola under p.Prime (so p >= 3 there)."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CaraianiSemigroupChallenge.hyperbolaErr",
-      "justification": "Real.sqrt (p : R) of a natural cast is never negative; in its only use p is an odd prime, so the genuine root is taken."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CaraianiSemigroupChallenge.hyperbolaErr",
-      "justification": "Static false positive: (p : R) * (L : R) - f is subtraction in R after casting, genuine signed arithmetic, not Nat subtraction. In lemma2 the factors are nonnegative anyway since |z_i| <= L_i^2 <= p L_i."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.kloostermanSum",
-      "justification": "Real division by (p : R) with [NeZero p], so p >= 1; the inverse is x^-1 in the unit group (ZMod p)^x, never Inv on a zero element. The val/p form is the classical K(u, v; p) by 1-periodicity of eAdd, and is valid for the composite modulus q^2 used in lemma_composite_kloosterman_l1."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.lemma1_fejer_all",
-      "justification": "(h : R)/(p : R) is under the hypothesis 0 < p; L^2/q, q/4 and (c*j)/q are under 2 <= q. All real divisors are nonzero on the guarded domain."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CaraianiSemigroupChallenge.lemma1_fejer_all",
-      "justification": "Static false positive: (ab.1 : Z) - (ab.2 : Z) is subtraction in Z after casting, a genuine signed difference; Icc (-(L : Z)) (L : Z) likewise uses Z negation."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
-      "justification": "Complex division by (p : C)^2 with p prime, hence nonzero, so the main term (p - 1) z1 z2 / p^2 is the genuine density term."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CaraianiSemigroupChallenge.lemma2_twisted_hyperbola",
-      "justification": "The Nat subtraction (p - 1 : N) is exact because p is prime (p >= 2, indeed p >= 3 with p != 2); the flagged tau_i - (L_i : Z) is subtraction in Z (signed interval endpoints), not Nat."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.lemmaB_steps_full",
-      "justification": "k := (q*s1*s2 + 1)/(2*p) and k := (2*D*m - 1)/(p*q) are Nat floor divisions under the corresponding divisibility hypotheses, hence exact; k^-1, D^-1, m^-1 in Q are genuine because the theorem proves 0 < k and assumes 1 <= D, 1 <= m; gGen arguments s1*s2 >= 1 and k*p (proved odd) are nonzero."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CaraianiSemigroupChallenge.lemmaB_steps_full",
-      "justification": "2*D*m - 1 in Nat under the binders 1 <= D and 1 <= m, so 2Dm >= 2 and the subtraction is exact."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.lemmaS_order_unit_state",
-      "justification": "Inv.inv here is the group inverse of the CommGroup G (u^-1, x^-1); there is no zero element and no junk value."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
-      "justification": "Real division by Real.sqrt 2 > 0 in the q^2 L1 bound; no zero divisor."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
-      "justification": "Real.sqrt (q : R) with q prime (q >= 3) and Real.sqrt 2 are square roots of positive reals; no clamping."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1",
-      "justification": "Static false positive: ((q : R) - 1) is real subtraction after casting, equal to q - 1 >= 2 for an odd prime q; not Nat subtraction."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CaraianiSemigroupChallenge.theorem3_caraiani_adjoin_q_sharp",
-      "justification": "P_sharp q - 1 in Nat: P_sharp q = max((64q + 1)^2, R_I_sharp(q)^2) >= 1, so the subtraction is exact and hB says exactly B >= P*(q) - 1 (every prime r < P*(q) is <= B)."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CaraianiSemigroupChallenge.theorem3_caraiani_large_Wq_sharp",
-      "justification": "P_sharp q - 1 in Nat: P_sharp q >= (64q + 1)^2 >= 1, so the subtraction is exact and the threshold hypothesis is the intended B >= P*(q) - 1."
-    }
-  ],
-  "shipped_source_files": 58
+  ]
 }

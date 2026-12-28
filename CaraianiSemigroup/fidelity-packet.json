@@ -32,6 +32,12 @@
       "value_typed": "∀ (a A : ℕ) (b B : ℤ),\n  0 < a →\n    0 < A →\n      have Δ := (↑a : ℤ) * B - (↑A : ℤ) * b;\n      Δ ≠ 0 →\n        have δ := (6 * (↑((↑a : ℤ).gcd (↑A : ℤ)) : ℤ) * ((↑a : ℤ) * (↑A : ℤ)) ^ 2 * Δ ^ 3).natAbs;\n        ∀ (g : ℕ → ℂ) (c : ℂ),\n          g 1 = 1 →\n            (∀ (m n : ℕ), g (m * n) = g m * g n) →\n              (∀ (n : ℕ), 1 ≤ n → ‖g n‖ = 1) →\n                c ≠ 0 →\n                  (∃ (N₀ : ℕ),\n                      ∀ (n : ℕ),\n                        N₀ ≤ n →\n                          0 < (↑a : ℤ) * (↑n : ℤ) + b ∧\n                            0 < (↑A : ℤ) * (↑n : ℤ) + B ∧\n                              g ((↑a : ℤ) * (↑n : ℤ) + b).toNat = c * g ((↑A : ℤ) * (↑n : ℤ) + B).toNat) →\n                    ∃ (ψ : DirichletCharacter ℂ δ),\n                      ∀ (p : ℕ), Nat.Prime p → ¬p ∣ δ → g p = (ψ : ZMod δ → ℂ) (↑p : ZMod δ)"
     },
     {
+      "kind": "def",
+      "name": "CaraianiSemigroupChallenge.ExactExceptionsBelow",
+      "type": "ℕ → ℕ → Finset ℕ → Prop",
+      "value": "fun (q Y : ℕ) (E : Finset ℕ) =>\n  ∀ p < Y,\n    Nat.Prime p →\n      p ≠ 2 →\n        p ≠ q → (¬CaraianiSemigroupChallenge.HasPWitness q p ∨ ¬CaraianiSemigroupChallenge.HasIWitness q p ↔ p ∈ E)"
+    },
+    {
       "cast_targets": [
         "Nat.cast : ℕ → ℤ"
       ],
@@ -581,6 +587,56 @@
       "statement": "CaraianiSemigroupChallenge.ElliottKishThm2 → ∀ {q : ℕ}, Nat.Prime q → Odd q → (∀ (u : ℚˣ), ↑u ∈ CaraianiSemigroupChallenge.GPrimeSet q ↔ u ∈ Subgroup.closure {v : ℚˣ | ↑v = CaraianiSemigroupChallenge.hGen ∨ ∃ (m : ℕ), Odd m ∧ ¬q ∣ m ∧ ↑v = CaraianiSemigroupChallenge.gGen q m}) ∧ ∀ (u : ℚˣ), 0 < ↑u ↔ u ∈ Subgroup.closure {v : ℚˣ | ↑v ∈ CaraianiSemigroupChallenge.WqGenSet q}",
       "statement_sha256": "376b87baf3a59cb7986da1a4c0f94b7b061433d1212f214588a009711e2034d9",
       "statement_typed": "CaraianiSemigroupChallenge.ElliottKishThm2 → ∀ {q : ℕ}, Nat.Prime q → Odd q → (∀ (u : ℚˣ), (↑u : ℚ) ∈ CaraianiSemigroupChallenge.GPrimeSet q ↔ u ∈ Subgroup.closure {v : ℚˣ | (↑v : ℚ) = CaraianiSemigroupChallenge.hGen ∨ ∃ (m : ℕ), Odd m ∧ ¬q ∣ m ∧ (↑v : ℚ) = CaraianiSemigroupChallenge.gGen q m}) ∧ ∀ (u : ℚˣ), 0 < (↑u : ℚ) ↔ u ∈ Subgroup.closure {v : ℚˣ | (↑v : ℚ) ∈ CaraianiSemigroupChallenge.WqGenSet q}"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.table1_q11",
+      "statement": "CaraianiSemigroupChallenge.ExactExceptionsBelow 11 (CaraianiSemigroupChallenge.P_sharp 11) {3, 5, 7, 17, 19, 41, 43}",
+      "statement_sha256": "a3029dc824cd4d05703c5e081d3d9f3f3c01b5d2e511572b9a49e353757a1a3e"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.table1_q13",
+      "statement": "CaraianiSemigroupChallenge.ExactExceptionsBelow 13 (CaraianiSemigroupChallenge.P_sharp 13) {3, 5, 7, 17, 19, 31, 37, 71}",
+      "statement_sha256": "6e8c6d1d7e172f86e2f215f7ba22652866de16aa44ee52e0a214ab4a4e2cbe9a"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.table1_q17",
+      "statement": "CaraianiSemigroupChallenge.ExactExceptionsBelow 17 90 {3, 5, 7, 11, 13, 19, 31, 41, 43, 61, 73, 89}",
+      "statement_sha256": "74bffde4563829fbde13f000c4c820a6bf22470daef658379ce69634199300d9"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.table1_q19",
+      "statement": "CaraianiSemigroupChallenge.ExactExceptionsBelow 19 80 {3, 5, 7, 11, 13, 17, 23, 31, 43, 47, 71, 79}",
+      "statement_sha256": "d5983f3ccbf2b0daca9f153ace100fc82f81763511f343e9514c554d8787f158"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.table1_q23",
+      "statement": "CaraianiSemigroupChallenge.ExactExceptionsBelow 23 230 {3, 5, 7, 11, 13, 17, 19, 29, 37, 41, 43, 47, 53, 59, 67, 83, 109, 151, 229}",
+      "statement_sha256": "3e622872220c9dd71dd6f4dde98bba6f095daac61356a33857ee4869fd01863e"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.table1_q29",
+      "statement": "CaraianiSemigroupChallenge.ExactExceptionsBelow 29 504 {3, 5, 7, 11, 13, 17, 19, 23, 31, 37, 43, 53, 59, 71, 73, 79, 83, 101, 113, 149, 163, 167, 191, 193, 197, 503}",
+      "statement_sha256": "7a827b8ae41432f018ca4e6e6babfa759da4d67641474303797e32be60fa1f57"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.table1_q3",
+      "statement": "CaraianiSemigroupChallenge.ExactExceptionsBelow 3 (CaraianiSemigroupChallenge.P_sharp 3) {5, 7, 11, 13, 23, 31}",
+      "statement_sha256": "e250b58acb4a28ee3d12edf5aeaad363dff2005809caf6538eec3188147cb986"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.table1_q31",
+      "statement": "CaraianiSemigroupChallenge.ExactExceptionsBelow 31 600 {3, 5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 43, 53, 67, 71, 73, 103, 127, 131, 599}",
+      "statement_sha256": "c33b94c6a68b115292ff611291ad957dd009e7693c953b63a0c62689378d60ab"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.table1_q5",
+      "statement": "CaraianiSemigroupChallenge.ExactExceptionsBelow 5 (CaraianiSemigroupChallenge.P_sharp 5) {3, 7, 11, 13, 23, 29}",
+      "statement_sha256": "d9e1030406ef45f4d75b0a01c2e094306c592a023713d2a15af9f08ec568f4e9"
+    },
+    {
+      "name": "CaraianiSemigroupChallenge.table1_q7",
+      "statement": "CaraianiSemigroupChallenge.ExactExceptionsBelow 7 (CaraianiSemigroupChallenge.P_sharp 7) {3, 5, 11, 13, 17, 19, 31, 43, 59, 61}",
+      "statement_sha256": "bfc5867721499eab520ed09fea850691cbbcadc1890ed1bf54d0d9c2a57c21d1"
     },
     {
       "name": "CaraianiSemigroupChallenge.theorem10_duality",

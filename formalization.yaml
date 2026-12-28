@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Largeness and finite reduction for Caraiani's multiplicative semigroups"
-  description: "Assuming Weil's bound, Caraiani's multiplicative semigroup W_q is large for every odd prime q: for B >= P^*(q) - 1, W_q[B] contains all positive rationals with reduced numerator prime to q. Combining a Weil-dependent twisted hyperbola estimate modulo p with character expansion modulo q (P-step) and composite-modulus Fourier expansion modulo q and q^2 (sharpened I-step), we show p and 1/p admit smaller-factor witnesses for every prime p >= P^*(q) = 32q^4 + O(q^{7/2}). Caraiani's Conjectures 2.1 and 2.2 reduce to membership of 1, r, 1/r in W_q for primes r < P^*(q), r != q. Under Weil's bound, pure-kernel Lean 4 proofs settle q = 3, 5, 7, 11, 13 (240,339 witness primes); for q = 17, 19, 23, 29, 31, Lean discharges the base certificates and reduces settlement under Weil's bound to five witness-range hypotheses whose C verification is reported in the companion archive. Assuming also Elliott-Kish Theorem 2, failure for q is equivalent to a nonzero completely additive state on positive integers prime to q. The general case remains open. Companion page and archive: https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq"
+  description: "Assuming Weil's bound, Caraiani's multiplicative semigroup W_q is large for every odd prime q: for B >= P^*(q) - 1, W_q[B] contains all positive rationals with reduced numerator prime to q. Combining a Weil-dependent twisted hyperbola estimate modulo p with character expansion modulo q (P-step) and composite-modulus Fourier expansion modulo q and q^2 (sharpened I-step), we show p and 1/p admit smaller-factor witnesses for every prime p >= P^*(q) = 32q^4 + O(q^{7/2}). Caraiani's Conjectures 2.1 and 2.2 reduce to membership of 1, r, 1/r in W_q for primes r < P^*(q), r != q. Under Weil's bound, pure-kernel Lean 4 proofs settle q = 3, 5, 7, 11, 13 (240,339 witness primes); for q = 17, 19, 23, 29, 31, Lean discharges the base certificates and reduces settlement under Weil's bound to five witness-range hypotheses whose C verification is reported in the companion paper. Assuming also Elliott-Kish Theorem 2, failure for q is equivalent to a nonzero state on positive rationals with reduced numerator and denominator prime to q. The general case remains open. Companion page: https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24734857"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research preprint (version 4). It states and proves in writing the compared statements of this package (Lemma 15 in the case G = G'_q), and the Lean 4 library formalizes them (Main results: 5 of 6 compared in Lean, 83% [Theorems 1-4 and Theorem 6], plus partial kernel base-certificate discharge for Theorem 5; 12 of 15 non-open numbered statements compared in Challenge.lean [80%] and 13 of 15 proved in CaraianiSemigroup [87%], including Lemma 10 in Defs.lean, with Theorem 5 witness ranges for q = 17..31 checked by external C replay; see CaraianiSemigroup/BARRIERS.md). No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq."
+    note: "Companion research preprint. It states and proves in writing the compared statements of this package, and the Lean 4 library formalizes them (Main results: 0 of 6 compared in Lean with no assumed result + 5 conditional given Weil's bound for Kloosterman sums [Theorems 1-4 and Theorem 6; Theorem 6 also given Elliott-Kish Theorem 2], plus partial kernel base-certificate discharge for Theorem 5; 12 of 15 non-open numbered statements compared in Challenge.lean and 13 of 15 proved in CaraianiSemigroup, 6 with no assumed result and 7 conditionally, including Lemma 10 in Defs.lean). In Lean, Theorem 5 takes the witness ranges y(q) < p < P^*(q) for q = 17, 19, 23, 29, 31 as explicit hypotheses. The repository's 128-bit C program `paper/certificates/check_witnesses_full.c` verified these five ranges outside Lean. Lean does not check the computation (see CaraianiSemigroup/BARRIERS.md). No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq."
   - title: "Multiplicative semigroups related to the 3x+1 problem"
     authors:
       - "Ana Caraiani"
@@ -39,7 +39,7 @@ sources:
       - "Jeffrey C. Lagarias"
     id: "doi:10.1016/j.jnt.2005.06.010"
     type: paper
-    location: "J. Number Theory 117 (2006), 146-159"
+    location: "J. Number Theory 117 (2006), 146-159 (arXiv:math/0411140)"
     relationship: independently-proves
     author_endorsement: not-contacted
     note: "Establishes the q = 3 case (Theorem 1.1) of the weak 3x+1 multiplicative semigroup conjecture, which theorem4_pure_kernel_primes independently proves (modulo Weil's bound) via the sharpened Step Theorem and kernel certificates."
@@ -51,7 +51,7 @@ sources:
     location: "Amer. Math. Monthly 113 (2006), no. 2, 97-108 (arXiv:math/0411141)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Introduces the wild semigroup (Caraiani's W_3) and certifies by explicit generator identities (Example 2.2 and Table 1, computed by Allan Wilks) that every prime 5 <= p <= 47 lies in it; baseCert_q3 independently proves these memberships for p <= 31 in Lean's kernel, and theorem4_pure_kernel_primes (modulo Weil's bound) proves W_3 = {x in Q_{>0} | 3 does not divide x.num} (WqTargetSet 3), the conclusion of his conditional Theorem 3.5 at q = 3 (his unconditional Theorem 3.1, that there are infinitely many wild numbers, follows from it by an argument not formalized here). Preprint: https://arxiv.org/abs/math/0411141 (arXiv:math/0411141v2, 11 pp., read in full; Monthly typeset PDF not fetched)."
+    note: "Introduces the wild semigroup (Caraiani's W_3) and gives explicit generator products for the primes 5 <= p <= 47, each times a power of 2 (Example 2.2 and Table 1, computed by Allan Wilks), which place these primes in it (in arXiv:math/0411141v2, p. 6, the printed product for 13 equals 30056/121; with exponent 1 instead of 3 on g(5) it equals the needed 104 = 2^3*13; whether the published version has the same print was not checked); baseCert_q3 independently proves these memberships for p <= 31 in Lean's kernel, and theorem4_pure_kernel_primes (modulo Weil's bound) proves W_3 = {x in Q_{>0} | 3 does not divide x.num} (WqTargetSet 3), the conclusion of his conditional Theorem 3.5 at q = 3 (his unconditional Theorem 3.1, that there are infinitely many wild numbers, follows from it by an argument not formalized here). Preprint: https://arxiv.org/abs/math/0411141 (arXiv:math/0411141v2, 11 pp., read in full; Monthly typeset PDF not fetched)."
   - title: "Rank functions and K_0 of regular rings"
     authors:
       - "K. R. Goodearl"
@@ -70,7 +70,7 @@ sources:
     location: "Proceedings of the National Academy of Sciences 34 (1948), no. 5, 204-207"
     relationship: background
     author_endorsement: n/a
-    note: "Source of the classical Kloosterman sum bound |K(u,v;p)| <= 2 sqrt(p), taken as the explicit Prop parameter WeilKloostermanBound rather than proved in Mathlib; bibliographic record verified, PMC full text behind an automated download challenge."
+    note: "Source of the classical Kloosterman sum bound |K(u,v;p)| <= 2 sqrt(p) for odd primes p and nonzero residues u and v modulo p, taken as the explicit Prop parameter WeilKloostermanBound rather than proved in Mathlib; bibliographic record verified, PMC full text behind an automated download challenge."
   - title: "Harmonic analysis on the positive rationals. Determination of the group generated by the ratios (an+b)/(An+B)"
     authors:
       - "P. D. T. A. Elliott"
@@ -78,9 +78,9 @@ sources:
     id: "doi:10.1112/S0025579317000304"
     type: paper
     location: "Mathematika 63 (2017), no. 3, 919-943"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Source of the classical character-sum theorem parameterized explicitly as ElliottKishThm2 in CaraianiSemigroup/Duality.lean (arXiv:1602.03263v1 read in full; typeset Mathematika edition unexamined, published modulus taken from the 2023 restatement)."
+    note: "Proposition 14 (proposition9_group_generated) applies the unit-circle case of Theorem 2, as quoted in Elliott and Kish (2023), p. 1, through the explicit Lean hypothesis ElliottKishThm2. The preprint arXiv:1602.03263v1 was read in full. The published Mathematika text was not read."
   - title: "Harmonic analysis on the positive rationals: computation of character sums"
     authors:
       - "P. D. T. A. Elliott"
@@ -88,9 +88,9 @@ sources:
     id: "doi:10.1007/s11139-021-00488-7"
     type: paper
     location: "Ramanujan J. 61 (2023), 237-250 (arXiv:1906.10060)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Quotes on p. 1 the explicit modulus 6(a,A)(aA)^2 Delta^3 used in the prime-3 duality repair in CaraianiSemigroup/Duality.lean. Preprint: https://arxiv.org/abs/1906.10060 (arXiv:1906.10060v2, 7 pp., read in full; Springer typeset PDF not fetched)."
+    note: "The restatement of the 2017 Theorem 2 on p. 1 gives the modulus |6(a,A)(aA)^2 Delta^3| used in ElliottKishThm2. For odd primes q, Proposition 14 (proposition9_group_generated) specializes this modulus to 24q^10. Theorem 6 (theorem10_duality) uses Proposition 14. The preprint arXiv:1906.10060v2 was read in full. Springer's typeset text was not read."
   - title: "The 3x+1 problem: an overview"
     authors:
       - "Jeffrey C. Lagarias"
@@ -127,27 +127,37 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Refutes a constant-divisor-probability heuristic for the exception bound y(q) via Theorem 1 and Corollary 2; Abstract and Section 1 of arXiv:math/0401223v5 read."
-  - title: "REU F2F: Benchmarking Coding Agents on Formalized Undergraduate Research Problems"
+  - title: "ReuF2F: Benchmarking Coding Agents on Formalized Undergraduate Research Problems"
     authors:
-      - "Z. Zheng"
-      - "Y. Liu"
-      - "Y. Zhao"
+      - "Zeyu Zheng"
+      - "Yiyang Liu"
+      - "Yuyang Zhao"
+      - "Congmin Zheng"
+      - "Jiachen Zhu"
+      - "Jianian Chen"
+      - "Kangning Zhang"
+      - "Kayue Daniel Wong"
+      - "Lingyu Yang"
+      - "Rong Shan"
+      - "Shihao Chen"
+      - "Thomas Zhu"
+      - "Wentao Zhang"
+      - "Xiaopeng Li"
+      - "Yan Hu"
+      - "Yongxi Lin"
+      - "Yuxiang Chen"
+      - "Zhuoying Ou"
+      - "Jianghao Lin"
+      - "Jeremy Avigad"
+      - "Prasad Tetali"
+      - "Jingbang Chen"
+      - "Sean Welleck"
     id: "arXiv:2610.27046"
     type: paper
     location: "arXiv:2610.27046 (2026); companion repo https://github.com/cmu-l3/reuF2F"
     relationship: background
     author_endorsement: not-contacted
-    note: "Formalizes Caraiani's Conjecture 2.1 in https://github.com/cmu-l3/reuF2F/blob/main/lean/reuF2F/caraiani2010multiplicative.lean and encourages the community not to release benchmark solutions publicly; arXiv:2610.27046v1 (21 pp.) read in full."
-  - title: "The 3x+1 semigroup"
-    authors:
-      - "David Applegate"
-      - "Jeffrey C. Lagarias"
-    id: "doi:10.1016/j.jnt.2005.06.010"
-    type: paper
-    location: "J. Number Theory 117 (2006), 146-159 (arXiv:math/0411140)"
-    relationship: independently-proves
-    author_endorsement: not-contacted
-    note: "Establishes the q = 3 case (Theorem 1.1) of the weak 3x+1 multiplicative semigroup conjecture, which theorem4_pure_kernel_primes independently proves (modulo Weil's bound) via the sharpened Step Theorem and kernel certificates."
+    note: "States Caraiani's Conjecture 2.1 as an unproved Lean benchmark in https://github.com/cmu-l3/reuF2F/blob/main/lean/reuF2F/caraiani2010multiplicative.lean and encourages the community not to release benchmark solutions publicly; arXiv:2610.27046v1 (21 pp.) read in full."
   - title: "Variants of the 3N+1 conjecture and multiplicative semigroups"
     authors:
       - "Hershel M. Farkas"
@@ -170,10 +180,10 @@ sources:
 related_formalizations:
   - id: "https://github.com/cmu-l3/reuF2F/blob/main/lean/reuF2F/caraiani2010multiplicative.lean"
     relationship: independent
-    note: "Companion Lean 4 benchmark repository of Zheng, Liu, and Zhao (arXiv:2610.27046, 2026; https://github.com/cmu-l3/reuF2F), which states Caraiani's Conjecture 2.1 as an unproved benchmark entry (sorry). This package neither imports nor references reuF2F and proves Caraiani's Section 1 largeness conjecture for every odd prime q (Theorem 3, modulo WeilKloostermanBound), finite reduction (Theorem 2), pure-kernel settlements for q in {3, 5, 7, 11, 13} (Theorem 4), and kernel base-certificate discharges for q in {17, 19, 23, 29, 31} (Theorem 5), while Conjecture 2.1 for general odd primes q remains open. Equivalence between the two repositories' Lean definitions has not been checked."
+    note: "The companion Lean 4 benchmark repository of ReuF2F: Benchmarking Coding Agents on Formalized Undergraduate Research Problems (arXiv:2610.27046, 2026, https://github.com/cmu-l3/reuF2F) states Caraiani's Conjecture 2.1 as an unproved benchmark entry (sorry). This package neither imports nor references reuF2F and proves Caraiani's Section 1 largeness conjecture for every odd prime q (Theorem 3, modulo WeilKloostermanBound), finite reduction (Theorem 2, modulo WeilKloostermanBound), pure-kernel settlements for q in {3, 5, 7, 11, 13} (Theorem 4, modulo WeilKloostermanBound), and kernel base-certificate discharges for q in {17, 19, 23, 29, 31} (Theorem 5), while Conjecture 2.1 for general odd primes q remains open. Equivalence between the two repositories' Lean definitions has not been checked."
 
 status:
-  scope: "Lean 4 + Mathlib formalization (55 library submodules in CaraianiSemigroup, 60 .lean files total, 291 public theorems and lemmas explicitly listed in CaraianiSemigroup/Verify.lean; zero sorry in Solution.lean and library modules, zero native_decide, standard axioms only; Challenge.lean intentionally holds 29 sorry placeholders per the Palomar Comparator interface). Unified companion paper coverage: Main results: 5 of 6 compared in Lean (83%, Theorems 1-4 and Theorem 6) plus partial kernel base-certificate discharge for Theorem 5 (theorem5_further_primes_of_witnesses); 12 of 15 non-open numbered statements compared in Challenge.lean (80%) and 13 of 15 proved in CaraianiSemigroup (87%, including Lemma 10 in Defs.lean, Proposition 14, and all other lemmas). Theorems 1-5 take Weil's 1948 Kloosterman bound as the explicit Prop hypothesis WeilKloostermanBound; Proposition 14 takes ElliottKishThm2 and Theorem 6 takes both WeilKloostermanBound and ElliottKishThm2 as explicit Prop hypotheses. All ten base certificates for q in {3, 5, 7, 11, 13, 17, 19, 23, 29, 31} and all 240,339 sharpened witness-interval primes for q in {3, 5, 7, 11, 13} are proved inside Lean 4's kernel; Theorem 5 witness ranges for q in {17, 19, 23, 29, 31} (6,818,076 primes) are parameterized as explicit Prop hypotheses WitnessRangeHypSharp_q17..q31 checked by external C replay (see CaraianiSemigroup/BARRIERS.md)."
+  scope: "Lean 4 + Mathlib formalization (56 library submodules in CaraianiSemigroup, 61 `.lean` files of the Lean project (without the copies in `paper/replay_inputs/lean/`), 314 public theorems and lemmas explicitly listed in CaraianiSemigroup/Verify.lean; zero sorry in Solution.lean and library modules, zero native_decide, standard axioms only; Challenge.lean intentionally holds 39 sorry placeholders per the Palomar Comparator interface). Unified companion paper coverage: Main results: 0 of 6 compared in Lean with no assumed result + 5 conditional given published results not yet in Mathlib (Theorems 1-4 and Theorem 6), plus partial kernel base-certificate discharge for Theorem 5 (theorem5_further_primes_of_witnesses); 12 of 15 non-open numbered statements compared in Challenge.lean and 13 of 15 proved in CaraianiSemigroup (6 with no assumed result and 7 conditionally, including Lemma 10 in Defs.lean, Proposition 14, and all other lemmas). Theorems 1-5 take Weil's 1948 Kloosterman bound as the explicit Prop hypothesis WeilKloostermanBound; Lemma 12 also takes WeilKloostermanBound; Proposition 14 takes ElliottKishThm2 and Theorem 6 takes both WeilKloostermanBound and ElliottKishThm2 as explicit Prop hypotheses. All ten base certificates for q in {3, 5, 7, 11, 13, 17, 19, 23, 29, 31} and all 240,339 sharpened witness-interval primes for q in {3, 5, 7, 11, 13} are proved inside Lean 4's kernel, as are the exception lists of Table 1 for all ten q (below P^*(q) for q <= 13 and up to y(q) for q >= 17); Theorem 5 witness ranges for q in {17, 19, 23, 29, 31} (6,818,076 primes) are parameterized as explicit Prop hypotheses WitnessRangeHypSharp_q17..q31. The repository's 128-bit C program `paper/certificates/check_witnesses_full.c` verified these five ranges outside Lean. Lean does not check the computation (see CaraianiSemigroup/BARRIERS.md)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -183,28 +193,28 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel and local Comparator checks (Palomar submission-pipeline checking is pending submission)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "The two published analytic-number-theory results used by the paper — Weil's bound for Kloosterman sums (Weil 1948) and Elliott-Kish (2017) Theorem 2 — are not in Mathlib and are passed explicitly as Prop hypotheses (WeilKloostermanBound and ElliottKishThm2) rather than declared as axioms. The 29 compared theorems in Challenge.lean cover Lemmas 8, 9, 11, 12, 13, and 15 (Lemma 10 / lemmaC_induction is proved unconditionally in CaraianiSemigroup/Defs.lean and verified in Verify.lean, and omitted from Challenge.lean solely because its standalone universal step hypothesis omits WeilKloostermanBound; see CaraianiSemigroup/BARRIERS.md), Proposition 14 (proposition9_group_generated), the five Lean-proved main theorems (Theorems 1-4 and Theorem 6 / theorem10_duality), the kernel base-certificate discharge for Theorem 5 (q in {17, 19, 23, 29, 31}, parameterized by WitnessRangeHypSharp_q17..q31 covering 6,818,076 C-verified primes), all ten pure-kernel base certificates (q = 3..31), and all five pure-kernel sharpened witness-range certificates (q = 3..13). Caraiani's Section 1 largeness conjecture asks for all of Q^* after adjoining finitely many generators (the sign needs -1), whereas theorem3_caraiani_adjoin_q_sharp establishes generation of Q_{>0} (adjoining -1 yields Q^* immediately). In Challenge.lean, Proposition 14 and Theorem 6 state the exact subgroup equalities and additive state criterion directly over GPrimeSet q without embedding tactic proof terms in a Subgroup carrier, and CaraianiSemigroup/ChallengeBridge.lean bridges them to CaraianiSemigroup.proposition9_group_generated and CaraianiSemigroup.theorem10_duality. In addition, lemmaS_order_unit_state is formalized for an arbitrary torsion-free commutative group G and submonoid M, strictly generalizing the paper's Lemma 15 (its specialization to G = G'_q and M the monoid of Lemma 15)."
+  divergences: "The two published analytic-number-theory results used by the paper — Weil's bound for Kloosterman sums (Weil 1948) and Elliott-Kish (2017) Theorem 2 — are not in Mathlib and are passed explicitly as Prop hypotheses (WeilKloostermanBound and ElliottKishThm2) rather than declared as axioms. The 39 compared theorems in Challenge.lean cover Lemmas 8, 9, 11, 12, 13, and 15 (Lemma 10 / lemmaC_induction is proved unconditionally in CaraianiSemigroup/Defs.lean and verified in Verify.lean, and omitted from Challenge.lean solely because its standalone universal step hypothesis omits WeilKloostermanBound; see CaraianiSemigroup/BARRIERS.md), Proposition 14 (proposition9_group_generated), the five Lean-proved main theorems (Theorems 1-4 and Theorem 6 / theorem10_duality), the kernel base-certificate discharge for Theorem 5 (q in {17, 19, 23, 29, 31}, parameterized by WitnessRangeHypSharp_q17..q31 as explicit hypotheses covering 6,818,076 primes), all ten pure-kernel base certificates (q = 3..31), all five pure-kernel sharpened witness-range certificates (q = 3..13), and the ten exception-list theorems of Table 1 (table1_q3..table1_q31). The repository's 128-bit C program `paper/certificates/check_witnesses_full.c` verified the five Theorem 5 witness ranges outside Lean. Lean does not check the computation. Caraiani's Section 1 largeness conjecture asks for all of Q^* after adjoining finitely many generators (the sign needs -1), whereas theorem3_caraiani_adjoin_q_sharp establishes generation of Q_{>0} (adjoining -1 yields Q^* immediately). In Challenge.lean, Proposition 14 and Theorem 6 state the exact subgroup equalities and additive state criterion directly over GPrimeSet q without embedding tactic proof terms in a Subgroup carrier, and CaraianiSemigroup/ChallengeBridge.lean bridges them to CaraianiSemigroup.proposition9_group_generated and CaraianiSemigroup.theorem10_duality. In addition, lemmaS_order_unit_state is formalized for an arbitrary torsion-free commutative group G and submonoid M, as in the paper's Lemma 15; Theorem 6 applies it to G = G'_q."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via CaraianiSemigroup/Verify.lean (291 public theorems and lemmas explicitly listed in CaraianiSemigroup/Verify.lean, zero sorry in Solution.lean and library modules, zero native_decide, standard axioms only), local 29-theorem Comparator kernel-Expr check against Challenge.lean (which intentionally holds 29 sorry placeholders), and Sanity.lean hypothesis-satisfiability and definition calibration suite. Mechanical Lean checking and automated editorial review will be recorded in Palomar's submission pipeline upon submission. An automated statement-fidelity assessment mapped the 29 formal Lean theorem statements against their informal mathematical statements; the pinned CaraianiSemigroup/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via CaraianiSemigroup/Verify.lean (314 public theorems and lemmas explicitly listed in CaraianiSemigroup/Verify.lean, zero sorry in Solution.lean and library modules, zero native_decide, standard axioms only), local 39-theorem Comparator kernel-Expr check against Challenge.lean (which intentionally holds 39 sorry placeholders), and Sanity.lean hypothesis-satisfiability and definition calibration suite. Mechanical Lean checking and automated editorial review will be recorded in Palomar's submission pipeline upon submission. An automated statement-fidelity assessment mapped the 39 formal Lean theorem statements against their informal mathematical statements; the pinned CaraianiSemigroup/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CaraianiSemigroupChallenge"
   theorems:
     - name: "lemma0_numerator_coprime"
-      informal: "Lemma 8: every x in W_q is positive and satisfies q does not divide x.num."
+      informal: "Lemma 8: for every prime q, every x in W_q is positive and satisfies q does not divide x.num."
     - name: "lemmaB_steps_full"
       informal: "Lemma 9: P-step and I-step algebraic identities and membership implications under the unrestricted hypotheses."
     - name: "lemma1_fejer_all"
@@ -257,6 +267,26 @@ alignment:
       informal: "Pure-kernel witness-range certificate for q = 11 covering all 75,222 primes in (43, 954,529)."
     - name: "witnessRange_q13_sharp"
       informal: "Pure-kernel witness-range certificate for q = 13 covering all 133,248 primes in (71, 1,774,224)."
+    - name: "table1_q3"
+      informal: "Proposition 16(b) for q = 3: the primes p < P^*(3) = 37,249 with p != 2 and p != 3 that lack a P-witness or an I-witness are exactly 5, 7, 11, 13, 23 and 31."
+    - name: "table1_q5"
+      informal: "Proposition 16(b) for q = 5: the primes p < P^*(5) = 103,041 with p != 2 and p != 5 that lack a P-witness or an I-witness are exactly 3, 7, 11, 13, 23 and 29."
+    - name: "table1_q7"
+      informal: "Proposition 16(b) for q = 7: the primes p < P^*(7) = 201,601 with p != 2 and p != 7 that lack a P-witness or an I-witness are exactly 3, 5, 11, 13, 17, 19, 31, 43, 59 and 61."
+    - name: "table1_q11"
+      informal: "Proposition 16(b) for q = 11: the primes p < P^*(11) = 954,529 with p != 2 and p != 11 that lack a P-witness or an I-witness are exactly 3, 5, 7, 17, 19, 41 and 43."
+    - name: "table1_q13"
+      informal: "Proposition 16(b) for q = 13: the primes p < P^*(13) = 1,774,224 with p != 2 and p != 13 that lack a P-witness or an I-witness are exactly 3, 5, 7, 17, 19, 31, 37 and 71."
+    - name: "table1_q17"
+      informal: "Table 1 for q = 17 up to y(17) = 89: the primes p <= 89 with p != 2 and p != 17 that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 19, 31, 41, 43, 61, 73 and 89."
+    - name: "table1_q19"
+      informal: "Table 1 for q = 19 up to y(19) = 79: the primes p <= 79 with p != 2 and p != 19 that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 23, 31, 43, 47, 71 and 79."
+    - name: "table1_q23"
+      informal: "Table 1 for q = 23 up to y(23) = 229: the primes p <= 229 with p != 2 and p != 23 that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 19, 29, 37, 41, 43, 47, 53, 59, 67, 83, 109, 151 and 229."
+    - name: "table1_q29"
+      informal: "Table 1 for q = 29 up to y(29) = 503: the primes p <= 503 with p != 2 and p != 29 that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 19, 23, 31, 37, 43, 53, 59, 71, 73, 79, 83, 101, 113, 149, 163, 167, 191, 193, 197 and 503."
+    - name: "table1_q31"
+      informal: "Table 1 for q = 31 up to y(31) = 599: the primes p <= 599 with p != 2 and p != 31 that lack a P-witness or an I-witness are exactly 3, 5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 43, 53, 67, 71, 73, 103, 127, 131 and 599."
     - name: "proposition9_group_generated"
       informal: "Proposition 14: for every odd prime q, assuming ElliottKishThm2, the generators of W_q prime to q generate G'_q, and all generators of W_q generate all positive rationals."
     - name: "theorem10_duality"

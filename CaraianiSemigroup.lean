@@ -59,6 +59,7 @@ public import CaraianiSemigroup.WitnessQ13_17
 public import CaraianiSemigroup.WitnessQ13_18
 public import CaraianiSemigroup.WitnessQ13_19
 public import CaraianiSemigroup.ConcreteCases
+public import CaraianiSemigroup.Exceptions
 public import CaraianiSemigroup.ChallengeBridge
 
 /-!

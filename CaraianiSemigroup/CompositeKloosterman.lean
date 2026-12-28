@@ -55,13 +55,17 @@ open scoped Real
 
 /-- Exact integer root `R_I^*(q) = ⌊√(32 q⁴)⌋ + ⌊√(64 q³)⌋ + 2`, equal to
 `⌈4√2 q²⌉ + ⌈8 q^{3/2}⌉` for every prime `q ≥ 3`. -/
-def R_I_sharp (q : ℕ) : ℕ :=
+def _root_.CaraianiSemigroupChallenge.R_I_sharp (q : ℕ) : ℕ :=
   Nat.sqrt (32 * q ^ 4) + Nat.sqrt (64 * q ^ 3) + 2
+
+export CaraianiSemigroupChallenge (R_I_sharp)
 
 /-- The sharpened Step Theorem threshold
 `P^*(q) = max((64q + 1)², (R_I^*(q))²) = 32 q⁴ + O(q^{7/2})`. -/
-def P_sharp (q : ℕ) : ℕ :=
+def _root_.CaraianiSemigroupChallenge.P_sharp (q : ℕ) : ℕ :=
   max ((64 * q + 1) ^ 2) ((R_I_sharp q) ^ 2)
+
+export CaraianiSemigroupChallenge (P_sharp)
 
 private lemma nat_sqrt_eq_of_bounds {n k : ℕ} (h1 : k * k ≤ n) (h2 : n < (k + 1) * (k + 1)) :
     Nat.sqrt n = k := by

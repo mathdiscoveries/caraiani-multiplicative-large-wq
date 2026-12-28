@@ -22,11 +22,11 @@ Every test is a named `theorem` referencing the `CaraianiSemigroupChallenge`
 definitions and proved using only Lean's standard axioms (zero `sorry`, zero
 `native_decide`). Generated and checked by AI systems.
 
-* Hypothesis-satisfiability witnesses for all 19 quantified theorems in `Challenge.lean` (the 10
-  `baseCert_q*` theorems are closed propositions with 0 binders; cited external
-  hypotheses `WeilKloostermanBound`, `ElliottKishThm2`, and
-  `WitnessRangeHypSharp_q17..q31` are listed in `fidelity.json`).
-* Affirmative and negative definition calibration tests for all 26 non-`Sort`
+* Examples that meet the parameter conditions of the 29 quantified theorems in `Challenge.lean`,
+  leaving out the cited external hypotheses (the 10 `baseCert_q*` theorems are closed
+  propositions with 0 binders; cited external hypotheses `WeilKloostermanBound`,
+  `ElliottKishThm2`, and `WitnessRangeHypSharp_q17..q31` are listed in `fidelity.json`).
+* Affirmative and negative definition calibration tests for all 27 non-`Sort`
   definitions on the Trusted Definition Surface of `Challenge.lean`.
 -/
 
@@ -68,7 +68,9 @@ private lemma Wq_zero_le_half {x : ℚ} (hx : x ∈ Wq 0) : x ≤ 1 / 2 := by
       exact ⟨mul_pos ha.1 hb.1, by nlinarith⟩
   exact hpos_le.2
 
-/-! ### Hypothesis-satisfiability witnesses for all 19 quantified `Challenge.lean` theorems -/
+/-! ### Examples for the parameter conditions of the 29 quantified `Challenge.lean` theorems
+
+The cited external hypotheses are left out. -/
 
 theorem lemma0_numerator_coprime_nonvacuous :
     ∃ (q : ℕ) (_ : q.Prime) (x : ℚ) (_ : x ∈ Wq q), True :=
@@ -206,6 +208,56 @@ theorem witnessRange_q13_sharp_nonvacuous :
   ⟨73, by decide, by rw [show P_sharp 13 = 1774224 from CaraianiSemigroup.P_sharp_eq_13]; decide,
     by decide, by decide, trivial⟩
 
+theorem table1_q3_nonvacuous :
+    ∃ (p : ℕ) (_ : p < P_sharp 3) (_ : p.Prime) (_ : p ≠ 2) (_ : p ≠ 3), True :=
+  ⟨5, by rw [show P_sharp 3 = 37249 from CaraianiSemigroup.P_sharp_eq_3]; decide,
+    by norm_num, by decide, by decide, trivial⟩
+
+theorem table1_q5_nonvacuous :
+    ∃ (p : ℕ) (_ : p < P_sharp 5) (_ : p.Prime) (_ : p ≠ 2) (_ : p ≠ 5), True :=
+  ⟨3, by rw [show P_sharp 5 = 103041 from CaraianiSemigroup.P_sharp_eq_5]; decide,
+    by norm_num, by decide, by decide, trivial⟩
+
+theorem table1_q7_nonvacuous :
+    ∃ (p : ℕ) (_ : p < P_sharp 7) (_ : p.Prime) (_ : p ≠ 2) (_ : p ≠ 7), True :=
+  ⟨3, by rw [show P_sharp 7 = 201601 from CaraianiSemigroup.P_sharp_eq_7]; decide,
+    by norm_num, by decide, by decide, trivial⟩
+
+theorem table1_q11_nonvacuous :
+    ∃ (p : ℕ) (_ : p < P_sharp 11) (_ : p.Prime) (_ : p ≠ 2) (_ : p ≠ 11), True :=
+  ⟨3, by rw [show P_sharp 11 = 954529 from CaraianiSemigroup.P_sharp_eq_11]; decide,
+    by norm_num, by decide, by decide, trivial⟩
+
+theorem table1_q13_nonvacuous :
+    ∃ (p : ℕ) (_ : p < P_sharp 13) (_ : p.Prime) (_ : p ≠ 2) (_ : p ≠ 13), True :=
+  ⟨3, by rw [show P_sharp 13 = 1774224 from CaraianiSemigroup.P_sharp_eq_13]; decide,
+    by norm_num, by decide, by decide, trivial⟩
+
+theorem table1_q17_nonvacuous :
+    ∃ (p : ℕ) (_ : p < 90) (_ : p.Prime) (_ : p ≠ 2) (_ : p ≠ 17), True :=
+  ⟨3, by decide,
+    by norm_num, by decide, by decide, trivial⟩
+
+theorem table1_q19_nonvacuous :
+    ∃ (p : ℕ) (_ : p < 80) (_ : p.Prime) (_ : p ≠ 2) (_ : p ≠ 19), True :=
+  ⟨3, by decide,
+    by norm_num, by decide, by decide, trivial⟩
+
+theorem table1_q23_nonvacuous :
+    ∃ (p : ℕ) (_ : p < 230) (_ : p.Prime) (_ : p ≠ 2) (_ : p ≠ 23), True :=
+  ⟨3, by decide,
+    by norm_num, by decide, by decide, trivial⟩
+
+theorem table1_q29_nonvacuous :
+    ∃ (p : ℕ) (_ : p < 504) (_ : p.Prime) (_ : p ≠ 2) (_ : p ≠ 29), True :=
+  ⟨3, by decide,
+    by norm_num, by decide, by decide, trivial⟩
+
+theorem table1_q31_nonvacuous :
+    ∃ (p : ℕ) (_ : p < 600) (_ : p.Prime) (_ : p ≠ 2) (_ : p ≠ 31), True :=
+  ⟨3, by decide,
+    by norm_num, by decide, by decide, trivial⟩
+
 theorem proposition9_group_generated_nonvacuous :
     ∃ (q : ℕ) (_ : q.Prime) (_ : Odd q), True :=
   ⟨3, by decide, ⟨1, rfl⟩, trivial⟩
@@ -214,7 +266,7 @@ theorem theorem10_duality_nonvacuous :
     ∃ (q : ℕ) (_ : q.Prime) (_ : Odd q), True :=
   ⟨3, by decide, ⟨1, rfl⟩, trivial⟩
 
-/-! ### Affirmative and negative definition calibration tests for all 26 non-`Sort` `Challenge.lean` defs -/
+/-! ### Affirmative and negative definition calibration tests for all 27 non-`Sort` `Challenge.lean` defs -/
 
 -- 1. hGen
 theorem sanity_hGen_val : hGen = 1 / 2 := rfl
@@ -323,6 +375,18 @@ theorem sanity_HasIWitness_neg : ¬ HasIWitness 7 3 := by
   have hpos : 0 < 2 * D * m - 1 := by omega
   have hge := Nat.le_of_dvd hpos hdvd
   omega
+
+-- 13a. ExactExceptionsBelow
+theorem sanity_ExactExceptionsBelow_pos : ExactExceptionsBelow 3 3 ∅ := by
+  intro p hp hpr h2 _
+  have := hpr.two_le
+  omega
+
+theorem sanity_ExactExceptionsBelow_neg : ¬ ExactExceptionsBelow 3 6 ∅ := by
+  intro h
+  have := (h 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num)).mp
+    (Or.inl sanity_HasPWitness_neg)
+  simp at this
 
 -- 14. eAdd
 theorem sanity_eAdd_zero : eAdd 0 = 1 := by unfold eAdd; simp

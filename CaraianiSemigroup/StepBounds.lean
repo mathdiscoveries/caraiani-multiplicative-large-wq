@@ -234,7 +234,8 @@ theorem Lm0_ge_bound {q : ℕ} (hq : 3 ≤ q) :
     nlinarith only [hqR, hr_ge, hqr_ge]
   linarith only [h3, h4]
 
-/-- Monotonicity of `Ψ_P(p) = ψ_P(p, L_-(p))` on `[p₀, ∞)` for `p₀ = (64q + 1)²`. -/
+/-- `Ψ_P(p₀) ≤ Ψ_P(p)` for `q ≥ 3`, `p₀ = (64q + 1)²` and `p ≥ p₀`, where
+`Ψ_P(p) = ψ_P(p, L_-(p))`. -/
 theorem psiP_lower_mono {q : ℕ} (hq : 3 ≤ q) {p : ℝ} (hp : ((64 * q + 1 : ℕ) : ℝ) ^ 2 ≤ p) :
     let a : ℝ := Real.sqrt (2 / (q : ℝ))
     let p₀ : ℝ := ((64 * q + 1 : ℕ) : ℝ) ^ 2
@@ -648,7 +649,8 @@ theorem q_pow_bounds {q : ℕ} (hq : 3 ≤ q) :
     nlinarith only [hqR, h1, h2, this]
   exact ⟨h1, h2, h3⟩
 
-/-- Monotonicity of `Ψ_I(p) = ψ_I(p, l_-(p))` on `[p₀, ∞)` for `p₀ = (16q² + 1)²`. -/
+/-- `Ψ_I(p₀) ≤ Ψ_I(p)` for `q ≥ 3`, `p₀ = (16q² + 1)²` and `p ≥ p₀`, where
+`Ψ_I(p) = ψ_I(p, l_-(p))`. -/
 theorem psiI_lower_mono {q : ℕ} (hq : 3 ≤ q) {p : ℝ} (hp : ((16 * q ^ 2 + 1 : ℕ) : ℝ) ^ 2 ≤ p) :
     let c₀ : ℝ := ((q : ℝ) + 3) / 2
     let p₀ : ℝ := ((16 * q ^ 2 + 1 : ℕ) : ℝ) ^ 2

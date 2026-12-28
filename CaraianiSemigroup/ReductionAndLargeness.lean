@@ -97,18 +97,25 @@ theorem theorem2_y_reduction (hWeil : WeilKloostermanBound)
 /-! ### Theorem 3: Caraiani's largeness conjecture for every odd prime `q` -/
 
 /-- The generating set of Caraiani's augmented semigroup `W_q[B]` (Caraiani 2010 §2):
-`W_q`, `1/q`, and `r, 1/r` for every prime `r ≤ B` with `r ≠ q`. -/
-def WqAugGenSet (q B : ℕ) : Set ℚ :=
+the generators of `W_q`, `1/q`, and `r, 1/r` for every prime `r ≤ B` with `r ≠ q`. -/
+def _root_.CaraianiSemigroupChallenge.WqAugGenSet (q B : ℕ) : Set ℚ :=
   WqGenSet q ∪ {((q : ℚ)⁻¹)} ∪
     {x : ℚ | ∃ r : ℕ, r ≤ B ∧ r.Prime ∧ r ≠ q ∧ (x = (r : ℚ) ∨ x = ((r : ℚ)⁻¹))}
 
+export CaraianiSemigroupChallenge (WqAugGenSet)
+
 /-- Caraiani's augmented multiplicative semigroup `W_q[B] ⊆ ℚ`. -/
-def WqAug (q B : ℕ) : Subsemigroup ℚ :=
+def _root_.CaraianiSemigroupChallenge.WqAug (q B : ℕ) : Subsemigroup ℚ :=
   Subsemigroup.closure (WqAugGenSet q B)
 
-/-- `W_q[B]` with `q` also adjoined, generating all of `ℚ_{>0}`. -/
-def WqAugFull (q B : ℕ) : Subsemigroup ℚ :=
+export CaraianiSemigroupChallenge (WqAug)
+
+/-- `W_q[B]` with `q` also adjoined. Assuming `WeilKloostermanBound`, it is all of `ℚ_{>0}` for
+every odd prime `q` and every `B ≥ P^*(q) - 1` (`theorem3_caraiani_adjoin_q_sharp`). -/
+def _root_.CaraianiSemigroupChallenge.WqAugFull (q B : ℕ) : Subsemigroup ℚ :=
   Subsemigroup.closure (WqAugGenSet q B ∪ {(q : ℚ)})
+
+export CaraianiSemigroupChallenge (WqAugFull)
 
 theorem Wq_le_WqAug (q B : ℕ) : Wq q ≤ WqAug q B := by
   unfold Wq WqAug

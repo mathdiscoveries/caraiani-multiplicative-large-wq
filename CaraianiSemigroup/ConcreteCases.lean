@@ -83,10 +83,10 @@ certificates (`BaseCertsQ3_7.lean`, `BaseCertsQ11_19.lean`, `BaseCertsQ23.lean`,
 * **Theorem 5 (`theorem5_q17`, `theorem5_q19`, `theorem5_q23`, `theorem5_q29`, `theorem5_q31`,
   bundled in `theorem5_further_primes_of_witnesses`):** ALL FIVE base certificates unconditionally
   proved in Lean's pure kernel (`baseCert_q17` .. `baseCert_q31`); parameterized explicitly ONLY
-  by `WeilKloostermanBound` and `WitnessRangeHypSharp q y(q)` (covering the sharpened ranges below
-  `P^*(q)`, reported in the companion archive as verified by the external 128-bit C verifier
-  `certificates/check_witnesses_full.c`, which is not shipped in this standalone Lean package; see
-  `CaraianiSemigroup/BARRIERS.md`).
+  by `WeilKloostermanBound` and `WitnessRangeHypSharp q y(q)` for `y(q) < p < P^*(q)`.
+  The repository's 128-bit C program `paper/certificates/check_witnesses_full.c` verified
+  these five ranges outside Lean. Lean does not check the computation and takes the ranges
+  as explicit hypotheses (see `CaraianiSemigroup/BARRIERS.md`).
 * **Zero-state corollaries (`Wq_eq_target_implies_only_zero_state`, `theorem10_only_zero_state_q3`
   .. `theorem10_only_zero_state_q13`, `theorem10_only_zero_state_of_certs_sharp`):** The only
   state on `G'_q` is identically zero, needing **no `ElliottKishThm2`**.
@@ -111,8 +111,10 @@ def WitnessRangeHyp (q y : ℕ) : Prop :=
 /-- Explicit sharpened witness-range hypothesis for `(q, y)`: every prime `p` with
 `y < p < P_sharp q` and `p ≠ q` admits both a P-witness and an I-witness. Unconditionally proved
 in Lean's pure kernel for all five primes `q ∈ {3, 5, 7, 11, 13}`. -/
-def WitnessRangeHypSharp (q y : ℕ) : Prop :=
+def _root_.CaraianiSemigroupChallenge.WitnessRangeHypSharp (q y : ℕ) : Prop :=
   ∀ p : ℕ, y < p → p < P_sharp q → p.Prime → p ≠ q → HasPWitness q p ∧ HasIWitness q p
+
+export CaraianiSemigroupChallenge (WitnessRangeHypSharp)
 
 theorem P_bound_eq_11 : P_bound 11 = 3751969 := by decide
 theorem P_bound_eq_13 : P_bound 13 = 7317025 := by decide

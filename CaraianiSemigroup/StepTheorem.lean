@@ -67,7 +67,7 @@ theorem abs_betaChar_ne_zero {q : ℕ} {j : ZMod q} (hj : j ≠ 0) :
     |betaChar q j| = 1 / (q : ℝ) := by
   rw [betaChar_ne_zero hj, abs_neg, abs_of_nonneg (by positivity)]
 
-/-- Fourier expansion of the coprimality indicator `[q ∤ n]` modulo `q`. -/
+/-- Fourier expansion of the nondivisibility indicator `[q ∤ n]` modulo `q`. -/
 theorem ind_not_dvd_eq_sum_betaChar {q : ℕ} [NeZero q] (n : ℤ) :
     ∑ j : ZMod q, (betaChar q j : ℂ) * eAdd ((((j.val : ℤ) * n : ℤ) : ℝ) / (q : ℝ)) =
       if ¬ (q : ℤ) ∣ n then (1 : ℂ) else 0 := by

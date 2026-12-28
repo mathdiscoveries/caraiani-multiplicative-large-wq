@@ -7,13 +7,20 @@ module
 
 public import CaraianiSemigroup.Defs
 
-import Mathlib.Tactic
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Pure-Kernel Packed Witness-Range Verifier
 
-This module provides a pure-kernel (`Nat` and `List` only, zero `native_decide`) verifier for
-finite witness ranges proving:
+This module provides a pure-kernel (natural-number arithmetic on lists and trees, zero
+`native_decide`) verifier for finite witness ranges proving:
 `∀ p : ℕ, lo ≤ p → p < hi → p.Prime → HasPWitness q p ∧ HasIWitness q p`.
 
 Key compression and speed ingredients (all 100% kernel-checked):
@@ -61,7 +68,9 @@ def checkWitness (q p s1 kP D kI : ℕ) : Bool :=
   (kI % q != 0) &&
   (denI * m == numI)
 
-/-- Unpack and check `count` consecutive primes from a packed `Nat` block `blk`, advancing `cur`. -/
+/-- Unpack `count` witness records from the packed `Nat` block `blk` and advance `cur`. At each
+selected position the check tests both witnesses, and at each skipped odd position it tests that
+the number shares a factor with `M`. It does not test that a selected position is prime. -/
 def checkBlock (q M : ℕ) : ℕ → ℕ → ℕ → Option ℕ
   | cur, 0, _ => some cur
   | cur, n + 1, blk =>

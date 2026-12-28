@@ -26,14 +26,16 @@ import Mathlib.Tactic.Ring
 # Sharpened Composite-Modulus Step Theorem (`8×` Smaller Leading Coefficient)
 
 Replaces the single-residue I-step threshold `(16 q² + 1)² = 256 q⁴ + O(q²)` with the sharpened
-composite-modulus I-step threshold
-`P^*(q) = max((64q + 1)², (⌊√(32 q⁴)⌋ + ⌊√(64 q³)⌋ + 2)²) = 32 q⁴ + O(q^{7/2})`,
-reducing the leading `q⁴` coefficient by a factor of `8` asymptotically (at `q = 3`, both
-thresholds coincide at `(64 · 3 + 1)² = 37,249`),
-by summing simultaneously over all residue classes modulo `q` via the difference
-`G_I^* = N_{pq} - N_{pq²}` and applying `CompositeKloosterman.lean` together with
-`lemma2_twisted_hyperbola` (modulo ONLY `WeilKloostermanBound` at the prime `p`, with NO Weil
-bound at `q` and NO calculus or monotonicity).
+composite-modulus I-step threshold `(R_I^*(q))²`, where
+`R_I^*(q) = ⌊√(32 q⁴)⌋ + ⌊√(64 q³)⌋ + 2`. The combined threshold is then
+`P^*(q) = max((64q + 1)², (R_I^*(q))²) = 32 q⁴ + O(q^{7/2})`, so its leading coefficient falls
+from `256` to `32`. At `q = 3` both combined thresholds are `(64 · 3 + 1)² = 37,249`, because
+the P-step term is the larger one.
+
+The sharpened I-step sums simultaneously over all residue classes modulo `q` via the difference
+`G_I^* = N_{pq} - N_{pq²}` and applies `CompositeKloosterman.lean` together with
+`lemma2_twisted_hyperbola`. It assumes `WeilKloostermanBound` and applies it only at the prime `p`.
+The estimates at `q` and `q²` are elementary, and positivity is proved directly.
 -/
 
 @[expose] public section
@@ -307,7 +309,8 @@ noncomputable def phiISharp (q : ℕ) (p L : ℝ) : ℝ :=
    (q ^ 4 / (2 * Real.sqrt 2 * (q - 1))) * (L / p) +
    Real.sqrt 2 * q * Real.sqrt p * L ^ 2)
 
-/-- Pure algebraic regrouping identifying the assembled error sum with `(1 - 1/q)² * phiISharp`. -/
+/-- Pure algebraic regrouping identifying the main term minus the assembled errors with
+`(1 - 1/q)² * phiISharp`. -/
 private lemma phiISharp_algebra {q : ℕ} {p L : ℝ}
     (hq_pos : (0 : ℝ) < (q : ℝ)) (hq1_pos : (0 : ℝ) < (q : ℝ) - 1) :
     let lam := L / p
@@ -1332,8 +1335,8 @@ private lemma phiISharp_weil_bound {q p : ℕ} (hq : 3 ≤ q) (hp_ge : (R_I_shar
     linarith only [hpos9, show (1 - 3 / s) * (1 + 3 / (p : ℝ)) = 1 - 3 / s + 3 / (p : ℝ) - (3 / s) * (3 / (p : ℝ)) by ring]
   exact le_trans hstep1 hstep2
 
-/-- Normalized non-Weil error bound inside `phiISharp_pos`: all seven non-Weil error terms divide
-by `scale = L^4 / (p q)` to at most `10 / p`. -/
+/-- Normalized non-Weil error bound inside `phiISharp_pos`: the eight non-Weil error terms, grouped
+in four sums and divided by `scale = L^4 / (p q)`, total at most `10 / p`. -/
 private lemma phiISharp_nonweil_bound {q p : ℕ} (hq : 3 ≤ q) (hp_ge : (R_I_sharp q) ^ 2 ≤ p) :
     let L : ℝ := ((p : ℝ) - 1) / 2
     let lam : ℝ := L / (p : ℝ)
@@ -1601,7 +1604,7 @@ theorem phiISharp_pos {q p : ℕ} (hq : 3 ≤ q) (hp_ge : (R_I_sharp q) ^ 2 ≤ 
 /-! ### Sharpened Step Theorem (`theorem1_I_step_sharp`, `theorem1_step_sharp`) -/
 
 /-- **Theorem 1(b), sharpened (I-step)**: For every odd prime `q` and every prime
-`p ≥ (R_I^*(q))²`, `p` admits an I-witness (modulo ONLY `WeilKloostermanBound` at `p`). -/
+`p ≥ (R_I^*(q))²`, `p` admits an I-witness (assuming `WeilKloostermanBound`, applied only at `p`). -/
 theorem theorem1_I_step_sharp (hWeil : WeilKloostermanBound)
     {q p : ℕ} (hq : q.Prime) (hqodd : Odd q) (hp : p.Prime)
     (hp_ge : (R_I_sharp q) ^ 2 ≤ p) :
@@ -1738,7 +1741,7 @@ theorem theorem1_I_step_sharp (hWeil : WeilKloostermanBound)
 
 /-- **Theorem 1, sharpened (Step Theorem for every odd prime `q`)**:
 For every odd prime `q` and every prime `p ≥ P^*(q)`, `p` admits both a P-witness and an
-I-witness (modulo ONLY `WeilKloostermanBound` at `p`). -/
+I-witness (assuming `WeilKloostermanBound`, applied only at `p`). -/
 theorem theorem1_step_sharp (hWeil : WeilKloostermanBound)
     {q p : ℕ} (hq : q.Prime) (hqodd : Odd q) (hp : p.Prime)
     (hp_ge : P_sharp q ≤ p) :
@@ -1747,8 +1750,8 @@ theorem theorem1_step_sharp (hWeil : WeilKloostermanBound)
   have hI : (R_I_sharp q) ^ 2 ≤ p := le_trans (le_max_right _ _) hp_ge
   exact ⟨theorem1_P_step hWeil hq hqodd hp hP, theorem1_I_step_sharp hWeil hq hqodd hp hI⟩
 
-/-- Strict comparison with the single-residue threshold: `P^*(q) ≤ P_1(q)` for every `q ≥ 3`
-(with equality at `q = 3` where the P-step `(64q+1)²` dominates, and strict improvement for all `q ≥ 5`). -/
+/-- Comparison with the single-residue threshold `P_1(q) = P_bound q`: `P^*(q) ≤ P_1(q)` for every
+`q ≥ 3`. -/
 theorem P_sharp_le_P_bound {q : ℕ} (hq : 3 ≤ q) : P_sharp q ≤ P_bound q := by
   unfold P_sharp P_bound
   refine max_le (le_max_left _ _) (le_trans ?_ (le_max_right _ _))

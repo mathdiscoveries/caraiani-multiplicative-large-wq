@@ -41,7 +41,8 @@ bound):
     for `q ≥ 2`, `∑_{t ≡ r (mod q)} Λ_L(t) ≤ L²/q + q/4`, and for every `c` that is a unit
     modulo `q` (`IsUnit (c : ZMod q)`), `∑_{j=1}^{q-1} |F_L(cj/q)|² ≤ q²/4`.
 * **Kloosterman sums** (`kloostermanSum`): unconditional evaluations
-  `K(0, 0; p) = p - 1`, `K(u, 0; p) = K(0, v; p) = -1` for `u, v ≠ 0`, and the explicit
+  for prime `p`, namely `K(0, 0; p) = p - 1` and `K(u, 0; p) = K(0, v; p) = -1` for `u, v ≠ 0`
+  modulo `p`, and the explicit
   minimal literature hypothesis `WeilKloostermanBound` (zero custom axioms).
 * **Lemma 2** (`lemma2_twisted_hyperbola`) and its three corollaries
   (`hyperbolaErr_LL_eq`, `hyperbolaErr_fL_le`, `hyperbolaErr_ff_le`).
@@ -57,8 +58,10 @@ open scoped Real
 /-! ### Additive exponential `e(x) = exp(2π i x)` and orthogonality on `ZMod N` -/
 
 /-- The standard additive character `e(x) = exp(2π i x)` on `ℝ`. -/
-noncomputable def eAdd (x : ℝ) : ℂ :=
+noncomputable def _root_.CaraianiSemigroupChallenge.eAdd (x : ℝ) : ℂ :=
   Complex.exp (2 * Real.pi * Complex.I * x)
+
+export CaraianiSemigroupChallenge (eAdd)
 
 theorem eAdd_zero : eAdd 0 = 1 := by
   simp [eAdd]
@@ -176,12 +179,16 @@ theorem sum_eAdd_range_div {N : ℕ} [NeZero N] (d : ℤ) :
 /-! ### Fejér weights and Dirichlet kernel (Lemma 1) -/
 
 /-- The Fejér tent weight `Λ_L(t) = max(0, L - |t|)` for `L : ℕ` and `t : ℤ`. -/
-def fejerWeight (L : ℕ) (t : ℤ) : ℕ :=
+def _root_.CaraianiSemigroupChallenge.fejerWeight (L : ℕ) (t : ℤ) : ℕ :=
   if t.natAbs < L then L - t.natAbs else 0
 
+export CaraianiSemigroupChallenge (fejerWeight)
+
 /-- The Dirichlet exponential sum `F_L(θ) = ∑_{a=0}^{L-1} e(a θ)`. -/
-noncomputable def fejerDirichlet (L : ℕ) (θ : ℝ) : ℂ :=
+noncomputable def _root_.CaraianiSemigroupChallenge.fejerDirichlet (L : ℕ) (θ : ℝ) : ℂ :=
   ∑ a ∈ Finset.range L, eAdd ((a : ℝ) * θ)
+
+export CaraianiSemigroupChallenge (fejerDirichlet)
 
 theorem fejerDirichlet_zero (L : ℕ) : fejerDirichlet L 0 = (L : ℂ) := by
   simp [fejerDirichlet, eAdd_zero]
@@ -851,9 +858,11 @@ theorem lemma1_iv_gauss_sum_Ico {q L : ℕ} (hq : 2 ≤ q) {c : ℤ} (hc : IsUni
 
 /-- The classical Kloosterman sum
 `K(u, v; p) = ∑_{x ∈ (ZMod p)ˣ} e((u x + v x⁻¹) / p)`. -/
-noncomputable def kloostermanSum (p : ℕ) [NeZero p] (u v : ZMod p) : ℂ :=
+noncomputable def _root_.CaraianiSemigroupChallenge.kloostermanSum (p : ℕ) [NeZero p] (u v : ZMod p) : ℂ :=
   ∑ x : (ZMod p)ˣ,
     eAdd (((u * (x : ZMod p) + v * ((x⁻¹ : (ZMod p)ˣ) : ZMod p)).val : ℝ) / (p : ℝ))
+
+export CaraianiSemigroupChallenge (kloostermanSum)
 
 theorem kloostermanSum_eq_stdAddChar {p : ℕ} [NeZero p] (u v : ZMod p) :
     kloostermanSum p u v =
@@ -910,18 +919,22 @@ theorem kloostermanSum_zero_left {p : ℕ} [NeZero p] (hp : p.Prime) {v : ZMod p
 
 /-- **Weil's bound for Kloosterman sums** (A. Weil, *PNAS* 34 (1948), 204–207), stated as an
 explicit `Prop` hypothesis with zero custom axioms. -/
-def WeilKloostermanBound : Prop :=
+def _root_.CaraianiSemigroupChallenge.WeilKloostermanBound : Prop :=
   ∀ (p : ℕ) [NeZero p], p.Prime → p ≠ 2 →
     ∀ (u v : ZMod p), u ≠ 0 → v ≠ 0 →
       ‖kloostermanSum p u v‖ ≤ 2 * Real.sqrt (p : ℝ)
 
+export CaraianiSemigroupChallenge (WeilKloostermanBound)
+
 /-! ### Lemma 2: Twisted hyperbola count -/
 
 /-- The error bound `E(f₁, f₂)` appearing in Lemma 2 (`report.md` §3.1). -/
-noncomputable def hyperbolaErr (p L₁ L₂ : ℕ) (f₁ f₂ : ℝ) : ℝ :=
+noncomputable def _root_.CaraianiSemigroupChallenge.hyperbolaErr (p L₁ L₂ : ℕ) (f₁ f₂ : ℝ) : ℝ :=
   (f₁ * ((p : ℝ) * (L₂ : ℝ) - f₂) + f₂ * ((p : ℝ) * (L₁ : ℝ) - f₁) +
     2 * Real.sqrt (p : ℝ) * ((p : ℝ) * (L₁ : ℝ) - f₁) * ((p : ℝ) * (L₂ : ℝ) - f₂)) /
     (p : ℝ) ^ 2
+
+export CaraianiSemigroupChallenge (hyperbolaErr)
 
 /-- Fourier inversion on `ZMod p`. -/
 theorem zmod_fourier_inversion {p : ℕ} [NeZero p] (W : ZMod p → ℂ) (x : ZMod p) :

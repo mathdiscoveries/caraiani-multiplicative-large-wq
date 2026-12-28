@@ -7,19 +7,32 @@ module
 
 public import CaraianiSemigroup.Defs
 
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Pure-Kernel Valuation-Based Base Certificate Verifier
 
-This module provides a pure-kernel (`Nat` and `List` only, zero `native_decide`) verifier for
-the finite base certificates (`certs/base2_q*.json`) proving hypotheses (i) and (ii) of Lemma C:
+This module provides a pure-kernel (natural-number arithmetic on lists and trees, zero
+`native_decide`) verifier for the finite base certificates (`certs/base2_q*.json`) proving
+hypotheses (i) and (ii) of Lemma C:
 `1 ∈ W_q` and `r ∈ Aset q ∧ r ∈ Bset q` for every prime `r ≤ y` with `r ≠ q`.
 
 Instead of materializing huge rational powers `g_i^{c_i}` (where `c_i` can reach `10^{12}`),
 each generator `g_i` (`h = 1/2` or `g_q(m) = (qm + 1)/(2m)`) is certified once in `ℕ` by
-multiplying out its sparse prime factorization over the smooth basis `ps`, and each word is
-checked prime-by-prime by summing only the nonzero exponent contributions `c_i * e_{i,j}` in `ℕ`
+multiplying out its sparse prime factorization over the smooth basis `ps`. For `q ≤ 19` each word
+is checked prime-by-prime by summing only the nonzero exponent contributions `c_i * e_{i,j}` in
+`ℕ`. For `q = 23, 29, 31` the exponent equations of a signed word at all basis primes are checked
+at once, as one equation between packed exponent vectors with bounds on their entries
 (keeping kernel reduction depth small with zero `set_option`). **Lemma G**
 (`lemmaG_positive_relation_group`) is applied to the positive relation word for `1`, immediately
 yielding inverses `r⁻¹ ∈ W_q` for free once `r ∈ W_q` is verified for each basis prime `r`.
@@ -98,7 +111,8 @@ def hasSmallDivisorAux (r d fuel : ℕ) : Bool :=
       else hasSmallDivisorAux r (d + 1) fuel'
 
 /-- Check that every prime `r` with `lo ≤ r < lo + len` and `r ≠ q` appears in `ps`
-(structurally recursive on `fuel`; binary-tree splitting keeps kernel depth `O(log y)`). -/
+(structurally recursive on `fuel`). The interval splits have depth `O(log len)`. Each leaf
+adds a trial division and, if that finds no divisor, a search in the list `ps`. -/
 def checkPrimesInterval (q : ℕ) (ps : List ℕ) : ℕ → ℕ → ℕ → Bool
   | 0, lo, len =>
       if len == 0 then true
@@ -1140,32 +1154,43 @@ def checkRelInterval (gt : GenTree) (rt : RelTree) : ℕ → ℕ → ℕ → Boo
         checkRelInterval gt rt fuel lo half &&
         checkRelInterval gt rt fuel (lo + half) (len - half)
 
-/-- Binary-split interval check that a resolved signed word `(pT, nT)` satisfies the
-valuation equation for prime index `idx` on `j ∈ [lo, lo + len)`. -/
-def checkWordInterval (pT nT : ResolvedTree) (idx : ℕ) : ℕ → ℕ → ℕ → Bool
-  | 0, lo, len =>
-      if len == 0 then true
-      else if len == 1 then
-        let pos := sumResolvedTree true lo pT + sumResolvedTree false lo nT
-        let neg := sumResolvedTree false lo pT + sumResolvedTree true lo nT
-        pos == neg + (if lo == idx then 1 else 0)
-      else false
-  | fuel + 1, lo, len =>
-      if len == 0 then true
-      else if len == 1 then
-        let pos := sumResolvedTree true lo pT + sumResolvedTree false lo nT
-        let neg := sumResolvedTree false lo pT + sumResolvedTree true lo nT
-        pos == neg + (if lo == idx then 1 else 0)
-      else
-        let half := len / 2
-        checkWordInterval pT nT idx fuel lo half &&
-        checkWordInterval pT nT idx fuel (lo + half) (len - half)
+/-- The odd base `2^64 + 13` for packing a vector of prime exponents into one natural number. -/
+def valBase : ℕ := 18446744073709551629
 
-/-- Pure-kernel `O(log n + log m)`-depth check of one balanced-tree sparse signed word `sw`
-for basis prime index `idx`. -/
-def checkSignedWordTree (n : ℕ) (gt : GenTree) (sw : SignedWordTreePair) (idx : ℕ) : Bool :=
+/-- Packed exponent vector `∑ e * valBase ^ i` of a sparse factorization list `(i, e)`. -/
+def packFactors : List (ℕ × ℕ) → ℕ
+  | [] => 0
+  | p :: fs => p.2 * valBase ^ p.1 + packFactors fs
+
+/-- Sum of all exponents of a sparse factorization list. -/
+def degFactors : List (ℕ × ℕ) → ℕ
+  | [] => 0
+  | p :: fs => p.2 + degFactors fs
+
+/-- Packed numerator (`isNum = true`) or denominator (`isNum = false`) exponent vector of a
+resolved word. -/
+def packTree (isNum : Bool) : ResolvedTree → ℕ
+  | .empty => 0
+  | .leaf g c => c * packFactors (if isNum then g.numF else g.denF)
+  | .node l r => packTree isNum l + packTree isNum r
+
+/-- Sum of all numerator or denominator exponents of a resolved word. It bounds each entry of the
+vector that `packTree` packs. -/
+def degTree (isNum : Bool) : ResolvedTree → ℕ
+  | .empty => 0
+  | .leaf g c => c * degFactors (if isNum then g.numF else g.denF)
+  | .node l r => degTree isNum l + degTree isNum r
+
+/-- Pure-kernel check of one balanced-tree sparse signed word `sw` for basis prime index `idx`:
+the valuation equations at all prime indices are compared at once, as one equation between packed
+exponent vectors whose entries stay below `valBase`. The basis size `_n` is not needed. -/
+def checkSignedWordTree (_n : ℕ) (gt : GenTree) (sw : SignedWordTreePair) (idx : ℕ) : Bool :=
   match resolveSparseTree gt sw.posT, resolveSparseTree gt sw.negT with
-  | some pT, some nT => checkWordInterval pT nT idx n 0 n
+  | some pT, some nT =>
+      (packTree true pT + packTree false nT ==
+        packTree false pT + packTree true nT + valBase ^ idx) &&
+      decide (degTree true pT + degTree false nT < valBase) &&
+      decide (degTree false pT + degTree true nT + 1 < valBase)
   | _, _ => false
 
 /-- Check a contiguous slice of `SignedWordTreePair`s starting at index `j0`. -/
@@ -1274,43 +1299,136 @@ private lemma checkRelInterval_sound (gt : GenTree) (rt : RelTree) :
           · exact checkRelInterval_sound gt rt fuel (lo + len / 2) (len - len / 2) h.2 j
               (by omega) (by omega)
 
-private lemma checkWordInterval_sound (pT nT : ResolvedTree) (idx : ℕ) :
-    ∀ (fuel lo len : ℕ), checkWordInterval pT nT idx fuel lo len = true →
-      ∀ j, lo ≤ j → j < lo + len →
-        sumResolvedTree true j pT + sumResolvedTree false j nT =
-        sumResolvedTree false j pT + sumResolvedTree true j nT + (if j == idx then 1 else 0)
-  | 0, lo, len, h, j, h1, h2 => by
-      simp only [checkWordInterval] at h
-      by_cases h0 : len = 0
-      · omega
-      · have h0b : (len == 0) = false := beq_false_of_ne h0
-        rw [h0b] at h; simp only [Bool.false_eq_true, ↓reduceIte] at h
-        by_cases h1l : len = 1
-        · subst h1l
-          have hj : j = lo := by omega
-          subst hj
-          simp only [beq_self_eq_true, ↓reduceIte] at h
-          exact beq_iff_eq.mp h
-        · have h1b : (len == 1) = false := beq_false_of_ne h1l
-          rw [h1b] at h; simp at h
-  | fuel + 1, lo, len, h, j, h1, h2 => by
-      simp only [checkWordInterval] at h
-      by_cases h0 : len = 0
-      · omega
-      · have h0b : (len == 0) = false := beq_false_of_ne h0
-        rw [h0b] at h; simp only [Bool.false_eq_true, ↓reduceIte] at h
-        by_cases h1l : len = 1
-        · subst h1l
-          have hj : j = lo := by omega
-          subst hj
-          simp only [beq_self_eq_true, ↓reduceIte] at h
-          exact beq_iff_eq.mp h
-        · have h1b : (len == 1) = false := beq_false_of_ne h1l
-          rw [h1b] at h; simp only [Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true] at h
-          by_cases hj : j < lo + len / 2
-          · exact checkWordInterval_sound pT nT idx fuel lo (len / 2) h.1 j h1 hj
-          · exact checkWordInterval_sound pT nT idx fuel (lo + len / 2) (len - len / 2) h.2 j
-              (by omega) (by omega)
+/-- Uniqueness of digits in base `valBase`: it separates the packed equation of
+`checkSignedWordTree` into one equation per prime index. -/
+private lemma packed_digits_unique :
+    ∀ (N : ℕ) (a b : ℕ → ℕ), (∀ j, a j < valBase) → (∀ j, b j < valBase) →
+      ∑ j ∈ Finset.range N, a j * valBase ^ j = ∑ j ∈ Finset.range N, b j * valBase ^ j →
+      ∀ j < N, a j = b j
+  | 0, _, _, _, _, _, j, hj => by omega
+  | N + 1, a, b, ha, hb, h, j, hj => by
+    have hshift : ∀ f : ℕ → ℕ, ∑ i ∈ Finset.range (N + 1), f i * valBase ^ i =
+        f 0 + valBase * ∑ i ∈ Finset.range N, f (i + 1) * valBase ^ i := by
+      intro f
+      rw [Finset.sum_range_succ', Finset.mul_sum, pow_zero, mul_one, add_comm]
+      congr 1
+      exact Finset.sum_congr rfl fun i _ => by ring
+    rw [hshift a, hshift b] at h
+    have h0 : a 0 = b 0 := by
+      have hm := congrArg (· % valBase) h
+      simpa [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (ha 0), Nat.mod_eq_of_lt (hb 0)] using hm
+    have hpos : 0 < valBase := lt_of_le_of_lt (Nat.zero_le _) (ha 0)
+    have hrest : ∑ i ∈ Finset.range N, a (i + 1) * valBase ^ i =
+        ∑ i ∈ Finset.range N, b (i + 1) * valBase ^ i := by
+      rw [h0] at h
+      exact Nat.eq_of_mul_eq_mul_left hpos (Nat.add_left_cancel h)
+    cases j with
+    | zero => exact h0
+    | succ i =>
+      exact packed_digits_unique N (fun i => a (i + 1)) (fun i => b (i + 1))
+        (fun i => ha (i + 1)) (fun i => hb (i + 1)) hrest i (by omega)
+
+private lemma countIdx_cons (p : ℕ × ℕ) (fs : List (ℕ × ℕ)) (j : ℕ) :
+    countIdx (p :: fs) j = (if j = p.1 then p.2 else 0) + countIdx fs j := by
+  have hstep : countIdx (p :: fs) j =
+      fs.foldl (fun acc p => if p.1 == j then acc + p.2 else acc)
+        (if p.1 == j then 0 + p.2 else 0) := rfl
+  rw [hstep, countIdx_foldl_shift]
+  by_cases h : j = p.1
+  · simp [h]
+  · simp [h, Ne.symm h]
+
+private lemma sum_single_pow {M i : ℕ} (e : ℕ) (hi : i < M) :
+    ∑ j ∈ Finset.range M, (if j = i then e else 0) * valBase ^ j = e * valBase ^ i := by
+  rw [Finset.sum_eq_single_of_mem i (Finset.mem_range.mpr hi)
+    (fun j _ hj => by rw [ite_eq_right hj, zero_mul]), ite_eq_left rfl]
+
+private lemma countIdx_le_degFactors (j : ℕ) :
+    ∀ fs : List (ℕ × ℕ), countIdx fs j ≤ degFactors fs
+  | [] => Nat.zero_le _
+  | p :: fs => by
+    have ih := countIdx_le_degFactors j fs
+    rw [countIdx_cons, degFactors]
+    split_ifs <;> omega
+
+private lemma packFactors_eq_sum :
+    ∀ fs : List (ℕ × ℕ), ∃ N, ∀ M, N ≤ M →
+      packFactors fs = ∑ j ∈ Finset.range M, countIdx fs j * valBase ^ j
+  | [] => ⟨0, fun M _ => by simp [packFactors, countIdx]⟩
+  | p :: fs => by
+    obtain ⟨N, hN⟩ := packFactors_eq_sum fs
+    refine ⟨max N (p.1 + 1), fun M hM => ?_⟩
+    have h1 : N ≤ M := le_trans (le_max_left _ _) hM
+    have h2 : p.1 < M := lt_of_lt_of_le (Nat.lt_succ_self _) (le_trans (le_max_right _ _) hM)
+    simp only [countIdx_cons, add_mul, Finset.sum_add_distrib]
+    rw [sum_single_pow p.2 h2, ← hN M h1, packFactors]
+
+private lemma sumResolvedTree_leaf (isNum : Bool) (j : ℕ) (g : GenFactor) (c : ℕ) :
+    sumResolvedTree isNum j (.leaf g c) =
+      c * countIdx (if isNum then g.numF else g.denF) j := by
+  simp only [sumResolvedTree, Bool.or_eq_true, beq_iff_eq]
+  split_ifs with h₁ h₂ h₂
+  all_goals first
+    | rfl
+    | (rcases h₂ with h | h <;> rw [h] <;> simp)
+
+private lemma sumResolvedTree_le_degTree (isNum : Bool) (j : ℕ) :
+    ∀ t : ResolvedTree, sumResolvedTree isNum j t ≤ degTree isNum t
+  | .empty => Nat.zero_le _
+  | .leaf g c => by
+    rw [sumResolvedTree_leaf, degTree]
+    exact Nat.mul_le_mul_left c (countIdx_le_degFactors j _)
+  | .node l r => by
+    simp only [sumResolvedTree, degTree]
+    exact Nat.add_le_add (sumResolvedTree_le_degTree isNum j l)
+      (sumResolvedTree_le_degTree isNum j r)
+
+private lemma packTree_eq_sum (isNum : Bool) :
+    ∀ t : ResolvedTree, ∃ N, ∀ M, N ≤ M →
+      packTree isNum t = ∑ j ∈ Finset.range M, sumResolvedTree isNum j t * valBase ^ j
+  | .empty => ⟨0, fun M _ => by simp [packTree, sumResolvedTree]⟩
+  | .leaf g c => by
+    obtain ⟨N, hN⟩ := packFactors_eq_sum (if isNum then g.numF else g.denF)
+    refine ⟨N, fun M hM => ?_⟩
+    simp only [sumResolvedTree_leaf, mul_assoc]
+    rw [← Finset.mul_sum, ← hN M hM, packTree]
+  | .node l r => by
+    obtain ⟨N₁, h₁⟩ := packTree_eq_sum isNum l
+    obtain ⟨N₂, h₂⟩ := packTree_eq_sum isNum r
+    refine ⟨max N₁ N₂, fun M hM => ?_⟩
+    simp only [sumResolvedTree, add_mul, Finset.sum_add_distrib]
+    rw [← h₁ M (le_trans (le_max_left _ _) hM), ← h₂ M (le_trans (le_max_right _ _) hM), packTree]
+
+/-- The packed comparison in `checkSignedWordTree` gives the valuation equation at every prime
+index. -/
+private lemma packed_word_sound {pT nT : ResolvedTree} {idx : ℕ}
+    (heq : packTree true pT + packTree false nT =
+      packTree false pT + packTree true nT + valBase ^ idx)
+    (h₁ : degTree true pT + degTree false nT < valBase)
+    (h₂ : degTree false pT + degTree true nT + 1 < valBase) (j : ℕ) :
+    sumResolvedTree true j pT + sumResolvedTree false j nT =
+      sumResolvedTree false j pT + sumResolvedTree true j nT + (if j = idx then 1 else 0) := by
+  obtain ⟨N₁, e₁⟩ := packTree_eq_sum true pT
+  obtain ⟨N₂, e₂⟩ := packTree_eq_sum false nT
+  obtain ⟨N₃, e₃⟩ := packTree_eq_sum false pT
+  obtain ⟨N₄, e₄⟩ := packTree_eq_sum true nT
+  have hidx := sum_single_pow (M := N₁ + N₂ + N₃ + N₄ + idx + j + 1) (i := idx) 1 (by omega)
+  rw [one_mul] at hidx
+  rw [e₁ (N₁ + N₂ + N₃ + N₄ + idx + j + 1) (by omega),
+    e₂ (N₁ + N₂ + N₃ + N₄ + idx + j + 1) (by omega),
+    e₃ (N₁ + N₂ + N₃ + N₄ + idx + j + 1) (by omega),
+    e₄ (N₁ + N₂ + N₃ + N₄ + idx + j + 1) (by omega), ← hidx] at heq
+  simp only [← Finset.sum_add_distrib, ← add_mul] at heq
+  refine packed_digits_unique _
+    (fun j => sumResolvedTree true j pT + sumResolvedTree false j nT)
+    (fun j => sumResolvedTree false j pT + sumResolvedTree true j nT + (if j = idx then 1 else 0))
+    (fun j => ?_) (fun j => ?_) heq j (by omega)
+  · have a₁ := sumResolvedTree_le_degTree true j pT
+    have a₂ := sumResolvedTree_le_degTree false j nT
+    omega
+  · have a₁ := sumResolvedTree_le_degTree false j pT
+    have a₂ := sumResolvedTree_le_degTree true j nT
+    split_ifs <;> omega
 
 private lemma checkSignedWordTree_sound {n : ℕ} {gt : GenTree} {sw : SignedWordTreePair} {idx : ℕ}
     (h : checkSignedWordTree n gt sw idx = true) :
@@ -1326,12 +1444,12 @@ private lemma checkSignedWordTree_sound {n : ℕ} {gt : GenTree} {sw : SignedWor
       rw [hn] at h
       have hpL := resolveSparseTree_sound gt sw.posT pT hp
       have hnL := resolveSparseTree_sound gt sw.negT nT hn
-      have hint := checkWordInterval_sound pT nT idx n 0 n h
+      simp only [Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h
+      have hint := packed_word_sound h.1.1 h.1.2 h.2
       unfold checkSignedWord
       simp only [hpL, hnL, List.all_eq_true, List.mem_range, beq_iff_eq]
-      intro j hj
-      have := hint j (Nat.zero_le j) (by omega)
-      simpa [sumResolvedTree_eq] using this
+      intro j _
+      simpa [sumResolvedTree_eq] using hint j
 
 /-- Soundness of `checkWordBatch`: every index `idx ∈ [j0, j0 + sws.length)` has a verified
 sparse signed word. -/

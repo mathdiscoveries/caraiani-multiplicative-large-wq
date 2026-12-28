@@ -5,6 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
+public import CaraianiSemigroup.Exceptions
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Algebra.Group.Subsemigroup.Operations
@@ -21,13 +22,12 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.ZMod.Units
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
 
-import CaraianiSemigroup.ConcreteCases
 import Mathlib.Tactic.Positivity
 
 /-!
 # Challenge Specification Bridge for `CaraianiSemigroup`
 
-Discharges all 29 compared theorems of `Challenge.lean` under the exact
+Discharges all 39 compared theorems of `Challenge.lean` under the exact
 `CaraianiSemigroupChallenge` namespace via the pure-kernel `CaraianiSemigroup`
 library (zero `sorry`, zero `native_decide`, standard Lean 4 axioms only).
 Generated and checked by AI systems.
@@ -39,92 +39,11 @@ namespace CaraianiSemigroupChallenge
 
 open Finset
 
-/-! ### Core definitions (identical to `Challenge.lean`) -/
+/-! ### Witness-range hypotheses (identical to `Challenge.lean`)
 
-def hGen : ℚ := 1 / 2
-
-def gGen (q m : ℕ) : ℚ := ((q : ℚ) * (m : ℚ) + 1) / (2 * (m : ℚ))
-
-def WqGenSet (q : ℕ) : Set ℚ :=
-  {hGen} ∪ {x : ℚ | ∃ m : ℕ, Odd m ∧ x = gGen q m}
-
-def Wq (q : ℕ) : Subsemigroup ℚ :=
-  Subsemigroup.closure (WqGenSet q)
-
-def Aset (q : ℕ) : Set ℕ :=
-  {n : ℕ | 0 < n ∧ (n : ℚ) ∈ Wq q}
-
-def Bset (q : ℕ) : Set ℕ :=
-  {n : ℕ | 0 < n ∧ ((n : ℚ)⁻¹) ∈ Wq q}
-
-def WeakQxPlusOneConj21 (q : ℕ) : Prop :=
-  ∀ n : ℕ, 0 < n → ((n : ℚ)⁻¹) ∈ Wq q
-
-def WeakQxPlusOneConj22 (q : ℕ) : Prop :=
-  ∀ n : ℕ, 0 < n → ((n : ℚ) ∈ Wq q ↔ ¬ q ∣ n)
-
-def WqTargetSet (q : ℕ) : Set ℚ :=
-  {x : ℚ | 0 < x ∧ ¬ (q : ℤ) ∣ x.num}
-
-def IsPWitness (q p s1 s2 : ℕ) : Prop :=
-  1 ≤ s1 ∧ s1 < p ∧ 1 ≤ s2 ∧ s2 < p ∧
-  Odd s1 ∧ Odd s2 ∧
-  ¬ q ∣ s1 ∧ ¬ q ∣ s2 ∧
-  (2 * p) ∣ (q * s1 * s2 + 1) ∧
-  (q * s1 * s2 + 1) / (2 * p) < p
-
-def HasPWitness (q p : ℕ) : Prop :=
-  ∃ s1 s2 : ℕ, IsPWitness q p s1 s2
-
-def IsIWitness (q p D m : ℕ) : Prop :=
-  1 ≤ D ∧ D < p ∧ 1 ≤ m ∧ m < p ∧
-  (p * q) ∣ (2 * D * m - 1) ∧
-  ¬ q ∣ ((2 * D * m - 1) / (p * q))
-
-def HasIWitness (q p : ℕ) : Prop :=
-  ∃ D m : ℕ, IsIWitness q p D m
-
-noncomputable def eAdd (x : ℝ) : ℂ :=
-  Complex.exp (2 * Real.pi * Complex.I * x)
-
-def fejerWeight (L : ℕ) (t : ℤ) : ℕ :=
-  if t.natAbs < L then L - t.natAbs else 0
-
-noncomputable def fejerDirichlet (L : ℕ) (θ : ℝ) : ℂ :=
-  ∑ a ∈ Finset.range L, eAdd ((a : ℝ) * θ)
-
-noncomputable def kloostermanSum (p : ℕ) [NeZero p] (u v : ZMod p) : ℂ :=
-  ∑ x : (ZMod p)ˣ,
-    eAdd (((u * (x : ZMod p) + v * ((x⁻¹ : (ZMod p)ˣ) : ZMod p)).val : ℝ) / (p : ℝ))
-
-noncomputable def hyperbolaErr (p L₁ L₂ : ℕ) (f₁ f₂ : ℝ) : ℝ :=
-  (f₁ * ((p : ℝ) * (L₂ : ℝ) - f₂) + f₂ * ((p : ℝ) * (L₁ : ℝ) - f₁) +
-    2 * Real.sqrt (p : ℝ) * ((p : ℝ) * (L₁ : ℝ) - f₁) * ((p : ℝ) * (L₂ : ℝ) - f₂)) /
-    (p : ℝ) ^ 2
-
-def WeilKloostermanBound : Prop :=
-  ∀ (p : ℕ) [NeZero p], p.Prime → p ≠ 2 →
-    ∀ (u v : ZMod p), u ≠ 0 → v ≠ 0 →
-      ‖kloostermanSum p u v‖ ≤ 2 * Real.sqrt (p : ℝ)
-
-def R_I_sharp (q : ℕ) : ℕ :=
-  Nat.sqrt (32 * q ^ 4) + Nat.sqrt (64 * q ^ 3) + 2
-
-def P_sharp (q : ℕ) : ℕ :=
-  max ((64 * q + 1) ^ 2) ((R_I_sharp q) ^ 2)
-
-def WqAugGenSet (q B : ℕ) : Set ℚ :=
-  WqGenSet q ∪ {((q : ℚ)⁻¹)} ∪
-    {x : ℚ | ∃ r : ℕ, r ≤ B ∧ r.Prime ∧ r ≠ q ∧ (x = (r : ℚ) ∨ x = ((r : ℚ)⁻¹))}
-
-def WqAug (q B : ℕ) : Subsemigroup ℚ :=
-  Subsemigroup.closure (WqAugGenSet q B)
-
-def WqAugFull (q B : ℕ) : Subsemigroup ℚ :=
-  Subsemigroup.closure (WqAugGenSet q B ∪ {(q : ℚ)})
-
-def WitnessRangeHypSharp (q y : ℕ) : Prop :=
-  ∀ p : ℕ, y < p → p < P_sharp q → p.Prime → p ≠ q → HasPWitness q p ∧ HasIWitness q p
+`GPrimeSet` and `IsStateFn` are declared further below. The library modules declare the other
+definitions of `Challenge.lean`, under the same `CaraianiSemigroupChallenge` names, and use them
+through exported short names. -/
 
 def WitnessRangeHypSharp_q17 : Prop := WitnessRangeHypSharp 17 89
 
@@ -336,6 +255,59 @@ theorem witnessRange_q11_sharp : WitnessRangeHypSharp 11 43 :=
 theorem witnessRange_q13_sharp : WitnessRangeHypSharp 13 71 :=
   CaraianiSemigroup.witnessRange_q13_sharp
 
+/-! ### Exception Lists (Table 1) -/
+
+theorem table1_q3 :
+    ExactExceptionsBelow 3 (P_sharp 3)
+      {5, 7, 11, 13, 23, 31} :=
+  CaraianiSemigroup.table1_q3
+
+theorem table1_q5 :
+    ExactExceptionsBelow 5 (P_sharp 5)
+      {3, 7, 11, 13, 23, 29} :=
+  CaraianiSemigroup.table1_q5
+
+theorem table1_q7 :
+    ExactExceptionsBelow 7 (P_sharp 7)
+      {3, 5, 11, 13, 17, 19, 31, 43, 59, 61} :=
+  CaraianiSemigroup.table1_q7
+
+theorem table1_q11 :
+    ExactExceptionsBelow 11 (P_sharp 11)
+      {3, 5, 7, 17, 19, 41, 43} :=
+  CaraianiSemigroup.table1_q11
+
+theorem table1_q13 :
+    ExactExceptionsBelow 13 (P_sharp 13)
+      {3, 5, 7, 17, 19, 31, 37, 71} :=
+  CaraianiSemigroup.table1_q13
+
+theorem table1_q17 :
+    ExactExceptionsBelow 17 90
+      {3, 5, 7, 11, 13, 19, 31, 41, 43, 61, 73, 89} :=
+  CaraianiSemigroup.table1_q17
+
+theorem table1_q19 :
+    ExactExceptionsBelow 19 80
+      {3, 5, 7, 11, 13, 17, 23, 31, 43, 47, 71, 79} :=
+  CaraianiSemigroup.table1_q19
+
+theorem table1_q23 :
+    ExactExceptionsBelow 23 230
+      {3, 5, 7, 11, 13, 17, 19, 29, 37, 41, 43, 47, 53, 59, 67, 83, 109, 151, 229} :=
+  CaraianiSemigroup.table1_q23
+
+theorem table1_q29 :
+    ExactExceptionsBelow 29 504
+      {3, 5, 7, 11, 13, 17, 19, 23, 31, 37, 43, 53, 59, 71, 73, 79, 83, 101, 113, 149, 163, 167,
+        191, 193, 197, 503} :=
+  CaraianiSemigroup.table1_q29
+
+theorem table1_q31 :
+    ExactExceptionsBelow 31 600
+      {3, 5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 43, 53, 67, 71, 73, 103, 127, 131, 599} :=
+  CaraianiSemigroup.table1_q31
+
 /-! ### Duality and Group-Generation Definitions & Theorems (identical to `Challenge.lean`) -/
 
 def GPrimeSet (q : ℕ) : Set ℚ :=
@@ -345,22 +317,6 @@ def IsStateFn (q : ℕ) (f : ℚ → ℝ) : Prop :=
   (∀ x ∈ GPrimeSet q, ∀ y ∈ GPrimeSet q, f (x * y) = f x + f y) ∧
   f 2 ≤ 0 ∧
   ∀ m : ℕ, Odd m → ¬ q ∣ m → f ((2 * m : ℕ) : ℚ) ≤ f ((q * m + 1 : ℕ) : ℚ)
-
-def ElliottKishThm2 : Prop :=
-  ∀ (a A : ℕ) (b B : ℤ), 0 < a → 0 < A →
-    let Δ : ℤ := (a : ℤ) * B - (A : ℤ) * b
-    Δ ≠ 0 →
-    let δ : ℕ := (6 * (Int.gcd (a : ℤ) (A : ℤ) : ℤ) * ((a : ℤ) * (A : ℤ)) ^ 2 * Δ ^ 3).natAbs
-    ∀ (g : ℕ → ℂ) (c : ℂ),
-      g 1 = 1 →
-      (∀ m n, g (m * n) = g m * g n) →
-      (∀ n, 1 ≤ n → ‖g n‖ = 1) →
-      c ≠ 0 →
-      (∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n →
-        0 < (a : ℤ) * (n : ℤ) + b ∧ 0 < (A : ℤ) * (n : ℤ) + B ∧
-        g ((a : ℤ) * (n : ℤ) + b).toNat = c * g ((A : ℤ) * (n : ℤ) + B).toNat) →
-      ∃ ψ : DirichletCharacter ℂ δ,
-        ∀ p : ℕ, p.Prime → ¬ p ∣ δ → g p = ψ p
 
 theorem proposition9_group_generated (hEK : ElliottKishThm2) {q : ℕ}
     (hq : q.Prime) (hqodd : Odd q) :
