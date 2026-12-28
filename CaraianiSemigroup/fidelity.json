@@ -7,7 +7,7 @@
     "specification_definitions": 35,
     "compared_theorems": 39,
     "supporting": 275,
-    "note": "CaraianiSemigroup/Verify.lean runs #print axioms on 314 declarations: the 39 compared theorems and 275 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. Verify.lean gives the list. Supporting counts the queries outside the comparison set. The specification count follows the kernel comparator, including generated auxiliaries. Words of this record were corrected after the audit with AI systems of OpenAI. Each new passage was read in a fresh session that had not written it, the last by OpenAI."
+    "note": "CaraianiSemigroup/Verify.lean runs #print axioms on 314 declarations: the 39 compared theorems and 275 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. Verify.lean gives the list. Supporting counts the queries outside the comparison set. The specification count follows the kernel comparator, including generated auxiliaries. After the audit, AI systems corrected the wording of this record. Each new passage was then read by an AI system in a separate session that had not written it."
   },
   "claims": [
     {

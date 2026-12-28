@@ -1451,9 +1451,9 @@
       "path": "CaraianiSemigroup/fidelity.json",
       "source_sha256": "a516b031a100123e30b33d294ae22381b007f04d559618cdf9123b0a629b13bd",
       "source_lines": 764,
-      "reader_sha256": "9d1c366e2fd0f6d299c7c9213e148e3f445daa259f23c65cd8fcaebe7aad23c2",
+      "reader_sha256": "90673b8e62917d7f65674fc40bbc1548f1a59f0edfd97dd1b416e5e8e7eb9287",
       "reader_lines": 746,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "CaraianiSemigroup/receipt.json",
