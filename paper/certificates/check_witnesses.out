@@ -1,0 +1,5 @@
+q=3 P*(q)=37249: 3943 odd primes p < P*(q), p != q, searched; 3934 above y(q)=31; without a witness: [5, 7, 11, 13, 23, 31]
+q=5 P*(q)=103041: 9853 odd primes p < P*(q), p != q, searched; 9845 above y(q)=29; without a witness: [3, 7, 11, 13, 23, 29]
+q=7 P*(q)=201601: 18106 odd primes p < P*(q), p != q, searched; 18090 above y(q)=61; without a witness: [3, 5, 11, 13, 17, 19, 31, 43, 59, 61]
+q=11 P*(q)=954529: 75234 odd primes p < P*(q), p != q, searched; 75222 above y(q)=43; without a witness: [3, 5, 7, 17, 19, 41, 43]
+q=13 P*(q)=1774224: 133266 odd primes p < P*(q), p != q, searched; 133248 above y(q)=71; without a witness: [3, 5, 7, 17, 19, 31, 37, 71]

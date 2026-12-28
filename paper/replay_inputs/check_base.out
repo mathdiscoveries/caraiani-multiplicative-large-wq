@@ -1,0 +1,17 @@
+negative control rejected (referee g(-1), exponents 1.5): generator key -1 is neither 0 nor a positive odd integer
+negative control rejected (float exponent 1.0): word for 2: exponent not an integer >= 0
+negative control rejected (empty generator set): no generators
+negative control rejected (even key g(2)): generator key 2 is neither 0 nor a positive odd integer
+negative control rejected (word key -1): generator key '-1'
+negative control rejected (boolean exponent): word for 2: exponent not an integer >= 1
+q=3 y=31: PASS (34 generators; 1 in W_q; r and 1/r in W_q for all 10 primes r <= 31, r != 3)
+q=5 y=29: PASS (32 generators; 1 in W_q; r and 1/r in W_q for all 9 primes r <= 29, r != 5)
+q=7 y=61: PASS (101 generators; 1 in W_q; r and 1/r in W_q for all 17 primes r <= 61, r != 7)
+q=11 y=43: PASS (54 generators; 1 in W_q; r and 1/r in W_q for all 13 primes r <= 43, r != 11)
+q=13 y=71: PASS (109 generators; 1 in W_q; r and 1/r in W_q for all 19 primes r <= 71, r != 13)
+q=17 y=89: PASS (138 generators; 1 in W_q; r and 1/r in W_q for all 23 primes r <= 89, r != 17)
+q=19 y=79: PASS (115 generators; 1 in W_q; r and 1/r in W_q for all 21 primes r <= 79, r != 19)
+q=23 y=229: PASS (596 generators; 1 in W_q; r and 1/r in W_q for all 49 primes r <= 229, r != 23)
+q=29 y=503: PASS (2034 generators; 1 in W_q; r and 1/r in W_q for all 95 primes r <= 503, r != 29)
+q=31 y=599: PASS (2249 generators; 1 in W_q; r and 1/r in W_q for all 108 primes r <= 599, r != 31)
+all 10 base certificates pass: q = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]

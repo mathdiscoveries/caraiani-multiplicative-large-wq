@@ -1,0 +1,29 @@
+Base certificates parsed from lean/CaraianiSemigroup/BaseCerts*
+  q=3: y(q)=31, basis 10 primes, 34 generators, relation and 10 prime words verified; largest |exponent| has 6 digits
+  q=5: y(q)=29, basis 9 primes, 32 generators, relation and 9 prime words verified; largest |exponent| has 6 digits
+  q=7: y(q)=61, basis 17 primes, 101 generators, relation and 17 prime words verified; largest |exponent| has 8 digits
+  q=11: y(q)=43, basis 13 primes, 54 generators, relation and 13 prime words verified; largest |exponent| has 13 digits
+  q=13: y(q)=71, basis 19 primes, 109 generators, relation and 19 prime words verified; largest |exponent| has 10 digits
+  q=17: y(q)=89, basis 23 primes, 138 generators, relation and 23 prime words verified; largest |exponent| has 9 digits
+  q=19: y(q)=79, basis 21 primes, 115 generators, relation and 21 prime words verified; largest |exponent| has 9 digits
+  q=23: y(q)=229, basis 49 primes, 100 generators, relation and 49 prime words verified; largest |exponent| has 8 digits
+  q=29: y(q)=503, basis 95 primes, 197 generators, relation and 95 prime words verified; largest |exponent| has 10 digits
+  q=31: y(q)=599, basis 108 primes, 225 generators, relation and 108 prime words verified; largest |exponent| has 8 digits
+  10 base certificates verified
+Witness trees parsed from lean/CaraianiSemigroup/WitnessQ*
+  q=3: 2 ranges tile (31, 37249); 3934 primes, each with a verified P-witness and I-witness
+  q=5: 3 ranges tile (29, 103041); 9845 primes, each with a verified P-witness and I-witness
+  q=7: 4 ranges tile (61, 201601); 18090 primes, each with a verified P-witness and I-witness
+  q=11: 13 ranges tile (43, 954529); 75222 primes, each with a verified P-witness and I-witness
+  q=13: 21 ranges tile (71, 1774224); 133248 primes, each with a verified P-witness and I-witness
+  240339 witness primes verified in all
+Negative controls (broken copies of real data)
+  relation exponent + 1: rejected
+  relation exponent 0: rejected
+  word exponent + 1: rejected
+  basis prime dropped: rejected
+  stored factorization changed: rejected
+  generator key made even: rejected
+  witness s1 changed: rejected
+  witness kI made divisible by q: rejected
+certificate.py: every check passed
