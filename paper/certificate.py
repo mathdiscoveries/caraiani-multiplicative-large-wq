@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent reader of the certificates serialized in the Lean library.
 
-The Lean modules under lean/CaraianiSemigroup/ carry two kinds of data that
+The Lean modules in CaraianiSemigroup/ carry two kinds of data that
 the kernel checks with `decide`: base certificates (BaseCertsQ*.lean) and
 packed witness trees (WitnessQ*.lean). This script parses that data straight
 from the .lean source text and checks it without the Lean checkers'
@@ -41,10 +41,13 @@ TOKEN = re.compile(r'\s*(\d+|\.[A-Za-z]+|[A-Za-z_][\w.]*|\+\+|[()\[\],⟨⟩])')
 def lean_dir():
     """The CaraianiSemigroup Lean folder holding the certificates.
 
-    It looks beside this folder and in the folders above it. Exits with an error naming
-    every place looked when none of them holds the certificates."""
+    In mathdisc it is findings/<slug>/lean/CaraianiSemigroup, with this
+    script in papers/<slug>/draft6/. In the public repository of the
+    paper it is CaraianiSemigroup/ at the top, with this script in
+    paper/. Exits with an error naming every place looked when none of
+    them holds the certificates."""
     up = HERE.parents
-    cands = []
+    cands = [up[0] / 'CaraianiSemigroup']
     if len(up) > 2:
         cands += [up[2] / 'findings' / SLUG / 'lean' / 'CaraianiSemigroup',
                   up[2] / 'lean' / 'CaraianiSemigroup']
