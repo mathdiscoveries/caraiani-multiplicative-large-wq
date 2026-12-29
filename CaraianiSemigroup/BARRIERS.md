@@ -10,7 +10,7 @@ contains 39 `sorry` specification placeholders per the Palomar Comparator interf
 which Comparator checks `Solution.lean`.
 
 Two published analytic number theory results are passed as explicit `Prop` parameters.
-The repository's 128-bit C program reported external computations (not included in this standalone package) verified five
+The repository's 128-bit C program `paper/certificates/check_witnesses_full.c` verified five
 finite witness ranges outside Lean. Lean does not check that computation, so
 `theorem5_further_primes_of_witnesses` takes those ranges as explicit hypotheses. The exact
 small-prime exception lists of the companion computational proposition (`prop_certs`) are proved in Lean
@@ -99,7 +99,7 @@ hypotheses:
   them. This projected cost is the reason `WitnessRangeHypSharp_q17..q31` remain explicit `Prop`
   hypotheses in Lean.
 - **Verification outside Lean.** The script `paper/certificates/run_witnesses_full.sh`
-compiles the 128-bit C program reported external computations (not included in this standalone package) and runs it
+  compiles the 128-bit C program `paper/certificates/check_witnesses_full.c` and runs it
   for all ten values of `q`. The recorded output in `paper/certificates/check_witnesses_full.out`
   shows no exceptions in the five ranges above. Lean does not check this computation, so
   `theorem5_further_primes_of_witnesses` takes the five ranges as explicit `Prop` hypotheses.

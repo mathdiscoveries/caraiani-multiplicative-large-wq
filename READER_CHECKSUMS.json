@@ -1,15 +1,7 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages.",
   "files": [
-    {
-      "path": "CaraianiSemigroup/BARRIERS.md",
-      "source_sha256": "dd9b8812bc3142380a506f93d437b126bf454d12d69f502206666ec636faa449",
-      "source_lines": 139,
-      "reader_sha256": "931996fc1a33044867990dbb975ab67942bb15c655ce32825ec982c5aab9bb0f",
-      "reader_lines": 139,
-      "summary": "standalone reader metadata export"
-    },
     {
       "path": "CaraianiSemigroup/BaseCertsQ11_19.lean",
       "source_sha256": "fa80b919f2bce80acc6468feafc34d16b1c2676c89c0283ffed19a52f1607792",
@@ -1449,15 +1441,15 @@
     },
     {
       "path": "CaraianiSemigroup/fidelity.json",
-      "source_sha256": "a516b031a100123e30b33d294ae22381b007f04d559618cdf9123b0a629b13bd",
+      "source_sha256": "4d81ae9039fc0458193440ead3f258ac1c75f46f85a8b0a74385f0a691b1e03f",
       "source_lines": 764,
-      "reader_sha256": "90673b8e62917d7f65674fc40bbc1548f1a59f0edfd97dd1b416e5e8e7eb9287",
+      "reader_sha256": "22a88f95c059da7f8bab5b1b501188b9d41119f6b262326c8c121cecf9f8b7a7",
       "reader_lines": 746,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "CaraianiSemigroup/receipt.json",
-      "source_sha256": "35be73630c1537ccbf07a90afe5c44f649b1f8c9e28f45e63395dec5bd39b3ea",
+      "source_sha256": "c60de819f361bf7721e0935f4e44b8e747108bea21d5ef3438d859917719621f",
       "source_lines": 6306,
       "reader_sha256": "884043dee8a420d5f3fb261fd8b1580c1c7214a01e6b4e33b4ae1b70da7eb57f",
       "reader_lines": 5590,
@@ -1467,9 +1459,9 @@
       "path": "README.md",
       "source_sha256": "7bb43e4e703e1ba5def23b257de3cc65234791f7d278d0263c6e5fac639607f0",
       "source_lines": 40,
-      "reader_sha256": "f698f248f2b01fbb81c5504c40f9a5801abeda8baf393e7e207b9accde794be9",
+      "reader_sha256": "6b367ecf07f8d6860986673a1e646df68765375bec009a22133d788859c22e0b",
       "reader_lines": 42,
-      "summary": "standalone reader metadata export; reader checksum note added"
+      "summary": "reader checksum note added"
     },
     {
       "path": "Solution.lean",
