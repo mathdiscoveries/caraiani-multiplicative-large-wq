@@ -234,7 +234,6 @@ def search_table(out, transcript):
 
 def main():
     out = Emitter()
-    certificate.LEAN = DATA / 'lean'
     checked_output(out, 'base certificate replay', check_base.main, DATA/'check_base.out')
     transcript = checked_output(out, 'Lean certificate replay', certificate.main,
                                 HERE/'certificate.out')

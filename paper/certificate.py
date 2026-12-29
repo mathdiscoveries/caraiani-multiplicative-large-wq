@@ -32,22 +32,23 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SLUG = 'caraiani-multiplicative-large-wq'
-LEAN = None  # set by main() from lean_dir(); compute.py sets its own copy
+LEAN = None  # set by main() from lean_dir()
 PACK = 1 << 50
 FIELD = 1 << 10
 TOKEN = re.compile(r'\s*(\d+|\.[A-Za-z]+|[A-Za-z_][\w.]*|\+\+|[()\[\],⟨⟩])')
 
 
 def lean_dir():
-    """The CaraianiSemigroup Lean folder holding the certificates.
+    """Locate the certificate modules in the staged or installed library.
 
-    In mathdisc it is findings/<slug>/lean/CaraianiSemigroup, with this
-    script in papers/<slug>/draft6/. In the public repository of the
-    paper it is CaraianiSemigroup/ at the top, with this script in
-    paper/. Exits with an error naming every place looked when none of
-    them holds the certificates."""
+    The computation sandbox stages the library under lean/ beside this
+    script. In this paper's public repository, CaraianiSemigroup/ and
+    paper/ are siblings. A source checkout keeps the library with the
+    finding.
+    """
     up = HERE.parents
-    cands = [up[0] / 'CaraianiSemigroup']
+    cands = [HERE / 'lean' / 'CaraianiSemigroup',
+             up[0] / 'CaraianiSemigroup']
     if len(up) > 2:
         cands += [up[2] / 'findings' / SLUG / 'lean' / 'CaraianiSemigroup',
                   up[2] / 'lean' / 'CaraianiSemigroup']
