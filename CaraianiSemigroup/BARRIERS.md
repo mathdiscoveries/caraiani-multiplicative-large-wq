@@ -2,7 +2,7 @@
 
 All 39 compared statements of `Challenge.lean` are proved in `CaraianiSemigroup/ChallengeBridge.lean`
 and the `CaraianiSemigroup` library imported by `Solution.lean` (56 library submodules, 61 `.lean` files
-of the Lean project (without the copies in `paper/replay_inputs/lean/`), 314 public theorems and
+of the Lean project, 314 public theorems and
 lemmas explicitly listed and axiom-audited in `CaraianiSemigroup/Verify.lean`) in pure-kernel
 Lean 4 (zero `sorry`, zero `native_decide`,
 standard axioms `propext`, `Classical.choice`, `Quot.sound` only). `Challenge.lean` intentionally
@@ -76,8 +76,9 @@ hypotheses:
 - **Comparison with pure-kernel Theorem 4 (`q ∈ {3, 5, 7, 11, 13}`):** Theorem 4 already verifies
   **240,339** primes (`3,934 + 9,845 + 18,090 + 75,222 + 133,248`) inside Lean's pure kernel
   (zero `native_decide`), across **38 Lean witness modules** (`4,236,134` bytes, `~4.24 MB` of
-  packed tree source) with a trial-division primorial up to `B = 1332` (216 odd primes, 566
-  decimal digits, 1,878 bits).
+  packed tree source). The largest trial-division bound is `B = 1331` in the final block for
+  `q = 13`, whose upper endpoint is `1332²`. The product of the 216 odd primes up to this
+  bound has 566 decimal digits (1,878 bits).
 - **Barrier (`external_compute_scale`):** Using the same kernel checker for Theorem 5 would require
   **6,818,076** prime witness checks (**28.37×** the count for Theorem 4) and **48,055,880**
   odd-composite rejections. The primorial bound varies by block because the checker requires

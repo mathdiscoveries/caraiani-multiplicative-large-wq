@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": "CaraianiSemigroup/BaseCertsQ11_19.lean",
@@ -1449,7 +1449,7 @@
     },
     {
       "path": "CaraianiSemigroup/receipt.json",
-      "source_sha256": "c60de819f361bf7721e0935f4e44b8e747108bea21d5ef3438d859917719621f",
+      "source_sha256": "ae24e5637847fe9ab0263f26987e2e6c4522565fd7e0d2f9ebc7dd7b75d3d030",
       "source_lines": 6306,
       "reader_sha256": "884043dee8a420d5f3fb261fd8b1580c1c7214a01e6b4e33b4ae1b70da7eb57f",
       "reader_lines": 5590,
@@ -1457,9 +1457,9 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "7bb43e4e703e1ba5def23b257de3cc65234791f7d278d0263c6e5fac639607f0",
+      "source_sha256": "95f67fd07cc501eb873b81c5afe665884c858fcf40d46dde71ef47e346dd7ecf",
       "source_lines": 40,
-      "reader_sha256": "6b367ecf07f8d6860986673a1e646df68765375bec009a22133d788859c22e0b",
+      "reader_sha256": "b4c2dfe9e27ed2829526ab439a62eb077d82094d75391236ed0b280934ced04a",
       "reader_lines": 42,
       "summary": "reader checksum note added"
     },
@@ -1482,9 +1482,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "28c8fac0b6aea2eb93b0e19b64eadadd67988927cb8340d11c0ebf1848a11242",
+      "source_sha256": "7f33aff132ea3751ac066d94b22bb3cbfbbf5b436e97dccb8c2066d5307afff5",
       "source_lines": 298,
-      "reader_sha256": "57356fcdbc30ef9fa361b5e0aadb7c4143a1cb22f43751f7e9e835ec11036a2a",
+      "reader_sha256": "ce3bc872530724a7aae0bbc346f57837906fc6de751875fa91ba74219081247e",
       "reader_lines": 295,
       "summary": "standalone reader metadata export"
     },
