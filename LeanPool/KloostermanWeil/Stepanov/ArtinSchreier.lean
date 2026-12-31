@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Charlie Dorsey
 -/
 /- Vendored from LeanPool/lean-pool (Apache-2.0) at commit
-4b8c2a631dcc7dee03f1b22081078e05930e66a3, file `LeanPool/KloostermanWeil/Stepanov/ArtinSchreier.lean`. See `LeanPool/LICENSE`. -/
+4b8c2a631dcc7dee03f1b22081078e05930e66a3, file `LeanPool/KloostermanWeil/Stepanov/ArtinSchreier.lean`. See `LeanPool/LICENSE`.
+Changed: the docstring of `artinSchreierLinear`. -/
 module
 
 public import Mathlib.FieldTheory.Finite.GaloisField
@@ -28,7 +29,7 @@ open scoped BigOperators
 
 namespace KloostermanWeil.Stepanov
 
-/-- The linear map `x ↦ x^p - x` on the degree-`n` finite field. -/
+/-- The linear map `x ↦ x^p - x` on `GaloisField p n`. For positive `n` the field has degree `n` over `ZMod p`. -/
 noncomputable def artinSchreierLinear (p n : ℕ) [Fact p.Prime] :
     GaloisField p n →ₗ[ZMod p] GaloisField p n :=
   (FiniteField.frobeniusAlgHom (ZMod p) (GaloisField p n)).toLinearMap -

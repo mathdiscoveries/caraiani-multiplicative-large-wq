@@ -87,9 +87,12 @@ certificates (`BaseCertsQ3_7.lean`, `BaseCertsQ11_19.lean`, `BaseCertsQ23.lean`,
   The repository's 128-bit C program `paper/certificates/check_witnesses_full.c` verified
   these five ranges outside Lean. Lean does not check the computation and takes the ranges
   as explicit hypotheses (see `CaraianiSemigroup/BARRIERS.md`).
-* **Zero-state corollaries (`Wq_eq_target_implies_only_zero_state`, `theorem10_only_zero_state_q3`
-  .. `theorem10_only_zero_state_q13`, `theorem10_only_zero_state_of_certs_sharp`):** The only
-  state on `G'_q` is identically zero, needing **no `ElliottKishThm2`**.
+* **Zero-state corollaries:** For an odd prime `q`, if `W_q = WqTargetSet q`, then the only state on
+  `G'_q` is identically zero (`Wq_eq_target_implies_only_zero_state`). Assuming
+  `WeilKloostermanBound`, the same conclusion holds for `q ∈ {3, 5, 7, 11, 13}`
+  (`theorem10_only_zero_state_q3` .. `theorem10_only_zero_state_q13`), and for every odd prime `q`
+  and `y : ℕ` that satisfy `BaseCertHyp q y` and `WitnessRangeHypSharp q y`
+  (`theorem10_only_zero_state_of_certs_sharp`). None of them needs **`ElliottKishThm2`**.
 -/
 
 @[expose] public section
@@ -99,8 +102,9 @@ namespace CaraianiSemigroup
 /-! ### Explicit Certificate Hypotheses and Threshold Values -/
 
 /-- Explicit base-certificate hypothesis for `(q, y)`: `1 ∈ W_q` and `r, r⁻¹ ∈ W_q` for every
-prime `r ≤ y` with `r ≠ q`. Unconditionally proved in Lean's pure kernel for ALL TEN primes
-`q ∈ {3, 5, 7, 11, 13, 17, 19, 23, 29, 31}` via `baseCert_q3` .. `baseCert_q31`. -/
+prime `r ≤ y` with `r ≠ q`. Unconditionally proved in Lean's pure kernel for the ten pairs
+`(q, y)` = `(3, 31)`, `(5, 29)`, `(7, 61)`, `(11, 43)`, `(13, 71)`, `(17, 89)`, `(19, 79)`,
+`(23, 229)`, `(29, 503)`, `(31, 599)` via `baseCert_q3` .. `baseCert_q31`. -/
 def BaseCertHyp (q y : ℕ) : Prop :=
   (1 : ℚ) ∈ Wq q ∧ ∀ r : ℕ, r ≤ y → r.Prime → r ≠ q → r ∈ Aset q ∧ r ∈ Bset q
 
@@ -110,7 +114,8 @@ def WitnessRangeHyp (q y : ℕ) : Prop :=
 
 /-- Explicit sharpened witness-range hypothesis for `(q, y)`: every prime `p` with
 `y < p < P_sharp q` and `p ≠ q` admits both a P-witness and an I-witness. Unconditionally proved
-in Lean's pure kernel for all five primes `q ∈ {3, 5, 7, 11, 13}`. -/
+in Lean's pure kernel for the five pairs `(q, y)` = `(3, 31)`, `(5, 29)`, `(7, 61)`, `(11, 43)`,
+`(13, 71)`. -/
 def _root_.CaraianiSemigroupChallenge.WitnessRangeHypSharp (q y : ℕ) : Prop :=
   ∀ p : ℕ, y < p → p < P_sharp q → p.Prime → p ≠ q → HasPWitness q p ∧ HasIWitness q p
 

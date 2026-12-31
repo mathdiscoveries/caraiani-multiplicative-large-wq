@@ -36,8 +36,12 @@ weak `qx + 1` multiplicative semigroup `W_q` (Caraiani, *Adv. Appl. Math.* 45 (2
 * **Lemma B** (`lemmaB_P_identity`, `lemmaB_I_identity`, `lemmaB_P_step`, `lemmaB_I_step`):
   the P-step and I-step identities, witness predicates `IsPWitness`, `IsIWitness`, `HasPWitness`,
   `HasIWitness`, and the witness-factor remark (`P_witness_k_bounds`, `I_witness_k_bounds`).
-* **Lemma C** (`lemmaC_induction_subsemigroup`, `lemmaC_induction`): strong induction on primes
-  from any base threshold `y ≥ 2` characterizing `W_q` and both Caraiani Conjectures 2.1 and 2.2.
+* **Lemma C** (`lemmaC_induction_subsemigroup`, `lemmaC_induction`): strong induction on primes.
+  For an odd prime `q` and any `y : ℕ`, if `1 ∈ W_q`, if `r, r⁻¹ ∈ W_q` for every prime `r ≤ y` with
+  `r ≠ q`, and if every prime `p > y` with `p ≠ q` has both a P-witness and an I-witness, then
+  `W_q = WqTargetSet q` and Caraiani Conjectures 2.1 and 2.2 hold for `q` (`lemmaC_induction`).
+  `lemmaC_induction_subsemigroup` is the same induction for a subsemigroup `S` with
+  `W_q ≤ S ≤ WqTargetSubsemigroup q` in place of `W_q`, and concludes `S = WqTargetSet q`.
 * **Lemma G** (`lemmaG_positive_relation_group`): a finite positive relation forces the generated
   subsemigroup to be closed under inverses.
 -/
@@ -636,7 +640,7 @@ theorem lemmaB_steps_full {q p : ℕ} (hq : q.Prime) (hqodd : Odd q)
     exact (Wq q).mul_mem ((Wq q).mul_mem ((Wq q).mul_mem
       (gGen_mem_Wq hkp_odd) hAk.2) hBD.2) hBm.2
 
-/-! ### Lemma C: Strong induction from a base bound `y ≥ 2` -/
+/-! ### Lemma C: Strong induction from a base bound `y : ℕ` -/
 
 /-- Helper: if `1 ∈ S` and every prime `r < N` (`r ≠ q`) has `r, r⁻¹ ∈ S`, then every
 positive integer `n < N` not divisible by `q` has `n, n⁻¹ ∈ S`. -/

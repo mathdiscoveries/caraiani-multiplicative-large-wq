@@ -44,8 +44,9 @@ bound):
   for prime `p`, namely `K(0, 0; p) = p - 1` and `K(u, 0; p) = K(0, v; p) = -1` for `u, v ≠ 0`
   modulo `p`, and the explicit
   minimal literature hypothesis `WeilKloostermanBound` (zero custom axioms).
-* **Lemma 2** (`lemma2_twisted_hyperbola`) and its three corollaries
-  (`hyperbolaErr_LL_eq`, `hyperbolaErr_fL_le`, `hyperbolaErr_ff_le`).
+* **Lemma 2** (`lemma2_twisted_hyperbola`), an evaluation of its error term `hyperbolaErr`
+  (`hyperbolaErr_LL_eq`) and three upper bounds for that term (`hyperbolaErr_fL_le`,
+  `hyperbolaErr_Lf_le`, `hyperbolaErr_ff_le`).
 -/
 
 @[expose] public section
@@ -963,8 +964,11 @@ theorem zmod_fourier_inversion {p : ℕ} [NeZero p] (W : ZMod p → ℂ) (x : ZM
     exact absurd (Finset.mem_univ x) hx
 
 /-- **Lemma 2 (Twisted hyperbola count)** (`report.md` §3.1):
-Given Weil's bound for Kloosterman sums, the Fejér-weighted twisted count on the hyperbola
-`φ₁(t₁) φ₂(t₂) ≡ c (mod p)` satisfies `‖N - (p-1) z₁ z₂ / p²‖ ≤ E(f₁, f₂)`. -/
+Given Weil's bound for Kloosterman sums, let `p` be an odd prime, let `L₁, L₂ ≤ p`, let `c` be
+nonzero modulo `p`, and let `φᵢ(t) = aᵢ t + bᵢ` with integers `aᵢ, bᵢ` and `a₁, a₂` nonzero
+modulo `p`. Then the Fejér-weighted twisted count `N` on the hyperbola
+`φ₁(t₁) φ₂(t₂) ≡ c (mod p)` satisfies
+`‖N - (p-1) z₁ z₂ / p²‖ ≤ E(f₁, f₂)`, where `fᵢ = ‖zᵢ‖`. -/
 theorem lemma2_twisted_hyperbola (hWeil : WeilKloostermanBound)
     {p L₁ L₂ : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (hL₁ : L₁ ≤ p) (hL₂ : L₂ ≤ p)
@@ -1344,7 +1348,7 @@ theorem lemma2_twisted_hyperbola (hWeil : WeilKloostermanBound)
   rw [div_eq_inv_mul]
   exact mul_le_mul_of_nonneg_left htri (by positivity)
 
-/-! ### Three elementary bounds on `hyperbolaErr` (`report.md` §3.1) -/
+/-! ### An evaluation of `hyperbolaErr` and three upper bounds for it (`report.md` §3.1) -/
 
 theorem hyperbolaErr_LL_eq {p L : ℕ} (hp : 0 < p) :
     hyperbolaErr p L L ((L : ℝ) ^ 2) ((L : ℝ) ^ 2) =

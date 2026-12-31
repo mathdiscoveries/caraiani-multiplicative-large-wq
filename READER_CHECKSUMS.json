@@ -155,12 +155,12 @@
     },
     {
       "path": "CaraianiSemigroup/ConcreteCases.lean",
-      "source_sha256": "d2126d03259d79a63afa030fa17e4b1a5075c08e19c2a2a4f8d3a644a1c848d1",
-      "source_lines": 456,
-      "reader_sha256": "d2126d03259d79a63afa030fa17e4b1a5075c08e19c2a2a4f8d3a644a1c848d1",
-      "reader_lines": 456,
+      "source_sha256": "3f72ddecb2685b8b4600f968ea7de0dce56586386b9a0a36648b887b89175d97",
+      "source_lines": 461,
+      "reader_sha256": "3f72ddecb2685b8b4600f968ea7de0dce56586386b9a0a36648b887b89175d97",
+      "reader_lines": 461,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "f1b13c654b383aa6c6c794fd6e552a8bb913f69fb3eb52ddf0a4dc13fdf395ad",
+      "dossier_sha256": "d2126d03259d79a63afa030fa17e4b1a5075c08e19c2a2a4f8d3a644a1c848d1",
       "dossier_code_sha256": "7bd3889676e5ae714ab461d901f485f3ca7e276984a41babfa124d99aa70f415",
       "dossier_doc_slots": [
         [
@@ -333,16 +333,232 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "d2126d03259d79a63afa030fa17e4b1a5075c08e19c2a2a4f8d3a644a1c848d1",
+        "f1b13c654b383aa6c6c794fd6e552a8bb913f69fb3eb52ddf0a4dc13fdf395ad"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/Defs.lean",
+      "source_sha256": "5ec0e22a26a6fd2ec0c26de094163a157bc5ae38ceff03e8aa4844852340d527",
+      "source_lines": 873,
+      "reader_sha256": "5ec0e22a26a6fd2ec0c26de094163a157bc5ae38ceff03e8aa4844852340d527",
+      "reader_lines": 873,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "64ab0381481aea1181d3b11bbea031adae6c1ae2caf64846a7d531b6098ffc61",
+      "dossier_code_sha256": "f7c4294028def2ea4ac4cbe25b213d0da929c764cf00daf5f74546fce726fab1",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "mod_doc"
+        ],
+        [
+          118,
+          false,
+          "mod_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "mod_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          331,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          370,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ],
+        [
+          395,
+          false,
+          "decl_doc"
+        ],
+        [
+          401,
+          false,
+          "decl_doc"
+        ],
+        [
+          493,
+          false,
+          "mod_doc"
+        ],
+        [
+          493,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ],
+        [
+          624,
+          false,
+          "decl_doc"
+        ],
+        [
+          633,
+          false,
+          "mod_doc"
+        ],
+        [
+          633,
+          false,
+          "decl_doc"
+        ],
+        [
+          650,
+          false,
+          "decl_doc"
+        ]
       ]
     },
     {
       "path": "CaraianiSemigroup/Duality.lean",
-      "source_sha256": "743f878a6d35904d685df815959c255a108d9b2ee51221d8b8ca9978cc49ac1b",
+      "source_sha256": "045aff50ddd21d032ea063e3cb178f34a3ffb4f41a3bbc59d9038d93b430901e",
       "source_lines": 2737,
-      "reader_sha256": "743f878a6d35904d685df815959c255a108d9b2ee51221d8b8ca9978cc49ac1b",
+      "reader_sha256": "045aff50ddd21d032ea063e3cb178f34a3ffb4f41a3bbc59d9038d93b430901e",
       "reader_lines": 2737,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "807e191dfc8ac0ce76a2d01d4b47d9b5c870b21ddcf38f94aff673c6f5e5de94",
+      "dossier_sha256": "743f878a6d35904d685df815959c255a108d9b2ee51221d8b8ca9978cc49ac1b",
       "dossier_code_sha256": "021b6bf076b170d816f552fa22b1f9c9cf5066e76b337b3b6a4729c03f71efcf",
       "dossier_doc_slots": [
         [
@@ -467,8 +683,146 @@
         ]
       ],
       "dossier_sha256s": [
+        "743f878a6d35904d685df815959c255a108d9b2ee51221d8b8ca9978cc49ac1b",
         "807e191dfc8ac0ce76a2d01d4b47d9b5c870b21ddcf38f94aff673c6f5e5de94",
         "282215510ffb05481fe64a15e2a33062d143fd5e5b91ea8eb0102d53b7043ad0"
+      ]
+    },
+    {
+      "path": "CaraianiSemigroup/FejerKloosterman.lean",
+      "source_sha256": "a02835e19a916cf17b2c12af4dc1a0055e7dfb908e0ec1c8e11536d8518af00a",
+      "source_lines": 1468,
+      "reader_sha256": "a02835e19a916cf17b2c12af4dc1a0055e7dfb908e0ec1c8e11536d8518af00a",
+      "reader_lines": 1468,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b1160bb495d5250b44030b7483c5f42f68bf267ffbd13c62a36e6b261d95211f",
+      "dossier_code_sha256": "0c63d0a0ffe3c98710b5b5e4a0e436ce6652f2110a50b2d769c49ece7f1a447c",
+      "dossier_doc_slots": [
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "mod_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "mod_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          507,
+          false,
+          "decl_doc"
+        ],
+        [
+          593,
+          false,
+          "decl_doc"
+        ],
+        [
+          729,
+          false,
+          "decl_doc"
+        ],
+        [
+          762,
+          false,
+          "mod_doc"
+        ],
+        [
+          762,
+          false,
+          "decl_doc"
+        ],
+        [
+          815,
+          false,
+          "decl_doc"
+        ],
+        [
+          820,
+          false,
+          "mod_doc"
+        ],
+        [
+          820,
+          false,
+          "decl_doc"
+        ],
+        [
+          825,
+          false,
+          "decl_doc"
+        ],
+        [
+          849,
+          false,
+          "decl_doc"
+        ],
+        [
+          1223,
+          false,
+          "mod_doc"
+        ],
+        [
+          1308,
+          false,
+          "decl_doc"
+        ]
       ]
     },
     {
@@ -697,12 +1051,12 @@
     },
     {
       "path": "CaraianiSemigroup/StepTheoremSharp.lean",
-      "source_sha256": "3eaddfad15bd3a61415c56e934c868fc617f83d530f25d81bb3b6f90fb88d8f3",
+      "source_sha256": "fa61f4e370d15c107ee3d3bb108038ee7a6f1dcd772763afbd5c7faa7e7f2544",
       "source_lines": 1775,
-      "reader_sha256": "3eaddfad15bd3a61415c56e934c868fc617f83d530f25d81bb3b6f90fb88d8f3",
+      "reader_sha256": "fa61f4e370d15c107ee3d3bb108038ee7a6f1dcd772763afbd5c7faa7e7f2544",
       "reader_lines": 1775,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "79d36033c4e7b92c5001c5959b9adcc8f66b062c201033b2ceee04eb3b1a04f1",
+      "dossier_sha256": "3eaddfad15bd3a61415c56e934c868fc617f83d530f25d81bb3b6f90fb88d8f3",
       "dossier_code_sha256": "8c81dbfd85bb217ed11a8c9a9995cdbd576ac8f3de2adff99ec67e47333e98c2",
       "dossier_doc_slots": [
         [
@@ -792,6 +1146,7 @@
         ]
       ],
       "dossier_sha256s": [
+        "3eaddfad15bd3a61415c56e934c868fc617f83d530f25d81bb3b6f90fb88d8f3",
         "79d36033c4e7b92c5001c5959b9adcc8f66b062c201033b2ceee04eb3b1a04f1",
         "f647f159ded8201e9641b4ccdbe196eccc41d43ad89c0f2f36f4d9d6755c8fa0"
       ]
@@ -1453,26 +1808,236 @@
     },
     {
       "path": "CaraianiSemigroup/fidelity.json",
-      "source_sha256": "4759876b051432748a141e5c2204c6a48fc36e14959ce849ee0aae6259fe918b",
-      "source_lines": 754,
-      "reader_sha256": "2caa121863d6f21bbb6a775a3e418879d5c4877243a45f3b50e9e9037546ebfe",
-      "reader_lines": 736,
+      "source_sha256": "bc0837031820ce32bad2fa7e62202dc087993578deaec89b7ac3d414c10f123c",
+      "source_lines": 718,
+      "reader_sha256": "fbad1019708a3a50e597261b280896b6063827bb23d7121fe7f6239a25c5f2c2",
+      "reader_lines": 695,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "CaraianiSemigroup/receipt.json",
-      "source_sha256": "78933e4c8bf13b438add88c2827eb13615f3303345629847a1214bee86ed7270",
-      "source_lines": 6363,
-      "reader_sha256": "018df20053f976e7c2433827e5d362abba8198fa2eba55849e6bd29bd0f4b0a1",
-      "reader_lines": 5631,
+      "source_sha256": "1321d22d16762212153e55a762726c2fff2358c791ace50b08c93ec1678603c0",
+      "source_lines": 6388,
+      "reader_sha256": "cadfb06326b817d60ce2e2d54de5a5daebfddae8cc979eb07a956204178c6b90",
+      "reader_lines": 5632,
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "LeanPool/KloostermanWeil/Carlitz/ClassGhost.lean",
+      "source_sha256": "05582d32a7d93d89556b8e8e72847296b111726472ece67eefce25bbeee94ea8",
+      "source_lines": 178,
+      "reader_sha256": "05582d32a7d93d89556b8e8e72847296b111726472ece67eefce25bbeee94ea8",
+      "reader_lines": 178,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c6195e010e57cf41c2da26e23756803f810a67d8ad17d8b90c19b1695b12a9ce",
+      "dossier_code_sha256": "3668a57f18f1f14bc4a5e3f716e6a69033870912bfce6f20934b0a254ca5fd92",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LeanPool/KloostermanWeil/Carlitz/DicksonFiniteAlgebra.lean",
+      "source_sha256": "13d66889ff234ef54360034e101376f9d143a66a5a4eb3e8817dc7684ead2e95",
+      "source_lines": 539,
+      "reader_sha256": "13d66889ff234ef54360034e101376f9d143a66a5a4eb3e8817dc7684ead2e95",
+      "reader_lines": 539,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "83167374aeb10a0058c1a870ec17c71bb104296236604a091452b8caf77becb8",
+      "dossier_code_sha256": "cc7ab79f7f49ee1909a958178527f868fe03bbdf70cf36721763bebfbe76157f",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LeanPool/KloostermanWeil/Carlitz/ExtensionDefinitions.lean",
+      "source_sha256": "bdb09838a28ebff9ce566f7337a723463e4fb0cac4a99386026d04b9ee16531a",
+      "source_lines": 110,
+      "reader_sha256": "bdb09838a28ebff9ce566f7337a723463e4fb0cac4a99386026d04b9ee16531a",
+      "reader_lines": 110,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6016a362c22dcb7ed45ceaa05adda5b7514abd43c8fa0ab2ebbd68c842bdc3d1",
+      "dossier_code_sha256": "99e1a31ec5c93197a532348b0f54ee68ed8a3d2eed7d2598741389fdfa5123bb",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LeanPool/KloostermanWeil/Carlitz/RelevantIrreducibles.lean",
+      "source_sha256": "1712ead1767a70453ac7569795d9ef6e8a23e55630cd22c099c18e4498d94a0f",
+      "source_lines": 111,
+      "reader_sha256": "1712ead1767a70453ac7569795d9ef6e8a23e55630cd22c099c18e4498d94a0f",
+      "reader_lines": 111,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "de6dc9a48fe2d115839e36b971ae1f7d82332dd41e589de8b3590d04c8115307",
+      "dossier_code_sha256": "887f52a00fcdb7b867da1113a7f43e54b1768e790e46a222d3047eeb0cf9bda0",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LeanPool/KloostermanWeil/Stepanov/ArtinSchreier.lean",
+      "source_sha256": "915bbd5d150f237685c7e50ca3052a74144956ac606f1360c737d81967aabe5b",
+      "source_lines": 173,
+      "reader_sha256": "915bbd5d150f237685c7e50ca3052a74144956ac606f1360c737d81967aabe5b",
+      "reader_lines": 173,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b7729e32969c58c41d7ed2091d312f9f56f8ebbcad861caf77f2c4269b6ad425",
+      "dossier_code_sha256": "76f59781eb641e5d3c80b3eca89a791c865053324bb0072d65933d067a84c9f1",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "README.md",
-      "source_sha256": "f2dc541b6e70ec844fdf20232bf0ce935a1532b20557cc449942813db2a45117",
-      "source_lines": 48,
-      "reader_sha256": "2abb5d638c602f7d551c15bd1e0e38ed2d8a6bddf896d433a831cd88b0c4a1c7",
-      "reader_lines": 50,
+      "source_sha256": "12a04260ad0f2c9bfa8b1c8ecbcdcc31f48be88f1cd008704a233bacfa590c1e",
+      "source_lines": 41,
+      "reader_sha256": "01dc8a8573135a45e09ba5e829f22c4531a3a406a3947666a16be4dac0b178fc",
+      "reader_lines": 43,
       "summary": "reader checksum note added"
     },
     {
@@ -1494,9 +2059,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "7006bd5d24f9d7fec949809f5396dfd654663f87e337a3944db09676b59063b0",
+      "source_sha256": "673ed890b7ca691986e81d6f4f280f580452e3024377b62c14a6ddff6d732883",
       "source_lines": 330,
-      "reader_sha256": "e0601d820d62889761fb572554c328d3cbeb3433dd3e8aabf2ad545b613f0a1a",
+      "reader_sha256": "200e402cced1f0bdc737b6a301099b10d401adcb669d5153ea95392e9d646862",
       "reader_lines": 327,
       "summary": "standalone reader metadata export"
     },

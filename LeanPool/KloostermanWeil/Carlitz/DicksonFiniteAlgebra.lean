@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Charlie Dorsey
 -/
 /- Vendored from LeanPool/lean-pool (Apache-2.0) at commit
-4b8c2a631dcc7dee03f1b22081078e05930e66a3, file `LeanPool/KloostermanWeil/Carlitz/DicksonFiniteAlgebra.lean`. See `LeanPool/LICENSE`. -/
+4b8c2a631dcc7dee03f1b22081078e05930e66a3, file `LeanPool/KloostermanWeil/Carlitz/DicksonFiniteAlgebra.lean`. See `LeanPool/LICENSE`.
+Changed: the summary in the module header. -/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
@@ -17,8 +18,8 @@ module system, Mathlib version, quality requirements and compilation performance
 
 # Finite-field and Dickson-polynomial algebra
 
-The finite-field notation, elementary Kloosterman sums and Dickson-polynomial
-identities used in the Carlitz recurrence. See Carlitz (1969) for the method.
+Finite-field notation, Kloosterman sums and coefficient identities used in the
+Carlitz recurrence, followed by a separate Dickson-polynomial identity.
 -/
 
 @[expose] public section

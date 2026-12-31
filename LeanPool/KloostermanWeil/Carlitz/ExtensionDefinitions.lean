@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Charlie Dorsey
 -/
 /- Vendored from LeanPool/lean-pool (Apache-2.0) at commit
-4b8c2a631dcc7dee03f1b22081078e05930e66a3, file `LeanPool/KloostermanWeil/Carlitz/ExtensionDefinitions.lean`. See `LeanPool/LICENSE`. -/
+4b8c2a631dcc7dee03f1b22081078e05930e66a3, file `LeanPool/KloostermanWeil/Carlitz/ExtensionDefinitions.lean`. See `LeanPool/LICENSE`.
+Changed: the docstring of `psiExt`. -/
 module
 
 public import LeanPool.KloostermanWeil.Weil.PrimeFoundation
@@ -33,8 +34,8 @@ abbrev Fp (p : ℕ) := ZMod p
 /-- The chosen finite Galois extension of the prime field. -/
 abbrev Ext (p n : ℕ) [Fact p.Prime] := GaloisField p n
 
-/-- Canonical additive character on the chosen degree-n extension:
-the base standard additive character composed with algebra trace. -/
+/-- Canonical additive character on `Ext p n`, obtained by composing the base standard additive
+character with the algebra trace. For `n > 0` this extension has degree `n` over the prime field. -/
 noncomputable def psiExt
     (p n : ℕ) [Fact p.Prime] :
     AddChar (Ext p n) ℂ where

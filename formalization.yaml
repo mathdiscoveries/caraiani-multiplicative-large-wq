@@ -30,7 +30,7 @@ sources:
     id: "doi:10.1016/j.aam.2010.01.009"
     type: paper
     location: "Adv. in Appl. Math. 45 (2010), no. 3, 373-389"
-    relationship: independently-proves
+    relationship: adapts
     author_endorsement: not-contacted
     note: "Defines W_q and W_q[B], poses Conjectures 2.1, 2.2, and the Section 1 largeness conjecture, and proves the q = 5 case (Theorem 3.1), which theorem4_pure_kernel_primes independently proves via the sharpened Step Theorem and kernel certificates; Lemmas 9-10 refine her reduction and multiplier method (Definitions 2.4 and 2.6; proof of Theorem 2.7)."
   - title: "The 3x+1 semigroup"
@@ -107,7 +107,7 @@ sources:
     location: "Mathematika 63 (2017), no. 3, 919-943"
     relationship: adapts
     author_endorsement: not-contacted
-    note: "Proposition 14 (proposition9_group_generated) applies the unit-circle case of Theorem 2, as quoted in Elliott and Kish (2023; arXiv:1906.10060v2, p. 1), through the explicit Lean hypothesis ElliottKishThm2. The preprint arXiv:1602.03263v1 was read in full. The published Mathematika text was not read."
+    note: "Proposition 14 (proposition9_group_generated) applies the unit-circle case of Theorem 2, as restated in Elliott and Kish (2023), arXiv:1906.10060v2, p. 1, through the explicit Lean hypothesis ElliottKishThm2. The preprint arXiv:1602.03263v1 was read in full. The published Mathematika text was not read."
   - title: "Harmonic analysis on the positive rationals: computation of character sums"
     authors:
       - "P. D. T. A. Elliott"
@@ -246,7 +246,7 @@ alignment:
     - name: "lemma0_numerator_coprime"
       informal: "Lemma 8: for every prime q, every x in W_q is positive and satisfies q does not divide x.num."
     - name: "lemmaB_steps_full"
-      informal: "Lemma 9: P-step and I-step algebraic identities and membership implications under the unrestricted hypotheses."
+      informal: "Lemma 9: for an odd prime q and a prime p != q, the P-step identity and membership implication for odd s1, s2 >= 1 with 2p | q*s1*s2 + 1, and the I-step identity and membership implication for D, m >= 1 with pq | 2*D*m - 1. The numbers s1, s2, D and m need not be below p."
     - name: "lemmaC_induction"
       informal: "Lemma 10: for every odd prime q and every natural number y, if 1 is in W_q, r and 1/r are in W_q for every prime r <= y with r != q, and every prime p > y with p != q has both a P-witness and an I-witness, then W_q = WqTargetSet q and Conjectures 2.1 and 2.2 hold for q."
     - name: "lemma1_fejer_all"

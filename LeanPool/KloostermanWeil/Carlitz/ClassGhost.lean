@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Charlie Dorsey
 -/
 /- Vendored from LeanPool/lean-pool (Apache-2.0) at commit
-4b8c2a631dcc7dee03f1b22081078e05930e66a3, file `LeanPool/KloostermanWeil/Carlitz/ClassGhost.lean`. See `LeanPool/LICENSE`. -/
+4b8c2a631dcc7dee03f1b22081078e05930e66a3, file `LeanPool/KloostermanWeil/Carlitz/ClassGhost.lean`. See `LeanPool/LICENSE`.
+Changed: the docstring of `classGhost`. -/
 module
 
 public import LeanPool.KloostermanWeil.Carlitz.ClassValue
@@ -107,7 +108,7 @@ lemma relative_finrank_eq_total_div_classDegree
 
 
 
-/-- The conjugacy-class expansion of the extension sum, weighted by class cardinality. -/
+/-- For `n > 0`, this conjugacy-class sum, weighted by class cardinality, equals the extension sum. -/
 noncomputable def classGhost
     (p n : ℕ) [Fact p.Prime] (t : Fp p) : ℂ := by
   classical

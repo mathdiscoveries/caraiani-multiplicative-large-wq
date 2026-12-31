@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Charlie Dorsey
 -/
 /- Vendored from LeanPool/lean-pool (Apache-2.0) at commit
-4b8c2a631dcc7dee03f1b22081078e05930e66a3, file `LeanPool/KloostermanWeil/Carlitz/RelevantIrreducibles.lean`. See `LeanPool/LICENSE`. -/
+4b8c2a631dcc7dee03f1b22081078e05930e66a3, file `LeanPool/KloostermanWeil/Carlitz/RelevantIrreducibles.lean`. See `LeanPool/LICENSE`.
+Changed: the docstring of `RelevantIrred`. -/
 module
 
 public import LeanPool.KloostermanWeil.Carlitz.ClassGhost
@@ -28,7 +29,7 @@ namespace KloostermanWeil.Carlitz
 
 open Polynomial
 
-/-- Monic irreducibles whose degree divides the extension degree. -/
+/-- Monic irreducibles whose degree divides `n`. For `n > 0` this is the extension degree. -/
 def RelevantIrred
     (p n : ℕ) [Fact p.Prime] :=
   {P : Polynomial (Fp p) //

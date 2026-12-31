@@ -293,8 +293,8 @@ theorem indicator_q_not_q2_fourier {q : ℕ} (hq : q.Prime) (hqodd : Odd q) (u v
 
 /-! ### Sharpened Composite-Modulus I-Step Lower Bound `G_I^*` -/
 
-/-- The normalized sharpened I-step main-minus-error lower bound `Φ_I^*(q, p, L)` at `L = (p-1)/2`
-(after factoring out `(1 - 1/q)²`). -/
+/-- The normalized sharpened I-step main-minus-error lower bound `Φ_I^*(q, p, L)` for real `p`
+and `L` (after factoring out `(1 - 1/q)²`). The I-step theorem uses it at `L = (p-1)/2`. -/
 noncomputable def phiISharp (q : ℕ) (p L : ℝ) : ℝ :=
   let lam := L / p
   (p - 1) * L ^ 4 / (p ^ 2 * q) -
