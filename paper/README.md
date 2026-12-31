@@ -44,7 +44,7 @@ The programs in C need a C compiler.
 
 A folder that the paper names is here inside `paper/`: `certificates/` is `paper/certificates/`.
 
-These files belong to the edition 2026-12-30-v11 of the paper.
+These files belong to the edition 2026-12-30-v12 of the paper.
 
 ## Checksums
 
