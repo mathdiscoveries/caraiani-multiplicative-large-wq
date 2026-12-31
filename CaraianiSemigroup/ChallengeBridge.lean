@@ -6,6 +6,7 @@ Authors: Tyler B. Hughes
 module
 
 public import CaraianiSemigroup.Exceptions
+public import CaraianiSemigroup.WeilKloosterman
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Algebra.Group.Subsemigroup.Operations
@@ -27,9 +28,11 @@ import Mathlib.Tactic.Positivity
 /-!
 # Challenge Specification Bridge for `CaraianiSemigroup`
 
-Discharges all 39 compared theorems of `Challenge.lean` under the exact
+Discharges all 40 compared theorems of `Challenge.lean` under the exact
 `CaraianiSemigroupChallenge` namespace via the pure-kernel `CaraianiSemigroup`
 library (zero `sorry`, zero `native_decide`, standard Lean 4 axioms only).
+The library theorems that take `WeilKloostermanBound` as a hypothesis receive its proof,
+`CaraianiSemigroup.weilKloostermanBound`, here.
 Generated and checked by AI systems.
 -/
 
@@ -77,6 +80,13 @@ theorem lemmaB_steps_full {q p : ℕ} (hq : q.Prime) (hqodd : Odd q)
       (k ∈ Aset q → D ∈ Bset q → m ∈ Bset q → p ∈ Bset q)) :=
   CaraianiSemigroup.lemmaB_steps_full hq hqodd hp hpq
 
+theorem lemmaC_induction {q y : ℕ} (hq : q.Prime) (hqodd : Odd q)
+    (h1 : (1 : ℚ) ∈ Wq q)
+    (hbase : ∀ r : ℕ, r ≤ y → r.Prime → r ≠ q → r ∈ Aset q ∧ r ∈ Bset q)
+    (hstep : ∀ p : ℕ, y < p → p.Prime → p ≠ q → HasPWitness q p ∧ HasIWitness q p) :
+    (Wq q : Set ℚ) = WqTargetSet q ∧ WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q :=
+  CaraianiSemigroup.lemmaC_induction hq hqodd h1 hbase hstep
+
 theorem lemma1_fejer_all (L : ℕ) :
     (∀ t : ℤ, fejerWeight L t =
       ((Finset.range L ×ˢ Finset.range L).filter (fun ab => (ab.1 : ℤ) - (ab.2 : ℤ) = t)).card) ∧
@@ -93,7 +103,7 @@ theorem lemma1_fejer_all (L : ℕ) :
           ‖fejerDirichlet L (((c * (j : ℤ) : ℤ) : ℝ) / (q : ℝ))‖ ^ 2 ≤ (q : ℝ) ^ 2 / 4)) :=
   CaraianiSemigroup.lemma1_fejer_all L
 
-theorem lemma2_twisted_hyperbola (hWeil : WeilKloostermanBound)
+theorem lemma2_twisted_hyperbola
     {p L₁ L₂ : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (hL₁ : L₁ ≤ p) (hL₂ : L₂ ≤ p)
     {c : ZMod p} (hc : c ≠ 0)
@@ -110,7 +120,7 @@ theorem lemma2_twisted_hyperbola (hWeil : WeilKloostermanBound)
       then w₁ t₁ * w₂ t₂ else 0
     ‖N - ((p - 1 : ℕ) : ℂ) * z₁ * z₂ / ((p : ℂ) ^ 2)‖ ≤
       hyperbolaErr p L₁ L₂ ‖z₁‖ ‖z₂‖ :=
-  CaraianiSemigroup.lemma2_twisted_hyperbola hWeil hp hp2 hL₁ hL₂ hc ha₁ ha₂ α₁ α₂
+  CaraianiSemigroup.lemma2_twisted_hyperbola CaraianiSemigroup.weilKloostermanBound hp hp2 hL₁ hL₂ hc ha₁ ha₂ α₁ α₂
 
 theorem lemma_composite_kloosterman_l1 {q : ℕ} [NeZero q] [NeZero (q ^ 2)]
     (hq : q.Prime) (hqodd : Odd q) :
@@ -149,36 +159,36 @@ theorem lemmaS_order_unit_state {G : Type*} [CommGroup G]
 
 /-! ### Compared Main Theorems (discharged via `CaraianiSemigroup`) -/
 
-theorem theorem1_step_sharp (hWeil : WeilKloostermanBound)
+theorem theorem1_step_sharp
     {q p : ℕ} (hq : q.Prime) (hqodd : Odd q) (hp : p.Prime)
     (hp_ge : P_sharp q ≤ p) :
     HasPWitness q p ∧ HasIWitness q p :=
-  CaraianiSemigroup.theorem1_step_sharp hWeil hq hqodd hp hp_ge
+  CaraianiSemigroup.theorem1_step_sharp CaraianiSemigroup.weilKloostermanBound hq hqodd hp hp_ge
 
-theorem theorem2_finite_reduction_sharp (hWeil : WeilKloostermanBound)
+theorem theorem2_finite_reduction_sharp
     {q : ℕ} (hq : q.Prime) (hqodd : Odd q) :
     ((WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q) ↔ (Wq q : Set ℚ) = WqTargetSet q) ∧
     ((Wq q : Set ℚ) = WqTargetSet q ↔
       (1 : ℚ) ∈ Wq q ∧
         ∀ r : ℕ, r < P_sharp q → r.Prime → r ≠ q → r ∈ Aset q ∧ r ∈ Bset q) :=
-  CaraianiSemigroup.theorem2_finite_reduction_sharp hWeil hq hqodd
+  CaraianiSemigroup.theorem2_finite_reduction_sharp CaraianiSemigroup.weilKloostermanBound hq hqodd
 
-theorem theorem3_caraiani_large_Wq_sharp (hWeil : WeilKloostermanBound)
+theorem theorem3_caraiani_large_Wq_sharp
     {q B : ℕ} (hq : q.Prime) (hqodd : Odd q) (hB : P_sharp q - 1 ≤ B) :
     (WqAug q B : Set ℚ) = WqTargetSet q :=
-  CaraianiSemigroup.theorem3_caraiani_large_Wq_sharp hWeil hq hqodd hB
+  CaraianiSemigroup.theorem3_caraiani_large_Wq_sharp CaraianiSemigroup.weilKloostermanBound hq hqodd hB
 
-theorem theorem3_caraiani_adjoin_q_sharp (hWeil : WeilKloostermanBound)
+theorem theorem3_caraiani_adjoin_q_sharp
     {q B : ℕ} (hq : q.Prime) (hqodd : Odd q) (hB : P_sharp q - 1 ≤ B) :
     (WqAugFull q B : Set ℚ) = {x : ℚ | 0 < x} :=
-  CaraianiSemigroup.theorem3_caraiani_adjoin_q_sharp hWeil hq hqodd hB
+  CaraianiSemigroup.theorem3_caraiani_adjoin_q_sharp CaraianiSemigroup.weilKloostermanBound hq hqodd hB
 
-theorem theorem4_pure_kernel_primes (hWeil : WeilKloostermanBound) :
+theorem theorem4_pure_kernel_primes :
     ∀ q ∈ ({3, 5, 7, 11, 13} : Finset ℕ),
       (Wq q : Set ℚ) = WqTargetSet q ∧ WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q :=
-  CaraianiSemigroup.theorem4_pure_kernel_primes hWeil
+  CaraianiSemigroup.theorem4_pure_kernel_primes CaraianiSemigroup.weilKloostermanBound
 
-theorem theorem5_further_primes_of_witnesses (hWeil : WeilKloostermanBound)
+theorem theorem5_further_primes_of_witnesses
     (h17 : WitnessRangeHypSharp_q17)
     (h19 : WitnessRangeHypSharp_q19)
     (h23 : WitnessRangeHypSharp_q23)
@@ -186,7 +196,7 @@ theorem theorem5_further_primes_of_witnesses (hWeil : WeilKloostermanBound)
     (h31 : WitnessRangeHypSharp_q31) :
     ∀ q ∈ ({17, 19, 23, 29, 31} : Finset ℕ),
       (Wq q : Set ℚ) = WqTargetSet q ∧ WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q :=
-  CaraianiSemigroup.theorem5_further_primes_of_witnesses hWeil h17 h19 h23 h29 h31
+  CaraianiSemigroup.theorem5_further_primes_of_witnesses CaraianiSemigroup.weilKloostermanBound h17 h19 h23 h29 h31
 
 /-! ### Compared Pure-Kernel Certificates (discharged via `CaraianiSemigroup`) -/
 
@@ -334,11 +344,11 @@ theorem proposition9_group_generated (hEK : ElliottKishThm2) {q : ℕ}
       rw [h.2]
     exact hmem.symm
 
-theorem theorem10_duality (hWeil : WeilKloostermanBound) (hEK : ElliottKishThm2)
+theorem theorem10_duality (hEK : ElliottKishThm2)
     {q : ℕ} (hq : q.Prime) (hqodd : Odd q) :
     (WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q) ↔
       ∀ f : ℚ → ℝ, IsStateFn q f → ∀ x ∈ GPrimeSet q, f x = 0 := by
-  have hmain := CaraianiSemigroup.theorem10_duality hWeil hEK hq hqodd
+  have hmain := CaraianiSemigroup.theorem10_duality CaraianiSemigroup.weilKloostermanBound hEK hq hqodd
   refine hmain.trans ⟨fun hzero f hf x hx => ?_, fun hzero f hf x => ?_⟩
   · have hone_mem : (1 : ℚ) ∈ GPrimeSet q :=
       (CaraianiSemigroup.GPrime q hq).one_mem

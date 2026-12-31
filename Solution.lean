@@ -11,8 +11,8 @@ public import CaraianiSemigroup
 # Palomar Solution for `caraiani-multiplicative-large-wq`
 
 Re-exports `CaraianiSemigroup` (including `CaraianiSemigroup.ChallengeBridge`), which discharges
-all 39 compared statements of `Challenge.lean` under the same names (`comparator.json`; 56
-library submodules, 314 public theorems and lemmas explicitly listed in
+all 40 compared statements of `Challenge.lean` under the same names (`comparator.json`; 57
+library submodules, 316 declarations explicitly listed in
 `CaraianiSemigroup/Verify.lean`; zero `sorry` in `Solution.lean` and library modules, zero
 `native_decide`, standard Lean 4 axioms only). Generated and checked by AI systems.
 -/

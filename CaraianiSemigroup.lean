@@ -7,6 +7,7 @@ module
 
 public import CaraianiSemigroup.Defs
 public import CaraianiSemigroup.FejerKloosterman
+public import CaraianiSemigroup.WeilKloosterman
 public import CaraianiSemigroup.CompositeKloosterman
 public import CaraianiSemigroup.StepBounds
 public import CaraianiSemigroup.StepTheorem

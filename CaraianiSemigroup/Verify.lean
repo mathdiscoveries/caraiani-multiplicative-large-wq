@@ -10,8 +10,8 @@ public import CaraianiSemigroup
 /-!
 # Axiom Verification Audit for `CaraianiSemigroup`
 
-Prints the Lean 4 kernel axioms used by every public `theorem` and `lemma` declaration
-across all modules of `CaraianiSemigroup` (100% coverage of public theorems and lemmas: 314 of 314). A clean
+Prints the Lean 4 kernel axioms used by each declaration explicitly listed below (316 declarations,
+all of them in modules of `CaraianiSemigroup`). A clean
 audit must show ONLY Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
@@ -94,6 +94,9 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.hyperbolaErr_Lf_le
 #print axioms CaraianiSemigroup.hyperbolaErr_ff_le
 #print axioms CaraianiSemigroup.lemma1_fejer_all
+
+-- WeilKloosterman.lean (1 public theorem; proved from LeanPool KloostermanWeil.weil1948_bound)
+#print axioms CaraianiSemigroup.weilKloostermanBound
 
 -- CompositeKloosterman.lean (21 public theorems and lemmas)
 #print axioms CaraianiSemigroup.R_I_sharp_gt_real
@@ -401,9 +404,10 @@ NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 #print axioms CaraianiSemigroup.table1_q29
 #print axioms CaraianiSemigroup.table1_q31
 
--- ChallengeBridge.lean (39 public theorems and lemmas)
+-- ChallengeBridge.lean (40 public theorems and lemmas)
 #print axioms CaraianiSemigroupChallenge.lemma0_numerator_coprime
 #print axioms CaraianiSemigroupChallenge.lemmaB_steps_full
+#print axioms CaraianiSemigroupChallenge.lemmaC_induction
 #print axioms CaraianiSemigroupChallenge.lemma1_fejer_all
 #print axioms CaraianiSemigroupChallenge.lemma2_twisted_hyperbola
 #print axioms CaraianiSemigroupChallenge.lemma_composite_kloosterman_l1

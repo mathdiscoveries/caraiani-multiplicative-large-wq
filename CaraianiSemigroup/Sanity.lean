@@ -22,10 +22,10 @@ Every test is a named `theorem` referencing the `CaraianiSemigroupChallenge`
 definitions and proved using only Lean's standard axioms (zero `sorry`, zero
 `native_decide`). Generated and checked by AI systems.
 
-* Examples that meet the parameter conditions of the 29 quantified theorems in `Challenge.lean`,
+* Examples that meet the parameter conditions of the 30 quantified theorems in `Challenge.lean`,
   leaving out the cited external hypotheses (the 10 `baseCert_q*` theorems are closed
-  propositions with 0 binders; cited external hypotheses `WeilKloostermanBound`,
-  `ElliottKishThm2`, and `WitnessRangeHypSharp_q17..q31` are listed in `fidelity.json`).
+  propositions with 0 binders; cited external hypotheses
+  `ElliottKishThm2` and `WitnessRangeHypSharp_q17..q31` are listed in `fidelity.json`).
 * Affirmative and negative definition calibration tests for all 27 non-`Sort`
   definitions on the Trusted Definition Surface of `Challenge.lean`.
 -/
@@ -68,7 +68,7 @@ private lemma Wq_zero_le_half {x : ℚ} (hx : x ∈ Wq 0) : x ≤ 1 / 2 := by
       exact ⟨mul_pos ha.1 hb.1, by nlinarith⟩
   exact hpos_le.2
 
-/-! ### Examples for the parameter conditions of the 29 quantified `Challenge.lean` theorems
+/-! ### Examples for the parameter conditions of the 30 quantified `Challenge.lean` theorems
 
 The cited external hypotheses are left out. -/
 
@@ -79,6 +79,14 @@ theorem lemma0_numerator_coprime_nonvacuous :
 theorem lemmaB_steps_full_nonvacuous :
     ∃ (q p : ℕ) (_ : q.Prime) (_ : Odd q) (_ : p.Prime) (_ : p ≠ q), True :=
   ⟨3, 5, by decide, ⟨1, rfl⟩, by decide, by decide, trivial⟩
+
+theorem lemmaC_induction_nonvacuous :
+    ∃ (q y : ℕ) (_ : q.Prime) (_ : Odd q) (_ : (1 : ℚ) ∈ Wq q)
+      (_ : ∀ r : ℕ, r ≤ y → r.Prime → r ≠ q → r ∈ Aset q ∧ r ∈ Bset q)
+      (_ : ∀ p : ℕ, y < p → p.Prime → p ≠ q → HasPWitness q p ∧ HasIWitness q p), True :=
+  ⟨3, 31, by decide, ⟨1, rfl⟩, baseCert_q3.1, baseCert_q3.2, fun p hy hp hpq =>
+    (Nat.lt_or_ge p (P_sharp 3)).elim (fun h => witnessRange_q3_sharp p hy h hp hpq)
+      (fun h => theorem1_step_sharp (by decide) ⟨1, rfl⟩ hp h), trivial⟩
 
 theorem lemma1_fejer_all_nonvacuous :
     ∃ (_L : ℕ), True :=

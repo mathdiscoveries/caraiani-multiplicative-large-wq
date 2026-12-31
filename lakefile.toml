@@ -21,3 +21,9 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+# Vendored from LeanPool/lean-pool (Apache-2.0, LeanPool/LICENSE): the import closure of
+# KloostermanWeil.weil1948_bound, used by CaraianiSemigroup/WeilKloosterman.lean.
+[[lean_lib]]
+name = "LeanPool"
+globs = ["LeanPool.KloostermanWeil.+"]

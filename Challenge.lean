@@ -24,7 +24,7 @@ public import Mathlib.NumberTheory.DirichletCharacter.Basic
 /-!
 # Caraiani's Weak `qx + 1` Multiplicative Semigroup (`caraiani-multiplicative-large-wq`)
 
-Self-contained Palomar challenge specification for all 39 compared theorems,
+Self-contained Palomar challenge specification for all 40 compared theorems,
 core lemmas, and pure-kernel certificates of `CaraianiSemigroup`.
 All definitions use library imports only (zero `by` blocks inside definitions or theorem types).
 Generated and checked by AI systems.
@@ -117,12 +117,6 @@ noncomputable def hyperbolaErr (p L₁ L₂ : ℕ) (f₁ f₂ : ℝ) : ℝ :=
     2 * Real.sqrt (p : ℝ) * ((p : ℝ) * (L₁ : ℝ) - f₁) * ((p : ℝ) * (L₂ : ℝ) - f₂)) /
     (p : ℝ) ^ 2
 
-/-- Weil's bound for Kloosterman sums, stated as an explicit `Prop` hypothesis (Weil 1948). -/
-def WeilKloostermanBound : Prop :=
-  ∀ (p : ℕ) [NeZero p], p.Prime → p ≠ 2 →
-    ∀ (u v : ZMod p), u ≠ 0 → v ≠ 0 →
-      ‖kloostermanSum p u v‖ ≤ 2 * Real.sqrt (p : ℝ)
-
 /-- The sharpened I-step root threshold `R_I^*(q) = ⌊√(32 q⁴)⌋ + ⌊√(64 q³)⌋ + 2`. -/
 def R_I_sharp (q : ℕ) : ℕ :=
   Nat.sqrt (32 * q ^ 4) + Nat.sqrt (64 * q ^ 3) + 2
@@ -203,6 +197,17 @@ theorem lemmaB_steps_full {q p : ℕ} (hq : q.Prime) (hqodd : Odd q)
       (k ∈ Aset q → D ∈ Bset q → m ∈ Bset q → p ∈ Bset q)) := by
   sorry
 
+/-- Lemma 10 (Induction with no look-ahead): for every odd prime `q` and every `y : ℕ`, if `1 ∈ W_q`,
+if `r` and `1/r` lie in `W_q` for every prime `r ≤ y` with `r ≠ q`, and if every prime `p > y` with
+`p ≠ q` has both a P-witness and an I-witness, then `W_q = WqTargetSet q` and Conjectures 2.1 and
+2.2 hold for `q`. -/
+theorem lemmaC_induction {q y : ℕ} (hq : q.Prime) (hqodd : Odd q)
+    (h1 : (1 : ℚ) ∈ Wq q)
+    (hbase : ∀ r : ℕ, r ≤ y → r.Prime → r ≠ q → r ∈ Aset q ∧ r ∈ Bset q)
+    (hstep : ∀ p : ℕ, y < p → p.Prime → p ≠ q → HasPWitness q p ∧ HasIWitness q p) :
+    (Wq q : Set ℚ) = WqTargetSet q ∧ WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q := by
+  sorry
+
 /-- Lemma 11 (Fejér weights, Fourier expansion, Parseval identity, and congruence-class bounds for every modulus `q ≥ 2`). -/
 theorem lemma1_fejer_all (L : ℕ) :
     (∀ t : ℤ, fejerWeight L t =
@@ -220,8 +225,8 @@ theorem lemma1_fejer_all (L : ℕ) :
           ‖fejerDirichlet L (((c * (j : ℤ) : ℤ) : ℝ) / (q : ℝ))‖ ^ 2 ≤ (q : ℝ) ^ 2 / 4)) := by
   sorry
 
-/-- Lemma 12 (Twisted hyperbola count assuming `WeilKloostermanBound`, Weil 1948). -/
-theorem lemma2_twisted_hyperbola (hWeil : WeilKloostermanBound)
+/-- Lemma 12 (Twisted hyperbola count, by Weil's bound for Kloosterman sums, Weil 1948). -/
+theorem lemma2_twisted_hyperbola
     {p L₁ L₂ : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (hL₁ : L₁ ≤ p) (hL₂ : L₂ ≤ p)
     {c : ZMod p} (hc : c ≠ 0)
@@ -267,7 +272,7 @@ theorem lemma_composite_kloosterman_l1 {q : ℕ} [NeZero q] [NeZero (q ^ 2)]
         (q : ℝ) ^ 2 * ((q : ℝ) - 1) / Real.sqrt 2) := by
   sorry
 
-/-- Lemma 15 (Abstract order-unit state extension lemma on torsion-free abelian groups). -/
+/-- Lemma 15 (Abstract order-unit state existence lemma on torsion-free abelian groups). -/
 theorem lemmaS_order_unit_state {G : Type*} [CommGroup G]
     (htf : ∀ g : G, ∀ n : ℕ, 0 < n → g ^ n = 1 → g = 1)
     (M : Submonoid G) {u : G} (huM : u ∈ M)
@@ -280,8 +285,8 @@ theorem lemmaS_order_unit_state {G : Type*} [CommGroup G]
 /-! ### Compared Main Theorems -/
 
 /-- Theorem 1 (Sharpened Step Theorem): for every odd prime `q` and every prime `p ≥ P^*(q)`,
-`p` admits both a P-witness and an I-witness, assuming `WeilKloostermanBound` (Weil 1948). -/
-theorem theorem1_step_sharp (hWeil : WeilKloostermanBound)
+`p` admits both a P-witness and an I-witness (by Weil's bound for Kloosterman sums, Weil 1948). -/
+theorem theorem1_step_sharp
     {q p : ℕ} (hq : q.Prime) (hqodd : Odd q) (hp : p.Prime)
     (hp_ge : P_sharp q ≤ p) :
     HasPWitness q p ∧ HasIWitness q p := by
@@ -289,8 +294,8 @@ theorem theorem1_step_sharp (hWeil : WeilKloostermanBound)
 
 /-- Theorem 2 (Sharpened Finite Reduction): for every odd prime `q`, Conjectures 2.1–2.2,
 `W_q = WqTargetSet q`, and membership of `1` and `r, 1/r` for primes `r < P^*(q)` (`r ≠ q`)
-are equivalent assuming `WeilKloostermanBound` (Weil 1948). -/
-theorem theorem2_finite_reduction_sharp (hWeil : WeilKloostermanBound)
+are equivalent (by Weil's bound for Kloosterman sums, Weil 1948). -/
+theorem theorem2_finite_reduction_sharp
     {q : ℕ} (hq : q.Prime) (hqodd : Odd q) :
     ((WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q) ↔ (Wq q : Set ℚ) = WqTargetSet q) ∧
     ((Wq q : Set ℚ) = WqTargetSet q ↔
@@ -299,34 +304,33 @@ theorem theorem2_finite_reduction_sharp (hWeil : WeilKloostermanBound)
   sorry
 
 /-- Theorem 3 (Caraiani's largeness conjecture at sharpened threshold): for every odd prime `q`
-and every `B ≥ P^*(q) - 1`, `W_q[B] = WqTargetSet q`, assuming `WeilKloostermanBound`
-(Caraiani 2010; Weil 1948). -/
-theorem theorem3_caraiani_large_Wq_sharp (hWeil : WeilKloostermanBound)
+and every `B ≥ P^*(q) - 1`, `W_q[B] = WqTargetSet q` (Caraiani 2010; Weil 1948). -/
+theorem theorem3_caraiani_large_Wq_sharp
     {q B : ℕ} (hq : q.Prime) (hqodd : Odd q) (hB : P_sharp q - 1 ≤ B) :
     (WqAug q B : Set ℚ) = WqTargetSet q := by
   sorry
 
 /-- Theorem 3 companion: adjoining `q` to `W_q[B]` for `B ≥ P^*(q) - 1` generates all positive
-rationals `ℚ_{>0}`, assuming `WeilKloostermanBound` (Caraiani 2010; Weil 1948). -/
-theorem theorem3_caraiani_adjoin_q_sharp (hWeil : WeilKloostermanBound)
+rationals `ℚ_{>0}` (Caraiani 2010; Weil 1948). -/
+theorem theorem3_caraiani_adjoin_q_sharp
     {q B : ℕ} (hq : q.Prime) (hqodd : Odd q) (hB : P_sharp q - 1 ≤ B) :
     (WqAugFull q B : Set ℚ) = {x : ℚ | 0 < x} := by
   sorry
 
 /-- Theorem 4 (Pure-kernel settlement for `q ∈ {3, 5, 7, 11, 13}`): full characterization
 `W_q = WqTargetSet q` and Conjectures 2.1–2.2 for all five odd primes `q ∈ {3, 5, 7, 11, 13}`,
-with kernel-verified base and sharpened witness-range certificates covering 240,339 primes,
-assuming `WeilKloostermanBound` (Applegate–Lagarias 2006; Caraiani 2010; Weil 1948). -/
-theorem theorem4_pure_kernel_primes (hWeil : WeilKloostermanBound) :
+with kernel-verified base and sharpened witness-range certificates covering 240,339 primes
+(Applegate–Lagarias 2006; Caraiani 2010; Weil 1948). -/
+theorem theorem4_pure_kernel_primes :
     ∀ q ∈ ({3, 5, 7, 11, 13} : Finset ℕ),
       (Wq q : Set ℚ) = WqTargetSet q ∧ WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q := by
   sorry
 
 /-- Theorem 5 (Kernel base-certificate discharge for `q ∈ {17, 19, 23, 29, 31}`): given
-`WeilKloostermanBound` and the five sharpened witness-range hypotheses below `P^*(q)`,
+the five sharpened witness-range hypotheses below `P^*(q)`,
 `W_q = WqTargetSet q` and Conjectures 2.1–2.2 hold for every `q ∈ {17, 19, 23, 29, 31}`
 (Caraiani 2010; Weil 1948). -/
-theorem theorem5_further_primes_of_witnesses (hWeil : WeilKloostermanBound)
+theorem theorem5_further_primes_of_witnesses
     (h17 : WitnessRangeHypSharp_q17)
     (h19 : WitnessRangeHypSharp_q19)
     (h23 : WitnessRangeHypSharp_q23)
@@ -519,7 +523,7 @@ def IsStateFn (q : ℕ) (f : ℚ → ℝ) : Prop :=
 /-- Published literature hypothesis `(EK)`: Theorem 2 of P. D. T. A. Elliott and J. Kish,
 *Harmonic analysis on the positive rationals. Determination of the group generated by the ratios
 `(an+b)/(An+B)`*, Mathematika 63 (2017), no. 3, 919–943 (as restated in Ramanujan J. 61 (2023),
-237–250, p. 1), restricted to unit-circle completely multiplicative functions. -/
+237–250; arXiv:1906.10060v2, p. 1), restricted to unit-circle completely multiplicative functions. -/
 def ElliottKishThm2 : Prop :=
   ∀ (a A : ℕ) (b B : ℤ), 0 < a → 0 < A →
     let Δ : ℤ := (a : ℤ) * B - (A : ℤ) * b
@@ -547,9 +551,9 @@ theorem proposition9_group_generated (hEK : ElliottKishThm2) {q : ℕ}
       u ∈ Subgroup.closure {v : ℚˣ | (v : ℚ) ∈ WqGenSet q}) := by
   sorry
 
-/-- Theorem 6 (Duality): assuming `(W)` and `(EK)`, for every odd prime `q`, Conjectures 2.1
+/-- Theorem 6 (Duality): assuming `(EK)`, for every odd prime `q`, Conjectures 2.1
 and 2.2 hold for `q` if and only if every state on `G'_q` vanishes identically. -/
-theorem theorem10_duality (hWeil : WeilKloostermanBound) (hEK : ElliottKishThm2)
+theorem theorem10_duality (hEK : ElliottKishThm2)
     {q : ℕ} (hq : q.Prime) (hqodd : Odd q) :
     (WeakQxPlusOneConj21 q ∧ WeakQxPlusOneConj22 q) ↔
       ∀ f : ℚ → ℝ, IsStateFn q f → ∀ x ∈ GPrimeSet q, f x = 0 := by

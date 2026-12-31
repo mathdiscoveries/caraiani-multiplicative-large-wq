@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Caraiani Weak qx+1 Large-W_q Conjecture (All Odd Primes q)",
-  "description": "Assuming Weil's bound, Caraiani's multiplicative semigroup W_q is large for every odd prime q: for B >= P^*(q) - 1, W_q[B] contains all positive rationals with reduced numerator prime to q. Combining a Weil-dependent twisted hyperbola estimate modulo p with character expansion modulo q (P-step) and composite-modulus Fourier expansion modulo q and q^2 (sharpened I-step), we show p and 1/p admit smaller-factor witnesses for every prime p >= P^*(q) = 32q^4 + O(q^{7/2}). Caraiani's Conjectures 2.1 and 2.2 reduce to membership of 1, r, 1/r in W_q for primes r < P^*(q), r != q. Under Weil's bound, pure-kernel Lean 4 proofs settle q = 3, 5, 7, 11, 13 (240,339 witness primes); for q = 17, 19, 23, 29, 31, Lean discharges the base certificates and reduces settlement under Weil's bound to five witness-range hypotheses whose C verification is reported in the companion paper. Assuming also Elliott-Kish Theorem 2, failure for q is equivalent to a nonzero state on positive rationals with reduced numerator and denominator prime to q. The general case remains open. Companion page: https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq",
+  "title": "Largeness of Caraiani’s multiplicative semigroups",
+  "description": "Caraiani's multiplicative semigroup W_q is large for every odd prime q: for B >= P^*(q) - 1, W_q[B] contains all positive rationals with reduced numerator prime to q. Combining a twisted hyperbola estimate modulo p, using Weil's bound for Kloosterman sums, with character expansion modulo q (P-step) and composite-modulus Fourier expansion modulo q and q^2 (sharpened I-step), we show p and 1/p admit smaller-factor witnesses for every prime p >= P^*(q) = 32q^4 + O(q^{7/2}). Caraiani's Conjectures 2.1 and 2.2 reduce to membership of 1, r, 1/r in W_q for primes r < P^*(q), r != q. Pure-kernel Lean 4 proofs settle q = 3, 5, 7, 11, 13 (240,339 witness primes); for q = 17, 19, 23, 29, 31, Lean discharges the base certificates and reduces settlement to five witness-range hypotheses whose C verification is reported in the companion paper. Lean proves Weil's bound via LeanPool. Assuming Elliott-Kish Theorem 2, failure for q is equivalent to a nonzero state on positive rationals with reduced numerator and denominator prime to q. The general case remains open. Companion page: https://mathdiscoveries.org/results/caraiani-multiplicative-large-wq",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -57,6 +57,16 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://doi.org/10.4064/aa-16-2-179-194",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0022-314X(72)90059-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.1112/S0025579317000304",
       "relation": "references",
       "resource_type": "publication-article"
@@ -90,6 +100,21 @@
       "identifier": "https://doi.org/10.1017/S1446788700027099",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://users.renyi.hu/~gharcos/weil.pdf",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2111.02635",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.27046",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."

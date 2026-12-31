@@ -46,7 +46,7 @@ This module formalizes:
 - Minimal published literature hypothesis `ElliottKishThm2`: Theorem 2 of Elliott–Kish
   (Mathematika 63 (2017), no. 3, 919–943), with the explicit modulus
   `δ = |6 * gcd(a, A) * (a * A)^2 * (a * B - A * b)^3|` from their 2023 restatement
-  (Ramanujan J. 61 (2023), 237–250, p. 1; arXiv:1906.10060v2).
+  (Ramanujan J. 61 (2023), 237–250; arXiv:1906.10060v2, p. 1).
 - **Proposition 14 of the paper** (`proposition9_group_generated`): assuming `ElliottKishThm2`, for every odd
   prime `q`, `GammaPrime q = GPrime q hq` and `GammaFull q = QPos`, covering BOTH `q = 3`
   (modulus `2^3 * 3^11`) and `q ≠ 3` (modulus `2^3 * 3 * q^10`, via Relation `(R')` and Steps A–F
